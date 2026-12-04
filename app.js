@@ -103,11 +103,6 @@ async function database() {
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
   });
-  if (!localStorage.getItem(`${LEGACY_REPAIR_KEY}-store`) && db.objectStoreNames.contains(LEGACY_STORE_NAME)) {
-    const legacy = await readRecords(db, LEGACY_STORE_NAME);
-    if (legacy.length) await writeRecords(db, legacy.map((record) => ({ ...record, id: record.id || `${record.date}-${record.filename || 'audio'}` })));
-    localStorage.setItem(`${LEGACY_REPAIR_KEY}-store`, 'done');
-  }
   return db;
 }
 
@@ -140,18 +135,20 @@ async function saveAudio(record) {
 
 async function monthlyAudio(month) {
   const db = await database();
-  return new Promise((resolve, reject) => {
+  const stores = [LEGACY_STORE_NAME, STORE_NAME].filter(name => db.objectStoreNames.contains(name));
+  const batches = await Promise.all(stores.map(storeName => new Promise((resolve, reject) => {
     const result = [];
-    const request = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).openCursor();
+    const request = db.transaction(storeName, 'readonly').objectStore(storeName).openCursor();
     request.onsuccess = (event) => {
       const cursor = event.target.result;
       if (cursor) {
-        if (String(cursor.value.date).startsWith(month)) result.push(cursor.value);
+        if (String(cursor.value.date).startsWith(month)) result.push({ ...cursor.value, sourceStore: storeName, sourceKey: cursor.primaryKey });
         cursor.continue();
-      } else resolve(result.sort((a, b) => a.date.localeCompare(b.date)));
+      } else resolve(result);
     };
     request.onerror = () => reject(request.error);
-  });
+  })));
+  return batches.flat().sort((a, b) => a.date.localeCompare(b.date) || a.sourceStore.localeCompare(b.sourceStore) || String(a.sourceKey).localeCompare(String(b.sourceKey)));
 }
 
 async function allAudio() {
@@ -256,9 +253,9 @@ async function zip(files) {
   const encoder = new TextEncoder(), locals = [], central = []; let offset = 0;
   for (const file of files) {
     const name = encoder.encode(file.name), data = new Uint8Array(await file.blob.arrayBuffer()), checksum = crc32(data), time = dosTime();
-    const local = join([u32(0x04034b50), u16(20), u16(0), u16(0), u16(time.time), u16(time.date), u32(checksum), u32(data.length), u32(data.length), u16(name.length), u16(0), name, data]);
+    const local = join([u32(0x04034b50), u16(20), u16(0x800), u16(0), u16(time.time), u16(time.date), u32(checksum), u32(data.length), u32(data.length), u16(name.length), u16(0), name, data]);
     locals.push(local);
-    central.push(join([u32(0x02014b50), u16(20), u16(20), u16(0), u16(0), u16(time.time), u16(time.date), u32(checksum), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset), name]));
+    central.push(join([u32(0x02014b50), u16(20), u16(20), u16(0x800), u16(0), u16(time.time), u16(time.date), u32(checksum), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset), name]));
     offset += local.length;
   }
   const localData = join(locals), centralData = join(central);
@@ -314,8 +311,25 @@ function init() {
       alert(`无法打开“存储到文件”：${error.message || error}`);
     }
   });
-  elements.packBtn.addEventListener('click', async () => { const month = elements.packMonth.value; elements.packStatus.textContent = '正在生成 ZIP…'; try { const audio = await monthlyAudio(month), selected = Object.fromEntries(Object.entries(meta).filter(([key]) => key.startsWith(month))); const files = audio.map((record) => ({ name: `audio/${record.filename}`, blob: record.blob })); files.push({ name: 'record.csv', blob: new Blob([csvFor(month, meta)], { type: 'text/csv;charset=utf-8' }) }, { name: 'record.json', blob: new Blob([JSON.stringify(selected, null, 2)], { type: 'application/json' }) }); await saveToFiles(await zip(files), `${month}_英语录音打包.zip`, 'application/zip'); elements.packStatus.textContent = `已打开存储面板，包含录音 ${audio.length} 个。`; } catch (error) { elements.packStatus.textContent = `打包失败：${error.message || error}`; } });
-  (async () => { meta = await repairLegacyRecords(meta); refreshToday(); renderCalendar(); renderMonthList(); updateTimer(); })();
+  elements.packBtn.addEventListener('click', async () => {
+    const month = elements.packMonth.value; elements.packStatus.textContent = '正在生成 ZIP…';
+    try {
+      const audio = await monthlyAudio(month), selected = Object.fromEntries(Object.entries(meta).filter(([key]) => key.startsWith(month)));
+      const manifest = [], files = [];
+      for (const [index, record] of audio.entries()) {
+        const safeName = String(record.filename || 'audio').replace(/[\\/\x00-\x1f\x7f]/g, '_').replace(/^\.+$/, '_');
+        const path = `audio/${record.sourceStore}/${String(index + 1).padStart(6, '0')}_${safeName}`;
+        const digest = await crypto.subtle.digest('SHA-256', await record.blob.arrayBuffer());
+        const sha256 = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+        manifest.push({ path, sourceStore: record.sourceStore, sourceKey: record.sourceKey, originalId: record.id ?? null, date: record.date, seconds: record.seconds ?? null, filename: record.filename ?? null, mime: record.mime ?? null, blobType: record.blob.type, size: record.blob.size, sha256 });
+        files.push({ name: path, blob: record.blob });
+      }
+      files.push({ name: 'recordings-manifest.json', blob: new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/json' }) }, { name: 'record.csv', blob: new Blob([csvFor(month, meta)], { type: 'text/csv;charset=utf-8' }) }, { name: 'record.json', blob: new Blob([JSON.stringify(selected, null, 2)], { type: 'application/json' }) });
+      await saveToFiles(await zip(files), `${month}_英语录音打包.zip`, 'application/zip');
+      elements.packStatus.textContent = `已打开存储面板，包含录音 ${audio.length} 个。`;
+    } catch (error) { elements.packStatus.textContent = `打包失败：${error.message || error}`; }
+  });
+  (async () => { refreshToday(); renderCalendar(); renderMonthList(); updateTimer(); })();
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
 }
 

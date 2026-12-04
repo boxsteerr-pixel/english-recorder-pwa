@@ -1,0 +1,9 @@
+Final isolated Edge run: node tests/data01-browser.cjs
+Exit code: 1
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(Object.values(JSON.parse(newRecording.localStorage.englishRecorderOfflineMetaV1)).some(item=>item.note==='synthetic learning note'))
+
+at tests/data01-browser.cjs:113:12
+
+The run reached this assertion after the synthetic recording controls completed. No complete data01-browser.json was written by this failing run; the JSON file is from the prior complete run.

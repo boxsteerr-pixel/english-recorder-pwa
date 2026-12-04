@@ -54,9 +54,9 @@ test('seals the session before stopping the recorder and releases the microphone
   assert.match(app, /recorder\.addEventListener\('stop',[\s\S]*?const session = sealedSession;[\s\S]*?stream\?\.getTracks\(\)\.forEach/);
 });
 
-test('runs the one-time legacy repair before rendering saved recordings', () => {
+test('does not run legacy repair during startup', () => {
   const app = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
-  assert.match(app, /await repairLegacyRecords\(meta\);[\s\S]*?renderCalendar\(\); renderMonthList\(\);/);
+  assert.doesNotMatch(app, /await repairLegacyRecords\(meta\)/);
 });
 
 test('provides clear child-facing recording status labels', () => {
