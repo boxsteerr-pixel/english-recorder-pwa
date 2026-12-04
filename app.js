@@ -486,7 +486,7 @@ function init() {
       const name = `${month}_${start}-${end}日_英语录音打包.zip`;
       packedUrl=URL.createObjectURL(result);elements.packDownload.href=packedUrl;elements.packDownload.download=name;elements.packDownload.classList.remove('hidden');
       packedFile=typeof File==='function'?new File([result],name,{type:'application/zip'}):undefined;elements.packShare.disabled=!packedFile;
-      elements.packStatus.textContent=`ZIP 已生成（${month} ${start}–${end}日）。${describe(total)}。请选择保存到文件或下载 ZIP。`;
+      elements.packStatus.textContent=`ZIP 已生成（${month} ${start}–${end}日）。${describe(total)}。请选择系统分享或下载 ZIP。`;
     } catch (error) { elements.packStatus.textContent=error?.name==='AbortError'?'已取消生成，原始录音未更改。':`生成失败：${error.message || error}`; }
     finally { packController=undefined;elements.packBtn.disabled=false;elements.packCancel.disabled=true; }
   });

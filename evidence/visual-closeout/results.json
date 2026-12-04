@@ -1,0 +1,338 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "a",
+    "buttons": [
+      {
+        "label": "浅色",
+        "width": 49,
+        "height": 44,
+        "pressed": "true"
+      },
+      {
+        "label": "深色",
+        "width": 49,
+        "height": 44,
+        "pressed": "false"
+      },
+      {
+        "label": "系统",
+        "width": 49,
+        "height": 44,
+        "pressed": "false"
+      }
+    ],
+    "disabledOpacity": 0.65,
+    "overflow": 0,
+    "clipped": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "b",
+    "buttons": [
+      {
+        "label": "浅色",
+        "width": 49,
+        "height": 44,
+        "pressed": "false"
+      },
+      {
+        "label": "深色",
+        "width": 49,
+        "height": 44,
+        "pressed": "true"
+      },
+      {
+        "label": "系统",
+        "width": 49,
+        "height": 44,
+        "pressed": "false"
+      }
+    ],
+    "disabledOpacity": 0.65,
+    "overflow": 0,
+    "clipped": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "theme": "a",
+    "buttons": [
+      {
+        "label": "浅色",
+        "width": 49,
+        "height": 44,
+        "pressed": "true"
+      },
+      {
+        "label": "深色",
+        "width": 49,
+        "height": 44,
+        "pressed": "false"
+      },
+      {
+        "label": "系统",
+        "width": 49,
+        "height": 44,
+        "pressed": "false"
+      }
+    ],
+    "disabledOpacity": 0.65,
+    "overflow": 0,
+    "clipped": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "theme": "b",
+    "buttons": [
+      {
+        "label": "浅色",
+        "width": 49,
+        "height": 44,
+        "pressed": "false"
+      },
+      {
+        "label": "深色",
+        "width": 49,
+        "height": 44,
+        "pressed": "true"
+      },
+      {
+        "label": "系统",
+        "width": 49,
+        "height": 44,
+        "pressed": "false"
+      }
+    ],
+    "disabledOpacity": 0.65,
+    "overflow": 0,
+    "clipped": []
+  },
+  {
+    "width": 820,
+    "height": 1180,
+    "theme": "a",
+    "buttons": [
+      {
+        "label": "浅色",
+        "width": 49,
+        "height": 44,
+        "pressed": "true"
+      },
+      {
+        "label": "深色",
+        "width": 49,
+        "height": 44,
+        "pressed": "false"
+      },
+      {
+        "label": "系统",
+        "width": 49,
+        "height": 44,
+        "pressed": "false"
+      }
+    ],
+    "disabledOpacity": 0.65,
+    "overflow": 0,
+    "clipped": []
+  },
+  {
+    "width": 820,
+    "height": 1180,
+    "theme": "b",
+    "buttons": [
+      {
+        "label": "浅色",
+        "width": 49,
+        "height": 44,
+        "pressed": "false"
+      },
+      {
+        "label": "深色",
+        "width": 49,
+        "height": 44,
+        "pressed": "true"
+      },
+      {
+        "label": "系统",
+        "width": 49,
+        "height": 44,
+        "pressed": "false"
+      }
+    ],
+    "disabledOpacity": 0.65,
+    "overflow": 0,
+    "clipped": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "theme": "a",
+    "buttons": [
+      {
+        "label": "浅色",
+        "width": 64,
+        "height": 44,
+        "pressed": "true"
+      },
+      {
+        "label": "深色",
+        "width": 64,
+        "height": 44,
+        "pressed": "false"
+      },
+      {
+        "label": "系统",
+        "width": 64,
+        "height": 44,
+        "pressed": "false"
+      }
+    ],
+    "disabledOpacity": 0.65,
+    "overflow": 0,
+    "clipped": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "theme": "b",
+    "buttons": [
+      {
+        "label": "浅色",
+        "width": 64,
+        "height": 44,
+        "pressed": "false"
+      },
+      {
+        "label": "深色",
+        "width": 64,
+        "height": 44,
+        "pressed": "true"
+      },
+      {
+        "label": "系统",
+        "width": 64,
+        "height": 44,
+        "pressed": "false"
+      }
+    ],
+    "disabledOpacity": 0.65,
+    "overflow": 0,
+    "clipped": []
+  },
+  {
+    "width": 1180,
+    "height": 820,
+    "theme": "a",
+    "buttons": [
+      {
+        "label": "浅色",
+        "width": 64,
+        "height": 44,
+        "pressed": "true"
+      },
+      {
+        "label": "深色",
+        "width": 64,
+        "height": 44,
+        "pressed": "false"
+      },
+      {
+        "label": "系统",
+        "width": 64,
+        "height": 44,
+        "pressed": "false"
+      }
+    ],
+    "disabledOpacity": 0.65,
+    "overflow": 0,
+    "clipped": []
+  },
+  {
+    "width": 1180,
+    "height": 820,
+    "theme": "b",
+    "buttons": [
+      {
+        "label": "浅色",
+        "width": 64,
+        "height": 44,
+        "pressed": "false"
+      },
+      {
+        "label": "深色",
+        "width": 64,
+        "height": 44,
+        "pressed": "true"
+      },
+      {
+        "label": "系统",
+        "width": 64,
+        "height": 44,
+        "pressed": "false"
+      }
+    ],
+    "disabledOpacity": 0.65,
+    "overflow": 0,
+    "clipped": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "theme": "a",
+    "buttons": [
+      {
+        "label": "浅色",
+        "width": 64,
+        "height": 44,
+        "pressed": "true"
+      },
+      {
+        "label": "深色",
+        "width": 64,
+        "height": 44,
+        "pressed": "false"
+      },
+      {
+        "label": "系统",
+        "width": 64,
+        "height": 44,
+        "pressed": "false"
+      }
+    ],
+    "disabledOpacity": 0.65,
+    "overflow": 0,
+    "clipped": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "theme": "b",
+    "buttons": [
+      {
+        "label": "浅色",
+        "width": 64,
+        "height": 44,
+        "pressed": "false"
+      },
+      {
+        "label": "深色",
+        "width": 64,
+        "height": 44,
+        "pressed": "true"
+      },
+      {
+        "label": "系统",
+        "width": 64,
+        "height": 44,
+        "pressed": "false"
+      }
+    ],
+    "disabledOpacity": 0.65,
+    "overflow": 0,
+    "clipped": []
+  }
+]
