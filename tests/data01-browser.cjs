@@ -116,7 +116,7 @@ function diff(before,after) {
     assert.equal(newRecording.stores.recordingsV2.rows.length,1); assert.ok(newRecording.stores.recordingsV2.rows[0].blobSize>0);
     assert.ok(Object.values(JSON.parse(newRecording.localStorage.englishRecorderOfflineMetaV1)).some(item=>item.note==='synthetic learning note'));
     await recordContext.close();
-    const evidence={origin, browser:browser.version(), headless:true, isolatedContexts:true, serviceWorkers:'blocked', baseline:'03c62e77967046f11acfbdfc3f0974db0438ad40', newRecording, results};
+    const evidence={origin, browser:browser.version(), headless:true, isolatedContexts:true, serviceWorkers:'blocked', baseline:'4202fb878f23a95e723d709e2878a2b4c814c3d8', newRecording, results};
     fs.mkdirSync(path.join(root,'evidence'),{recursive:true});fs.writeFileSync(path.join(root,'evidence','data01-browser.json'),JSON.stringify(evidence,null,2));
     console.log(JSON.stringify(results.map(x=>({scenario:x.scenario,stages:x.stages.map(z=>({label:z.label,diff:z.diff})),errors:x.errors}))));
   } finally {await browser.close();server.close();}
