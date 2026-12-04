@@ -315,7 +315,7 @@ function init() {
     const date = editDate;
     const next = { ...meta, [date]: { ...(meta[date] || {}), lessonProgress: elements.lessonProgress.value.trim(), readCount: elements.readCount.value ? Number(elements.readCount.value) : '', note: elements.note.value.trim() } };
     try { localStorage.setItem(META_KEY, JSON.stringify(next)); }
-    catch (error) { elements.editDateStatus.textContent = `保存 ${date} 失败，输入仍保留：${error.message || error}`; return; }
+    catch (error) { elements.editDateStatus.textContent = `保存 ${date} 失败；今天：${dateContext(new Date()).key}。输入仍保留：${error.message || error}`; return; }
     meta = next; editDirty = false;
     renderCalendar(); renderMonthList(); refreshToday(true); alert(`${date} 的记录已保存。`);
   });
