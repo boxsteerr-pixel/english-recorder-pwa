@@ -379,6 +379,7 @@ function init() {
       files[files.length - 2].blob = new Blob([csvFor(month, selected)], { type: 'text/csv;charset=utf-8' });
       const total = files.reduce((sum,file)=>sum+file.blob.size,0), describe = processed => `录音 ${audio.length} 个，数据 ${(total/1048576).toFixed(1)} MiB；已处理 ${total ? Math.round(processed/total*100) : 100}%`;
       const result = await zip(files, {signal:packController.signal,onProgress:({processed})=>{elements.packStatus.textContent=describe(processed)}});
+      if (packController.signal.aborted) throw new DOMException('已取消', 'AbortError');
       const start = segment ? (segment - 1) * 7 + 1 : 1, end = segment ? Math.min(segment * 7, new Date(Number(month.slice(0,4)), Number(month.slice(5,7)), 0).getDate()) : new Date(Number(month.slice(0,4)), Number(month.slice(5,7)), 0).getDate();
       const name = `${month}_${start}-${end}日_英语录音打包.zip`;
       packedUrl=URL.createObjectURL(result);elements.packDownload.href=packedUrl;elements.packDownload.download=name;elements.packDownload.classList.remove('hidden');

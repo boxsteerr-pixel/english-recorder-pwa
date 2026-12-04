@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { zip, shareBackup, sha256Blob } from '../app.js';
 
 test('streamed SHA-256 matches independent implementation and supports cancellation', async () => {
@@ -11,6 +11,16 @@ test('streamed SHA-256 matches independent implementation and supports cancellat
   }
   const controller = new AbortController();
   await assert.rejects(sha256Blob(new Blob([new Uint8Array(2 * 1024 * 1024)]), { signal:controller.signal, onProgress:()=>controller.abort() }), {name:'AbortError'});
+});
+
+test('SHA-256 matches independent hashing at padding and chunk boundaries with random inputs', async () => {
+  const sizes = [0, 1, 54, 55, 56, 57, 63, 64, 65, 119, 120, 127, 128, 129,
+    1048575, 1048576, 1048577, 1048631, 1048632, 2097151, 2097152, 2097153];
+  for (let i = 0; i < 16; i++) sizes.push(randomBytes(4).readUInt32BE() % 1500000);
+  for (const size of sizes) {
+    const input = randomBytes(size);
+    assert.equal(await sha256Blob(new Blob([input])), createHash('sha256').update(input).digest('hex'), `size ${size}`);
+  }
 });
 
 test('ZIP stores UTF-8 names and original bytes with progress', async () => {

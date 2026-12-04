@@ -1,5 +1,5 @@
 {
-  "origin": "http://127.0.0.1:7512",
+  "origin": "http://127.0.0.1:11860",
   "browser": "158.0.4370.45",
   "headless": true,
   "isolatedContexts": true,
@@ -17,9 +17,9 @@
             "mime": "audio/mp4;codecs=mp4a.40.2",
             "seconds": 1,
             "id": "2026-12-03-2026-12-03_英语15分钟.m4a",
-            "sha256": "945ded02760c7bffdc6143abc2deb6dbe4eeb06e7ec3fa1e7174078052fadb28",
+            "sha256": "0a7f7afdebb71cb35811eb77e36397dae2666ae2375eaf7d895a307890a59766",
             "blobType": "audio/mp4;codecs=mp4a.40.2",
-            "blobSize": 12897
+            "blobSize": 12581
           }
         ]
       }
