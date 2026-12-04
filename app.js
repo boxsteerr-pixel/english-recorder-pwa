@@ -269,15 +269,17 @@ function init() {
   let recorder, stream, chunks = [], elapsed = 0, startedAt = 0, tick, paused = false, audioUrl, latestRecording, activeSession, sealedSession;
   const screenWakeLock = new WakeLockController(navigator);
   const current = () => ({ now: new Date(), context: dateContext(new Date()) });
-  const refreshToday = () => {
+  const refreshToday = (preserveInputs = false) => {
     const { now, context } = current(), lesson = lessonForDate(now), record = meta[context.key];
     elements.todayText.textContent = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 · 课内10分钟 + Lesson ${lesson.number} 5分钟`;
     elements.outsideTask.textContent = `新概念英语第二册 · Lesson ${lesson.number}`;
     elements.lessonNum.textContent = `Lesson ${lesson.number}`;
     elements.weekRange.textContent = `${localDate(lesson.start)} ～ ${localDate(lesson.end)}`;
-    elements.lessonProgress.value = record?.lessonProgress || '';
-    elements.readCount.value = record?.readCount || '';
-    elements.note.value = record?.note || '';
+    if (!preserveInputs) {
+      elements.lessonProgress.value = record?.lessonProgress || '';
+      elements.readCount.value = record?.readCount || '';
+      elements.note.value = record?.note || '';
+    }
     if (record?.done) elements.status.textContent = '今日已完成';
     return { context, lesson };
   };
@@ -292,13 +294,13 @@ function init() {
   elements.start.addEventListener('click', async () => { const now = new Date(), lesson = lessonForDate(now); activeSession = createRecordingSession(now, lesson.number); try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); const mime = preferredMime(); recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); chunks = []; recorder.addEventListener('dataavailable', (event) => { if (event.data.size) chunks.push(event.data); }); recorder.addEventListener('stop', async () => { const session = sealedSession; if (!session) return; const actualMime = recorder.mimeType || mime || 'audio/webm', blob = new Blob(chunks, { type: actualMime }), filename = recordingFilename(session.date, actualMime); if (audioUrl) URL.revokeObjectURL(audioUrl); audioUrl = URL.createObjectURL(blob); latestRecording = { blob, filename, mime: actualMime }; elements.player.src = audioUrl; elements.player.classList.remove('hidden'); await saveAudio({ date: session.date, filename, mime: actualMime, blob, seconds: session.seconds }); meta[session.date] = { ...(meta[session.date] || {}), audioFilename: filename, audioFormat: actualMime }; localStorage.setItem(META_KEY, JSON.stringify(meta)); elements.fileInfo.textContent = `${filename} · ${Math.round(blob.size / 1024)}KB · ${actualMime}`; elements.saveBox.classList.remove('hidden'); saveMeta(session.date, session.lessonNumber, session.seconds >= secondsPerDay, session.seconds); stream?.getTracks().forEach((track) => track.stop()); sealedSession = undefined; activeSession = undefined; elements.start.disabled = false; setRecordingState('saved'); }); recorder.start(); await screenWakeLock.acquire(); startedAt = Date.now(); tick = setInterval(() => { elapsed = Math.floor((Date.now() - startedAt) / 1000); updateTimer(); }, 500); elements.start.disabled = true; elements.pause.disabled = false; elements.stop.disabled = false; setRecordingState('recording'); } catch (error) { activeSession = undefined; alert(`无法启动麦克风：${error.message || error}`); } });
   elements.pause.addEventListener('click', async () => { if (!recorder) return; if (!paused) { recorder.pause(); clearInterval(tick); await screenWakeLock.release(); paused = true; elements.pause.textContent = '继续'; setRecordingState('paused'); } else { recorder.resume(); await screenWakeLock.acquire(); startedAt = Date.now() - elapsed * 1000; tick = setInterval(() => { elapsed = Math.floor((Date.now() - startedAt) / 1000); updateTimer(); }, 500); paused = false; elements.pause.textContent = '暂停'; setRecordingState('recording'); } });
   elements.stop.addEventListener('click', async () => { if (recorder?.state === 'inactive' || !activeSession) return; sealedSession = sealRecordingSession(activeSession, elapsed); elapsed = finishRecordingSession(sealedSession.seconds).nextElapsed; clearInterval(tick); updateTimer(); await screenWakeLock.release(); elements.pause.disabled = true; elements.stop.disabled = true; setRecordingState('saving'); recorder.stop(); });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { refreshToday(); renderCalendar(); renderMonthList(); if (recorder?.state === 'recording' && !paused) screenWakeLock.acquire(); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { refreshToday(true); renderCalendar(); renderMonthList(); if (recorder?.state === 'recording' && !paused) screenWakeLock.acquire(); } });
   const saveToFiles = async (blob, filename, type) => {
     if (typeof File !== 'function') return download(blob, filename);
     const file = new File([blob], filename, { type });
     return shareFile(file, navigator, () => download(blob, filename));
   };
-  elements.saveRecord.addEventListener('click', () => { const { context, lesson } = refreshToday(); saveMeta(context.key, lesson.number, meta[context.key]?.done || elapsed >= secondsPerDay); alert('今日记录已保存。'); });
+  elements.saveRecord.addEventListener('click', () => { const { context, lesson } = refreshToday(true); saveMeta(context.key, lesson.number, meta[context.key]?.done || elapsed >= secondsPerDay); alert('今日记录已保存。'); });
   elements.exportCsv.addEventListener('click', async () => {
     const month = dateContext(new Date()).month; await saveToFiles(new Blob([csvFor(month, meta)], { type: 'text/csv;charset=utf-8' }), `${month}_英语录音记录.csv`, 'text/csv;charset=utf-8');
   });
