@@ -1,0 +1,12 @@
+import { zip } from '../app.js';
+import { performance, monitorEventLoopDelay } from 'node:perf_hooks';
+const mb = Number(process.argv[2] || 100), days = Number(process.argv[3] || 30);
+const bytes = Buffer.alloc(Math.floor(mb * 1024 * 1024 / days), 0x61);
+const files = Array.from({ length: days }, (_, i) => ({ name: `audio/${i + 1}_英语.m4a`, blob: new Blob([bytes]) }));
+const delay = monitorEventLoopDelay({ resolution: 10 }); delay.enable();
+await new Promise(resolve => setTimeout(resolve, 20));
+const before = process.memoryUsage(), begin = performance.now();
+const result = await zip(files);
+const duration = performance.now() - begin, after = process.memoryUsage();
+await new Promise(resolve => setTimeout(resolve, 20)); delay.disable();
+console.log(JSON.stringify({ mb, days, bytes: result.size, durationMs: Math.round(duration), rssBefore: before.rss, rssAfter: after.rss, arrayBuffersBefore: before.arrayBuffers, arrayBuffersAfter: after.arrayBuffers, maxLoopDelayMs: Math.round(delay.max / 1e6) }));

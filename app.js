@@ -252,22 +252,47 @@ const u16 = (n) => new Uint8Array([n & 255, (n >>> 8) & 255]);
 const u32 = (n) => new Uint8Array([n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]);
 const join = (parts) => { const out = new Uint8Array(parts.reduce((total, part) => total + part.length, 0)); let offset = 0; for (const part of parts) { out.set(part, offset); offset += part.length; } return out; };
 function dosTime(date = new Date()) { return { time: (date.getHours() << 11) | (date.getMinutes() << 5) | Math.floor(date.getSeconds() / 2), date: ((date.getFullYear() - 1980) << 9) | ((date.getMonth() + 1) << 5) | date.getDate() }; }
-async function zip(files) {
-  const encoder = new TextEncoder(), locals = [], central = []; let offset = 0;
+export async function zip(files, { onProgress = () => {}, signal } = {}) {
+  const encoder = new TextEncoder(), locals = [], central = []; let offset = 0, processed = 0;
+  const total = files.reduce((sum, file) => sum + file.blob.size, 0);
+  if (new Set(files.map(file => file.name)).size !== files.length) throw new Error('存在重名文件，无法安全打包');
+  if (files.length > 65535 || total > 0xffffffff) throw new Error('文件过大，请选择按周备份');
   for (const file of files) {
-    const name = encoder.encode(file.name), data = new Uint8Array(await file.blob.arrayBuffer()), checksum = crc32(data), time = dosTime();
-    const local = join([u32(0x04034b50), u16(20), u16(0), u16(0), u16(time.time), u16(time.date), u32(checksum), u32(data.length), u32(data.length), u16(name.length), u16(0), name, data]);
-    locals.push(local);
-    central.push(join([u32(0x02014b50), u16(20), u16(20), u16(0), u16(0), u16(time.time), u16(time.date), u32(checksum), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset), name]));
-    offset += local.length;
+    if (signal?.aborted) throw new DOMException('已取消', 'AbortError');
+    const name = encoder.encode(file.name), size = file.blob.size, time = dosTime();
+    if (name.length > 65535 || offset + size + name.length + 30 > 0xffffffff) throw new Error('文件过大，请选择按周备份');
+    let crc = 0xffffffff;
+    for (let position = 0; position < size; position += 1024 * 1024) {
+      if (signal?.aborted) throw new DOMException('已取消', 'AbortError');
+      const bytes = new Uint8Array(await file.blob.slice(position, position + 1024 * 1024).arrayBuffer());
+      for (let i = 0; i < bytes.length; i++) crc = crcTable[(crc ^ bytes[i]) & 255] ^ (crc >>> 8);
+      processed += bytes.length; onProgress({ processed, total });
+      await new Promise(resolve => setTimeout(resolve, 0));
+    }
+    const checksum = (crc ^ 0xffffffff) >>> 0;
+    const local = join([u32(0x04034b50), u16(20), u16(0x800), u16(0), u16(time.time), u16(time.date), u32(checksum), u32(size), u32(size), u16(name.length), u16(0), name]);
+    locals.push(local, file.blob);
+    central.push(join([u32(0x02014b50), u16(20), u16(20), u16(0x800), u16(0), u16(time.time), u16(time.date), u32(checksum), u32(size), u32(size), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset), name]));
+    offset += local.length + size;
   }
-  const localData = join(locals), centralData = join(central);
-  return new Blob([localData, centralData, join([u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(centralData.length), u32(localData.length), u16(0)])], { type: 'application/zip' });
+  if (signal?.aborted) throw new DOMException('已取消', 'AbortError');
+  const centralData = join(central);
+  if (offset + centralData.length > 0xffffffff) throw new Error('文件过大，请选择按周备份');
+  onProgress({ processed, total });
+  return new Blob([...locals, centralData, join([u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(centralData.length), u32(offset), u16(0)])], { type: 'application/zip' });
+}
+
+export async function shareBackup(file, navigatorLike) {
+  try {
+    if (!navigatorLike?.share || !navigatorLike?.canShare?.({ files: [file] })) return 'unsupported';
+    await navigatorLike.share({ files: [file], title: file.name });
+    return 'shared';
+  } catch (error) { return error?.name === 'AbortError' ? 'cancelled' : 'failed'; }
 }
 
 function init() {
   const $ = (id) => document.getElementById(id);
-  const elements = ['todayText', 'outsideTask', 'lessonNum', 'weekRange', 'timer', 'bar', 'phase', 'status', 'recordingState', 'start', 'pause', 'stop', 'player', 'saveBox', 'fileInfo', 'downloadAudio', 'lessonProgress', 'readCount', 'note', 'saveRecord', 'calendar', 'monthList', 'packMonth', 'packBtn', 'packStatus', 'exportCsv', 'secureWarn'].reduce((all, id) => ({ ...all, [id]: $(id) }), {});
+  const elements = ['todayText', 'outsideTask', 'lessonNum', 'weekRange', 'timer', 'bar', 'phase', 'status', 'recordingState', 'start', 'pause', 'stop', 'player', 'saveBox', 'fileInfo', 'downloadAudio', 'lessonProgress', 'readCount', 'note', 'saveRecord', 'calendar', 'monthList', 'packMonth', 'packWeek', 'packBtn', 'packCancel', 'packShare', 'packDownload', 'packStatus', 'exportCsv', 'secureWarn'].reduce((all, id) => ({ ...all, [id]: $(id) }), {});
   let meta = JSON.parse(localStorage.getItem(META_KEY) || '{}');
   let recorder, stream, chunks = [], elapsed = 0, startedAt = 0, tick, paused = false, audioUrl, latestRecording, activeSession, sealedSession;
   const screenWakeLock = new WakeLockController(navigator);
@@ -314,7 +339,43 @@ function init() {
       alert(`无法打开“存储到文件”：${error.message || error}`);
     }
   });
-  elements.packBtn.addEventListener('click', async () => { const month = elements.packMonth.value; elements.packStatus.textContent = '正在生成 ZIP…'; try { const audio = await monthlyAudio(month), selected = Object.fromEntries(Object.entries(meta).filter(([key]) => key.startsWith(month))); const files = audio.map((record) => ({ name: `audio/${record.filename}`, blob: record.blob })); files.push({ name: 'record.csv', blob: new Blob([csvFor(month, meta)], { type: 'text/csv;charset=utf-8' }) }, { name: 'record.json', blob: new Blob([JSON.stringify(selected, null, 2)], { type: 'application/json' }) }); await saveToFiles(await zip(files), `${month}_英语录音打包.zip`, 'application/zip'); elements.packStatus.textContent = `已打开存储面板，包含录音 ${audio.length} 个。`; } catch (error) { elements.packStatus.textContent = `打包失败：${error.message || error}`; } });
+  let packController, packedFile, packedUrl;
+  elements.packCancel.addEventListener('click', () => packController?.abort());
+  elements.packBtn.addEventListener('click', async () => {
+    if (packController) return;
+    const month = elements.packMonth.value, week = Number(elements.packWeek.value);
+    if (!/^\d{4}-\d{2}$/.test(month)) { elements.packStatus.textContent = '请选择月份。'; return; }
+    packController = new AbortController();
+    elements.packBtn.disabled = true; elements.packCancel.disabled = false; elements.packShare.disabled = true;
+    elements.packDownload.classList.add('hidden');
+    if (packedUrl) URL.revokeObjectURL(packedUrl);
+    packedFile = undefined; packedUrl = undefined;
+    elements.packStatus.textContent = '正在读取录音…';
+    try {
+      const inRange = date => date.startsWith(month) && (!week || Math.floor((Number(date.slice(8, 10)) - 1) / 7) + 1 === week);
+      const audio = (await monthlyAudio(month)).filter(record => inRange(record.date));
+      const selected = Object.fromEntries(Object.entries(meta).filter(([key]) => inRange(key)));
+      const files = audio.map(record => ({ name: `audio/${record.filename}`, blob: record.blob }));
+      files.push({ name: 'record.csv', blob: new Blob([csvFor(month, selected)], { type: 'text/csv;charset=utf-8' }) }, { name: 'record.json', blob: new Blob([JSON.stringify(selected, null, 2)], { type: 'application/json' }) });
+      const size = files.reduce((sum, file) => sum + file.blob.size, 0);
+      const describe = processed => `录音 ${audio.length} 个，数据 ${(size / 1048576).toFixed(1)} MiB；已处理 ${size ? Math.round(processed / size * 100) : 100}%`;
+      elements.packStatus.textContent = describe(0);
+      const result = await zip(files, { signal: packController.signal, onProgress: ({ processed }) => { elements.packStatus.textContent = describe(processed); } });
+      const name = `${month}${week ? `_第${week}周` : ''}_英语录音打包.zip`;
+      packedUrl = URL.createObjectURL(result);
+      elements.packDownload.href = packedUrl; elements.packDownload.download = name; elements.packDownload.classList.remove('hidden');
+      packedFile = typeof File === 'function' ? new File([result], name, { type: 'application/zip' }) : undefined;
+      elements.packShare.disabled = !packedFile;
+      elements.packStatus.textContent = `ZIP 已生成。${describe(size)}。请选择保存到文件或下载 ZIP。`;
+    } catch (error) { elements.packStatus.textContent = error?.name === 'AbortError' ? '已取消生成，原始录音未更改。' : `生成失败：${error.message || error}`; }
+    finally { packController = undefined; elements.packBtn.disabled = false; elements.packCancel.disabled = true; }
+  });
+  elements.packShare.addEventListener('click', async () => {
+    if (!packedFile) return;
+    const result = await shareBackup(packedFile, navigator);
+    elements.packStatus.textContent = ({ shared: '分享操作已完成；请在目标位置确认文件。', cancelled: '已取消分享，ZIP 仍可保存或下载。', unsupported: '此浏览器不支持文件分享，请点击下载 ZIP。', failed: '分享失败，请点击下载 ZIP 重试。' })[result];
+  });
+  elements.packDownload.addEventListener('click', () => { elements.packStatus.textContent = '已请求下载，请在浏览器或文件 App 中确认是否保存。'; });
   (async () => { meta = await repairLegacyRecords(meta); refreshToday(); renderCalendar(); renderMonthList(); updateTimer(); })();
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
 }
