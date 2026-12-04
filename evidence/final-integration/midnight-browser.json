@@ -1,0 +1,367 @@
+{
+  "browser": "158.0.4370.45",
+  "clock": "simulated UTC",
+  "visibility": "synthetic event",
+  "results": [
+    {
+      "label": "draft-visibility-and-double-save",
+      "result": "pass",
+      "originalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2026-10-02",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-10-01",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ],
+      "finalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2026-10-02",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-10-01",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ]
+    },
+    {
+      "label": "draft-direct-save",
+      "result": "pass",
+      "originalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2026-10-02",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-10-01",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ],
+      "finalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2026-10-02",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-10-01",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ]
+    },
+    {
+      "label": "failed-save-retry",
+      "result": "pass",
+      "originalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2026-10-02",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-10-01",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ],
+      "finalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2026-10-02",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-10-01",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ]
+    },
+    {
+      "label": "no-draft-switch",
+      "result": "pass",
+      "originalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2026-10-02",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-10-01",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ],
+      "finalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2026-10-02",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-10-01",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ]
+    },
+    {
+      "label": "saved-before-midnight",
+      "result": "pass",
+      "originalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2026-10-02",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-10-01",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ],
+      "finalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2026-10-02",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-10-01",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ]
+    },
+    {
+      "label": "month",
+      "result": "pass",
+      "originalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2026-11-01",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-10-31",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ],
+      "finalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2026-11-01",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-10-31",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ]
+    },
+    {
+      "label": "year",
+      "result": "pass",
+      "originalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2027-01-01",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-12-31",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ],
+      "finalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2027-01-01",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-12-31",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ]
+    },
+    {
+      "label": "recording-without-edit",
+      "result": "pass",
+      "originalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2026-10-02",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-10-01",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ],
+      "finalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2026-10-02",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-10-01",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ]
+    },
+    {
+      "label": "recording-manual-interleave",
+      "result": "pass",
+      "originalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2026-10-02",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-10-01",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ],
+      "finalRecordings": [
+        {
+          "id": "synthetic-next",
+          "date": "2026-10-02",
+          "filename": "next.m4a",
+          "mime": "audio/mp4",
+          "seconds": 20,
+          "sha256": "c6c1c9a9c8543f1e4cd980064cf1625eeb61a90703b2464fff039f21682508b3"
+        },
+        {
+          "id": "synthetic-old",
+          "date": "2026-10-01",
+          "filename": "old.m4a",
+          "mime": "audio/mp4",
+          "seconds": 900,
+          "sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      ]
+    }
+  ]
+}

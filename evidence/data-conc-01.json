@@ -1,0 +1,13 @@
+{
+  "browser": "158.0.4370.45",
+  "origin": "isolated localhost",
+  "tests": [
+    "same-date fields",
+    "contended exclusive lock and no early write",
+    "recording and study fields",
+    "lock queue across midnight (simulated UTC clock)",
+    "unsupported locks fail closed",
+    "malformed metadata fails closed"
+  ],
+  "result": "pass"
+}
