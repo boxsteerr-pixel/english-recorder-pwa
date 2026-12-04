@@ -300,7 +300,12 @@ function init() {
     const file = new File([blob], filename, { type });
     return shareFile(file, navigator, () => download(blob, filename));
   };
-  elements.saveRecord.addEventListener('click', () => { const { context, lesson } = refreshToday(true); saveMeta(context.key, lesson.number, meta[context.key]?.done || elapsed >= secondsPerDay); alert('今日记录已保存。'); });
+  elements.saveRecord.addEventListener('click', () => {
+    const { context } = refreshToday(true);
+    meta[context.key] = { ...(meta[context.key] || {}), lessonProgress: elements.lessonProgress.value.trim(), readCount: elements.readCount.value ? Number(elements.readCount.value) : '', note: elements.note.value.trim() };
+    localStorage.setItem(META_KEY, JSON.stringify(meta));
+    renderCalendar(); renderMonthList(); alert('今日记录已保存。');
+  });
   elements.exportCsv.addEventListener('click', async () => {
     const month = dateContext(new Date()).month; await saveToFiles(new Blob([csvFor(month, meta)], { type: 'text/csv;charset=utf-8' }), `${month}_英语录音记录.csv`, 'text/csv;charset=utf-8');
   });
