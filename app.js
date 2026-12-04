@@ -249,6 +249,26 @@ function init() {
   let meta = JSON.parse(localStorage.getItem(META_KEY) || '{}');
   let recorder, stream, chunks = [], elapsed = 0, startedAt = 0, tick, paused = false, audioUrl, latestRecording, activeSession, sealedSession;
   let editDate = dateContext(new Date()).key, editDirty = false;
+  const dirtyFields = new Set();
+  let savingRecord = false;
+  const readLatestMeta = () => {
+    const raw = localStorage.getItem(META_KEY);
+    if (raw === null) return {};
+    const value = JSON.parse(raw);
+    if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('学习记录数据格式异常');
+    return value;
+  };
+  const updateMeta = async (date, patch) => {
+    if (!navigator.locks?.request) throw new Error('浏览器不支持安全并发保存，请使用支持 Web Locks 的浏览器');
+    return navigator.locks.request('english-recorder-meta-v1', { mode: 'exclusive' }, () => {
+      const latest = readLatestMeta();
+      if (Object.prototype.hasOwnProperty.call(latest, date) && (!latest[date] || typeof latest[date] !== 'object' || Array.isArray(latest[date]))) throw new Error('该日期的学习记录格式异常');
+      const next = { ...latest, [date]: { ...(latest[date] || {}), ...patch } };
+      localStorage.setItem(META_KEY, JSON.stringify(next));
+      meta = next;
+      return next;
+    });
+  };
   const screenWakeLock = new WakeLockController(navigator);
   const current = () => ({ now: new Date(), context: dateContext(new Date()) });
   const refreshToday = (preserveInputs = false) => {
@@ -274,7 +294,7 @@ function init() {
   refreshToday();
   const updateTimer = () => { const phase = phaseForSeconds(elapsed); elements.timer.textContent = formatTime(elapsed); elements.bar.style.width = `${Math.min(100, elapsed / secondsPerDay * 100)}%`; elements.phase.textContent = phase.label; };
   const setRecordingState = (state) => { const next = recordingStatus(state); elements.recordingState.textContent = next.text; elements.recordingState.dataset.tone = next.tone; elements.status.textContent = next.text; };
-  const saveMeta = (date, lessonNumber, done, seconds = elapsed, audio = {}) => { const next = { ...meta, [date]: { ...(meta[date] || {}), ...audio, done: Boolean(done), seconds, lessonNumber } }; localStorage.setItem(META_KEY, JSON.stringify(next)); meta = next; elements.status.textContent = done ? '今日已完成' : '已保存'; renderCalendar(); renderMonthList(); };
+  const saveMeta = async (date, lessonNumber, done, seconds = elapsed, audio = {}) => { await updateMeta(date, { ...audio, done: Boolean(done), seconds, lessonNumber }); elements.status.textContent = done ? '今日已完成' : '已保存'; renderCalendar(); renderMonthList(); };
   const renderCalendar = () => { const now = new Date(), year = now.getFullYear(), month = now.getMonth(); elements.calendar.innerHTML = ''; for (let blank = 0; blank < new Date(year, month, 1).getDay(); blank += 1) elements.calendar.append(document.createElement('div')); for (let day = 1; day <= new Date(year, month + 1, 0).getDate(); day += 1) { const key = `${year}-${pad(month + 1)}-${pad(day)}`, cell = document.createElement('div'); cell.className = `day${meta[key]?.done ? ' done' : ''}`; cell.innerHTML = `<b>${day}</b><span>${meta[key]?.done ? '✅' : '—'}</span>`; elements.calendar.append(cell); } };
   async function renderMonthList() { const month = dateContext(new Date()).month, audio = await monthlyAudio(month), byDate = Object.fromEntries(audio.map((record) => [record.date, record])); const keys = [...new Set([...Object.keys(meta).filter((key) => key.startsWith(month)), ...audio.map((record) => record.date)])].sort(); elements.monthList.innerHTML = keys.length ? keys.map((key) => { const record = meta[key] || {}, file = byDate[key], seconds = Number(record.seconds || file?.seconds || 0); return `<div class="list-row"><b>${key}</b> ${record.done ? '✅' : '⚠️'} · ${Math.floor(seconds / 60)}分${seconds % 60}秒<br>${file ? `🎙 ${file.filename}` : '尚无录音文件'}</div>`; }).join('') : '暂无记录'; }
   let pendingAudio, savingAudio = false;
@@ -284,7 +304,7 @@ function init() {
     try {
       const { session, filename, mime, blob } = pendingAudio;
       if (!pendingAudio.stored) { await saveAudio({ date: session.date, filename, mime, blob, seconds: session.seconds }); pendingAudio.stored = true; }
-      saveMeta(session.date, session.lessonNumber, session.seconds >= secondsPerDay, session.seconds, { audioFilename: filename, audioFormat: mime });
+      await saveMeta(session.date, session.lessonNumber, session.seconds >= secondsPerDay, session.seconds, { audioFilename: filename, audioFormat: mime });
       pendingAudio = undefined; elements.audioSaveStatus.textContent = '录音已保存到工具本地';
       elements.fileInfo.textContent = `${filename} · ${Math.round(blob.size / 1024)}KB · ${mime}`;
       elements.retryAudio.classList.add('hidden'); elements.start.disabled = false; setRecordingState('saved'); refreshToday(true);
@@ -328,17 +348,29 @@ function init() {
   };
   for (const field of [elements.note, elements.lessonProgress, elements.readCount]) {
     field.addEventListener('focus', () => refreshToday(true));
-    field.addEventListener('input', () => { editDirty = true; refreshToday(true); });
+    field.addEventListener('input', () => { dirtyFields.add(field.id); editDirty = true; refreshToday(true); });
   }
+  window.addEventListener('storage', event => {
+    if (event.key !== META_KEY) return;
+    try { meta = readLatestMeta(); if (!editDirty && !savingRecord) refreshToday(); renderCalendar(); renderMonthList(); }
+    catch (error) { elements.editDateStatus.textContent = `读取最新记录失败：${error.message || error}`; }
+  });
   setInterval(() => refreshToday(true), 30000);
-  elements.saveRecord.addEventListener('click', () => {
+  elements.saveRecord.addEventListener('click', async () => {
+    if (savingRecord) return;
     refreshToday(true);
     const date = editDate;
-    const next = { ...meta, [date]: { ...(meta[date] || {}), lessonProgress: elements.lessonProgress.value.trim(), readCount: elements.readCount.value ? Number(elements.readCount.value) : '', note: elements.note.value.trim() } };
-    try { localStorage.setItem(META_KEY, JSON.stringify(next)); }
-    catch (error) { elements.editDateStatus.textContent = `保存 ${date} 失败；今天：${dateContext(new Date()).key}。输入仍保留：${error.message || error}`; return; }
-    meta = next; editDirty = false;
-    renderCalendar(); renderMonthList(); refreshToday(true); alert(`${date} 的记录已保存。`);
+    const patch = {};
+    if (dirtyFields.has('lessonProgress')) patch.lessonProgress = elements.lessonProgress.value.trim();
+    if (dirtyFields.has('readCount')) patch.readCount = elements.readCount.value ? Number(elements.readCount.value) : '';
+    if (dirtyFields.has('note')) patch.note = elements.note.value.trim();
+    savingRecord = true; elements.saveRecord.disabled = true;
+    for (const field of [elements.note, elements.lessonProgress, elements.readCount]) field.disabled = true;
+    try {
+      await updateMeta(date, patch); dirtyFields.clear(); editDirty = false;
+      renderCalendar(); renderMonthList(); refreshToday(); alert(`${date} 的记录已保存。`);
+    } catch (error) { elements.editDateStatus.textContent = `保存 ${date} 失败；今天：${dateContext(new Date()).key}。输入仍保留：${error?.message || error}`; }
+    finally { savingRecord = false; elements.saveRecord.disabled = false; for (const field of [elements.note, elements.lessonProgress, elements.readCount]) field.disabled = false; }
   });
   elements.exportCsv.addEventListener('click', async () => {
     const month = dateContext(new Date()).month; await saveToFiles(new Blob([csvFor(month, meta)], { type: 'text/csv;charset=utf-8' }), `${month}_英语录音记录.csv`, 'text/csv;charset=utf-8');
