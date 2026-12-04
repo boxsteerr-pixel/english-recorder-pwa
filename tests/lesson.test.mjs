@@ -127,8 +127,8 @@ test('tries the iPad share sheet even when canShare incorrectly reports false', 
   assert.equal(downloaded, false);
 });
 
-test('uses the system share flow for CSV and monthly ZIP exports', () => {
+test('uses separate generation and share actions for monthly ZIP exports', () => {
   const app = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
   assert.match(app, /elements\.exportCsv\.addEventListener\('click',[\s\S]*?saveToFiles/);
-  assert.match(app, /elements\.packBtn\.addEventListener\('click',[\s\S]*?saveToFiles/);
+  assert.match(app, /elements\.packShare\.addEventListener\('click',[\s\S]*?shareBackup/);
 });

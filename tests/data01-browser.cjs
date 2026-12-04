@@ -80,8 +80,10 @@ function diff(before,after) {
       for(let i=0;i<(s.restarts||0);i++){await page.reload();await page.waitForTimeout(500);const snap=await snapshot(page);stages.push({label:`restart-${i+1}`,snapshot:snap,diff:diff(before,snap)});}
       if (['D','E','K','L'].includes(s.id)) {
         await page.locator('#packMonth').fill('2026-10');
-        const pending = page.waitForEvent('download', {timeout:15000});
         await page.locator('#packBtn').click();
+        await page.locator('#packDownload').waitFor({state:'visible',timeout:15000});
+        const pending = page.waitForEvent('download', {timeout:15000});
+        await page.locator('#packDownload').click();
         const download = await pending;
         fs.mkdirSync(path.join(root,'evidence'),{recursive:true});
         await download.saveAs(path.join(root,'evidence',`synthetic-${s.id}.zip`));

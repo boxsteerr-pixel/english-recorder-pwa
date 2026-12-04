@@ -86,8 +86,6 @@ const DB_NAME = 'EnglishRecorderOfflineDB';
 const STORE_NAME = 'recordingsV2';
 const LEGACY_STORE_NAME = 'recordings';
 const META_KEY = 'englishRecorderOfflineMetaV1';
-const LEGACY_REPAIR_KEY = 'englishRecorderLegacyRepairV1';
-const LEGACY_REPAIR_DATE = '2026-09-04';
 const secondsPerDay = 900;
 const pad = (value) => String(value).padStart(2, '0');
 const localDate = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
@@ -106,30 +104,15 @@ async function database() {
   return db;
 }
 
-function readRecords(db, storeName) {
-  return new Promise((resolve, reject) => {
-    const request = db.transaction(storeName, 'readonly').objectStore(storeName).getAll();
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
-
-function writeRecords(db, records) {
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction(STORE_NAME, 'readwrite');
-    records.forEach((record) => transaction.objectStore(STORE_NAME).put(record));
-    transaction.oncomplete = resolve;
-    transaction.onerror = () => reject(transaction.error);
-  });
-}
 
 async function saveAudio(record) {
   const db = await database();
   return new Promise((resolve, reject) => {
     const transaction = db.transaction(STORE_NAME, 'readwrite');
-    transaction.objectStore(STORE_NAME).put({ ...record, id: record.id || `${record.date}-${record.filename || 'audio'}` });
     transaction.oncomplete = resolve;
-    transaction.onerror = () => reject(transaction.error);
+    transaction.onerror = () => reject(transaction.error || new Error('录音事务失败'));
+    transaction.onabort = () => reject(transaction.error || new Error('录音事务已中止'));
+    transaction.objectStore(STORE_NAME).put({ ...record, id: record.id || `${record.date}-${record.filename || 'audio'}` });
   });
 }
 
@@ -151,49 +134,6 @@ async function monthlyAudio(month) {
   return batches.flat().sort((a, b) => a.date.localeCompare(b.date) || a.sourceStore.localeCompare(b.sourceStore) || String(a.sourceKey).localeCompare(String(b.sourceKey)));
 }
 
-async function allAudio() {
-  return readRecords(await database(), STORE_NAME);
-}
-
-function audioDuration(blob) {
-  if (typeof Audio !== 'function' || !blob) return Promise.resolve(0);
-  return new Promise((resolve) => {
-    const url = URL.createObjectURL(blob), player = new Audio();
-    const finish = (value) => { URL.revokeObjectURL(url); resolve(Number.isFinite(value) ? Math.round(value) : 0); };
-    player.onloadedmetadata = () => finish(player.duration);
-    player.onerror = () => finish(0);
-    player.src = url;
-  });
-}
-
-async function repairLegacyRecords(meta) {
-  if (localStorage.getItem(LEGACY_REPAIR_KEY)) return meta;
-  const audio = await allAudio();
-  const legacy = audio.filter(needsLegacyRepair);
-  if (!legacy.length) { localStorage.setItem(LEGACY_REPAIR_KEY, 'done'); return meta; }
-  const repaired = await Promise.all(legacy.map(async (record, index) => {
-    const mime = record.mime || record.blob?.type || 'audio/mp4';
-    const base = recordingFilename(LEGACY_REPAIR_DATE, mime);
-    const filename = legacy.length === 1 ? base : base.replace('.', `_旧录音${index + 1}.`);
-    const seconds = Number(record.seconds) || await audioDuration(record.blob);
-    return { ...record, date: LEGACY_REPAIR_DATE, filename, seconds, id: `${LEGACY_REPAIR_DATE}-legacy-${index + 1}` };
-  }));
-  const db = await database();
-  await writeRecords(db, [...audio.filter((record) => !needsLegacyRepair(record)), ...repaired]);
-  const migrated = { ...(meta[LEGACY_REPAIR_DATE] || {}) };
-  for (const [date, record] of Object.entries(meta)) {
-    if (date === LEGACY_REPAIR_DATE) continue;
-    Object.assign(migrated, record, { seconds: Number(migrated.seconds || 0) + Number(record.seconds || 0) });
-    delete meta[date];
-  }
-  migrated.seconds = Math.max(Number(migrated.seconds || 0), repaired.reduce((total, record) => total + Number(record.seconds || 0), 0));
-  migrated.done = migrated.seconds >= secondsPerDay;
-  migrated.audioFilename = repaired.map((record) => record.filename).join('、');
-  meta[LEGACY_REPAIR_DATE] = migrated;
-  localStorage.setItem(META_KEY, JSON.stringify(meta));
-  localStorage.setItem(LEGACY_REPAIR_KEY, 'done');
-  return meta;
-}
 
 function preferredMime() {
   for (const mime of ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm;codecs=opus', 'audio/webm']) {
@@ -244,27 +184,68 @@ const crcTable = (() => {
   for (let i = 0; i < 256; i += 1) { let value = i; for (let bit = 0; bit < 8; bit += 1) value = (value & 1) ? 0xedb88320 ^ (value >>> 1) : value >>> 1; table[i] = value >>> 0; }
   return table;
 })();
-const crc32 = (bytes) => { let value = 0xffffffff; for (const byte of bytes) value = crcTable[(value ^ byte) & 255] ^ (value >>> 8); return (value ^ 0xffffffff) >>> 0; };
 const u16 = (n) => new Uint8Array([n & 255, (n >>> 8) & 255]);
 const u32 = (n) => new Uint8Array([n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]);
+const shaK = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+export async function sha256Blob(blob, {signal, onProgress = () => {}} = {}) {
+  const h = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]), w = new Uint32Array(64);
+  const rotr = (n,b) => (n >>> b) | (n << (32-b));
+  const block = (bytes, offset) => {
+    for(let i=0;i<16;i++) {const p=offset+i*4;w[i]=((bytes[p]<<24)|(bytes[p+1]<<16)|(bytes[p+2]<<8)|bytes[p+3])>>>0;}
+    for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2];w[i]=(w[i-16]+(rotr(x,7)^rotr(x,18)^(x>>>3))+w[i-7]+(rotr(y,17)^rotr(y,19)^(y>>>10)))>>>0;}
+    let [a,b,c,d,e,f,g,hh]=h;
+    for(let i=0;i<64;i++){const t1=(hh+(rotr(e,6)^rotr(e,11)^rotr(e,25))+((e&f)^(~e&g))+shaK[i]+w[i])>>>0,t2=((rotr(a,2)^rotr(a,13)^rotr(a,22))+((a&b)^(a&c)^(b&c)))>>>0;hh=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}
+    for(const [i,v] of [a,b,c,d,e,f,g,hh].entries())h[i]=(h[i]+v)>>>0;
+  };
+  const check = () => {if(signal?.aborted)throw new DOMException('已取消','AbortError')};
+  let pos=0; const chunk=1024*1024; check();
+  while(pos<blob.size){check();const bytes=new Uint8Array(await blob.slice(pos,pos+chunk).arrayBuffer());check();const full=bytes.length-(bytes.length%64);for(let i=0;i<full;i+=64)block(bytes,i);pos+=full;
+    if(full!==bytes.length)break;onProgress(pos);await new Promise(resolve=>setTimeout(resolve,0));}
+  check();const tail=new Uint8Array(await blob.slice(pos).arrayBuffer());check();const padding=new Uint8Array(tail.length+1+((55-tail.length%64+64)%64)+8);padding.set(tail);padding[tail.length]=128;const view=new DataView(padding.buffer),bits=blob.size*8;view.setUint32(padding.length-8,Math.floor(bits/0x100000000),false);view.setUint32(padding.length-4,bits>>>0,false);for(let i=0;i<padding.length;i+=64)block(padding,i);onProgress(blob.size);check();return Array.from(h,v=>v.toString(16).padStart(8,'0')).join('');
+}
 const join = (parts) => { const out = new Uint8Array(parts.reduce((total, part) => total + part.length, 0)); let offset = 0; for (const part of parts) { out.set(part, offset); offset += part.length; } return out; };
 function dosTime(date = new Date()) { return { time: (date.getHours() << 11) | (date.getMinutes() << 5) | Math.floor(date.getSeconds() / 2), date: ((date.getFullYear() - 1980) << 9) | ((date.getMonth() + 1) << 5) | date.getDate() }; }
-async function zip(files) {
-  const encoder = new TextEncoder(), locals = [], central = []; let offset = 0;
+export async function zip(files, { onProgress = () => {}, signal } = {}) {
+  const encoder = new TextEncoder(), locals = [], central = []; let offset = 0, processed = 0;
+  const total = files.reduce((sum, file) => sum + file.blob.size, 0);
+  if (new Set(files.map(file => file.name)).size !== files.length) throw new Error('存在重名文件，无法安全打包');
+  if (files.length > 65535 || total > 0xffffffff) throw new Error('文件过大，请选择分段备份');
   for (const file of files) {
-    const name = encoder.encode(file.name), data = new Uint8Array(await file.blob.arrayBuffer()), checksum = crc32(data), time = dosTime();
-    const local = join([u32(0x04034b50), u16(20), u16(0x800), u16(0), u16(time.time), u16(time.date), u32(checksum), u32(data.length), u32(data.length), u16(name.length), u16(0), name, data]);
-    locals.push(local);
-    central.push(join([u32(0x02014b50), u16(20), u16(20), u16(0x800), u16(0), u16(time.time), u16(time.date), u32(checksum), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset), name]));
-    offset += local.length;
+    if (signal?.aborted) throw new DOMException('已取消', 'AbortError');
+    const name = encoder.encode(file.name), size = file.blob.size, time = dosTime();
+    if (name.length > 65535 || offset + size + name.length + 30 > 0xffffffff) throw new Error('文件过大，请选择分段备份');
+    let crc = 0xffffffff;
+    for (let position = 0; position < size; position += 1024 * 1024) {
+      if (signal?.aborted) throw new DOMException('已取消', 'AbortError');
+      const bytes = new Uint8Array(await file.blob.slice(position, position + 1024 * 1024).arrayBuffer());
+      for (let i = 0; i < bytes.length; i++) crc = crcTable[(crc ^ bytes[i]) & 255] ^ (crc >>> 8);
+      processed += bytes.length; onProgress({ processed, total });
+      await new Promise(resolve => setTimeout(resolve, 0));
+    }
+    const checksum = (crc ^ 0xffffffff) >>> 0;
+    const local = join([u32(0x04034b50), u16(20), u16(0x800), u16(0), u16(time.time), u16(time.date), u32(checksum), u32(size), u32(size), u16(name.length), u16(0), name]);
+    locals.push(local, file.blob);
+    central.push(join([u32(0x02014b50), u16(20), u16(20), u16(0x800), u16(0), u16(time.time), u16(time.date), u32(checksum), u32(size), u32(size), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset), name]));
+    offset += local.length + size;
   }
-  const localData = join(locals), centralData = join(central);
-  return new Blob([localData, centralData, join([u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(centralData.length), u32(localData.length), u16(0)])], { type: 'application/zip' });
+  if (signal?.aborted) throw new DOMException('已取消', 'AbortError');
+  const centralData = join(central);
+  if (offset + centralData.length > 0xffffffff) throw new Error('文件过大，请选择分段备份');
+  onProgress({ processed, total });
+  return new Blob([...locals, centralData, join([u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(centralData.length), u32(offset), u16(0)])], { type: 'application/zip' });
+}
+
+export async function shareBackup(file, navigatorLike) {
+  try {
+    if (!navigatorLike?.share || !navigatorLike?.canShare?.({ files: [file] })) return 'unsupported';
+    await navigatorLike.share({ files: [file], title: file.name });
+    return 'shared';
+  } catch (error) { return error?.name === 'AbortError' ? 'cancelled' : 'failed'; }
 }
 
 function init() {
   const $ = (id) => document.getElementById(id);
-  const elements = ['todayText', 'outsideTask', 'lessonNum', 'weekRange', 'timer', 'bar', 'phase', 'status', 'recordingState', 'start', 'pause', 'stop', 'player', 'saveBox', 'fileInfo', 'downloadAudio', 'lessonProgress', 'readCount', 'note', 'editDateStatus', 'saveRecord', 'calendar', 'monthList', 'packMonth', 'packBtn', 'packStatus', 'exportCsv', 'secureWarn'].reduce((all, id) => ({ ...all, [id]: $(id) }), {});
+  const elements = ['todayText', 'outsideTask', 'lessonNum', 'weekRange', 'timer', 'bar', 'phase', 'status', 'recordingState', 'start', 'pause', 'stop', 'player', 'saveBox', 'audioSaveStatus', 'retryAudio', 'fileInfo', 'downloadAudio', 'lessonProgress', 'readCount', 'note', 'editDateStatus', 'saveRecord', 'calendar', 'monthList', 'packMonth', 'packWeek', 'packBtn', 'packCancel', 'packShare', 'packDownload', 'packStatus', 'exportCsv', 'secureWarn'].reduce((all, id) => ({ ...all, [id]: $(id) }), {});
   let meta = JSON.parse(localStorage.getItem(META_KEY) || '{}');
   let recorder, stream, chunks = [], elapsed = 0, startedAt = 0, tick, paused = false, audioUrl, latestRecording, activeSession, sealedSession;
   let editDate = dateContext(new Date()).key, editDirty = false;
@@ -296,7 +277,47 @@ function init() {
   const saveMeta = (date, lessonNumber, done, seconds = elapsed, audio = {}) => { const next = { ...meta, [date]: { ...(meta[date] || {}), ...audio, done: Boolean(done), seconds, lessonNumber } }; localStorage.setItem(META_KEY, JSON.stringify(next)); meta = next; elements.status.textContent = done ? '今日已完成' : '已保存'; renderCalendar(); renderMonthList(); };
   const renderCalendar = () => { const now = new Date(), year = now.getFullYear(), month = now.getMonth(); elements.calendar.innerHTML = ''; for (let blank = 0; blank < new Date(year, month, 1).getDay(); blank += 1) elements.calendar.append(document.createElement('div')); for (let day = 1; day <= new Date(year, month + 1, 0).getDate(); day += 1) { const key = `${year}-${pad(month + 1)}-${pad(day)}`, cell = document.createElement('div'); cell.className = `day${meta[key]?.done ? ' done' : ''}`; cell.innerHTML = `<b>${day}</b><span>${meta[key]?.done ? '✅' : '—'}</span>`; elements.calendar.append(cell); } };
   async function renderMonthList() { const month = dateContext(new Date()).month, audio = await monthlyAudio(month), byDate = Object.fromEntries(audio.map((record) => [record.date, record])); const keys = [...new Set([...Object.keys(meta).filter((key) => key.startsWith(month)), ...audio.map((record) => record.date)])].sort(); elements.monthList.innerHTML = keys.length ? keys.map((key) => { const record = meta[key] || {}, file = byDate[key], seconds = Number(record.seconds || file?.seconds || 0); return `<div class="list-row"><b>${key}</b> ${record.done ? '✅' : '⚠️'} · ${Math.floor(seconds / 60)}分${seconds % 60}秒<br>${file ? `🎙 ${file.filename}` : '尚无录音文件'}</div>`; }).join('') : '暂无记录'; }
-  elements.start.addEventListener('click', async () => { const now = new Date(), lesson = lessonForDate(now); activeSession = createRecordingSession(now, lesson.number); try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); const mime = preferredMime(); recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); chunks = []; recorder.addEventListener('dataavailable', (event) => { if (event.data.size) chunks.push(event.data); }); recorder.addEventListener('stop', async () => { const session = sealedSession; if (!session) return; const actualMime = recorder.mimeType || mime || 'audio/webm', blob = new Blob(chunks, { type: actualMime }), filename = recordingFilename(session.date, actualMime); if (audioUrl) URL.revokeObjectURL(audioUrl); audioUrl = URL.createObjectURL(blob); latestRecording = { blob, filename, mime: actualMime }; elements.player.src = audioUrl; elements.player.classList.remove('hidden'); await saveAudio({ date: session.date, filename, mime: actualMime, blob, seconds: session.seconds }); elements.fileInfo.textContent = `${filename} · ${Math.round(blob.size / 1024)}KB · ${actualMime}`; elements.saveBox.classList.remove('hidden'); saveMeta(session.date, session.lessonNumber, session.seconds >= secondsPerDay, session.seconds, { audioFilename: filename, audioFormat: actualMime }); stream?.getTracks().forEach((track) => track.stop()); sealedSession = undefined; activeSession = undefined; elements.start.disabled = false; setRecordingState('saved'); refreshToday(true); }); recorder.start(); await screenWakeLock.acquire(); startedAt = Date.now(); tick = setInterval(() => { elapsed = Math.floor((Date.now() - startedAt) / 1000); updateTimer(); }, 500); elements.start.disabled = true; elements.pause.disabled = false; elements.stop.disabled = false; setRecordingState('recording'); } catch (error) { activeSession = undefined; alert(`无法启动麦克风：${error.message || error}`); } });
+  let pendingAudio, savingAudio = false;
+  const persistPendingAudio = async () => {
+    if (!pendingAudio || savingAudio) return;
+    savingAudio = true; elements.retryAudio.disabled = true;
+    try {
+      const { session, filename, mime, blob } = pendingAudio;
+      if (!pendingAudio.stored) { await saveAudio({ date: session.date, filename, mime, blob, seconds: session.seconds }); pendingAudio.stored = true; }
+      saveMeta(session.date, session.lessonNumber, session.seconds >= secondsPerDay, session.seconds, { audioFilename: filename, audioFormat: mime });
+      pendingAudio = undefined; elements.audioSaveStatus.textContent = '录音已保存到工具本地';
+      elements.fileInfo.textContent = `${filename} · ${Math.round(blob.size / 1024)}KB · ${mime}`;
+      elements.retryAudio.classList.add('hidden'); elements.start.disabled = false; setRecordingState('saved'); refreshToday(true);
+    } catch (error) {
+      elements.audioSaveStatus.textContent = '录音保存失败，请重试或立即导出音频';
+      elements.fileInfo.textContent = `保存失败：${error?.message || error || '未知错误'}。关闭或刷新页面可能丢失尚未保存的音频。`;
+      elements.retryAudio.classList.remove('hidden'); elements.start.disabled = true;
+      elements.recordingState.textContent = '保存失败，可重试或导出'; elements.recordingState.dataset.tone = 'paused';
+    } finally { savingAudio = false; elements.retryAudio.disabled = false; }
+  };
+  elements.retryAudio.addEventListener('click', persistPendingAudio);
+  elements.start.addEventListener('click', async () => {
+    if (pendingAudio) return;
+    const now = new Date(), lesson = lessonForDate(now); activeSession = createRecordingSession(now, lesson.number);
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mime = preferredMime(); recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      chunks = []; recorder.addEventListener('dataavailable', event => { if (event.data.size) chunks.push(event.data); });
+      recorder.addEventListener('stop', async () => {
+        const session = sealedSession; if (!session) return;
+        const actualMime = recorder.mimeType || mime || 'audio/webm', blob = new Blob(chunks, { type: actualMime }), filename = recordingFilename(session.date, actualMime);
+        if (audioUrl) URL.revokeObjectURL(audioUrl);
+        audioUrl = URL.createObjectURL(blob); latestRecording = { blob, filename, mime: actualMime };
+        elements.player.src = audioUrl; elements.player.classList.remove('hidden'); elements.saveBox.classList.remove('hidden');
+        pendingAudio = { session, filename, mime: actualMime, blob, stored: false };
+        stream?.getTracks().forEach(track => track.stop()); sealedSession = undefined; activeSession = undefined;
+        await persistPendingAudio();
+      });
+      paused = false; elements.pause.textContent = '暂停'; recorder.start(); await screenWakeLock.acquire(); startedAt = Date.now();
+      tick = setInterval(() => { elapsed = Math.floor((Date.now() - startedAt) / 1000); updateTimer(); }, 500);
+      elements.start.disabled = true; elements.pause.disabled = false; elements.stop.disabled = false; setRecordingState('recording');
+    } catch (error) { activeSession = undefined; alert(`无法启动麦克风：${error.message || error}`); }
+  });
   elements.pause.addEventListener('click', async () => { if (!recorder) return; if (!paused) { recorder.pause(); clearInterval(tick); await screenWakeLock.release(); paused = true; elements.pause.textContent = '继续'; setRecordingState('paused'); } else { recorder.resume(); await screenWakeLock.acquire(); startedAt = Date.now() - elapsed * 1000; tick = setInterval(() => { elapsed = Math.floor((Date.now() - startedAt) / 1000); updateTimer(); }, 500); paused = false; elements.pause.textContent = '暂停'; setRecordingState('recording'); } });
   elements.stop.addEventListener('click', async () => { if (recorder?.state === 'inactive' || !activeSession) return; sealedSession = sealRecordingSession(activeSession, elapsed); elapsed = finishRecordingSession(sealedSession.seconds).nextElapsed; clearInterval(tick); updateTimer(); await screenWakeLock.release(); elements.pause.disabled = true; elements.stop.disabled = true; setRecordingState('saving'); recorder.stop(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { refreshToday(true); renderCalendar(); renderMonthList(); if (recorder?.state === 'recording' && !paused) screenWakeLock.acquire(); } });
@@ -331,24 +352,43 @@ function init() {
       alert(`无法打开“存储到文件”：${error.message || error}`);
     }
   });
+  let packController, packedFile, packedUrl;
+  elements.packCancel.addEventListener('click', () => packController?.abort());
   elements.packBtn.addEventListener('click', async () => {
-    const month = elements.packMonth.value; elements.packStatus.textContent = '正在生成 ZIP…';
+    if (packController) return;
+    const month = elements.packMonth.value, segment = Number(elements.packWeek.value);
+    if (!/^\d{4}-\d{2}$/.test(month)) { elements.packStatus.textContent = '请选择月份。'; return; }
+    if (segment && (segment - 1) * 7 + 1 > new Date(Number(month.slice(0,4)), Number(month.slice(5,7)), 0).getDate()) { elements.packStatus.textContent = '所选月份没有这个日期段。'; return; }
+    packController = new AbortController(); elements.packBtn.disabled = true; elements.packCancel.disabled = false; elements.packShare.disabled = true;
+    elements.packDownload.classList.add('hidden'); if (packedUrl) URL.revokeObjectURL(packedUrl); packedFile = undefined; packedUrl = undefined;
+    elements.packStatus.textContent = '正在读取录音…';
     try {
-      const audio = await monthlyAudio(month), selected = Object.fromEntries(Object.entries(meta).filter(([key]) => key.startsWith(month)));
+      const inRange = date => date.startsWith(month) && (!segment || Math.floor((Number(date.slice(8, 10)) - 1) / 7) + 1 === segment);
+      const audio = (await monthlyAudio(month)).filter(record => inRange(record.date)), selected = Object.fromEntries(Object.entries(meta).filter(([key]) => inRange(key)));
+      const audioBytes = audio.reduce((sum, record) => sum + record.blob.size, 0);
       const manifest = [], files = [];
       for (const [index, record] of audio.entries()) {
+        if (packController.signal.aborted) throw new DOMException('已取消', 'AbortError');
         const safeName = String(record.filename || 'audio').replace(/[\\/\x00-\x1f\x7f]/g, '_').replace(/^\.+$/, '_');
         const path = `audio/${record.sourceStore}/${String(index + 1).padStart(6, '0')}_${safeName}`;
-        const digest = await crypto.subtle.digest('SHA-256', await record.blob.arrayBuffer());
-        const sha256 = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+        const sha256 = await sha256Blob(record.blob, { signal:packController.signal, onProgress:processed => { elements.packStatus.textContent = `音频 ${audio.length} 个，总大小 ${(audioBytes/1048576).toFixed(1)} MiB；计算校验 ${index + 1}/${audio.length}：${record.blob.size ? Math.round(processed/record.blob.size*100) : 100}%`; } });
         manifest.push({ path, sourceStore: record.sourceStore, sourceKey: record.sourceKey, originalId: record.id ?? null, date: record.date, seconds: record.seconds ?? null, filename: record.filename ?? null, mime: record.mime ?? null, blobType: record.blob.type, size: record.blob.size, sha256 });
         files.push({ name: path, blob: record.blob });
       }
       files.push({ name: 'recordings-manifest.json', blob: new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/json' }) }, { name: 'record.csv', blob: new Blob([csvFor(month, meta)], { type: 'text/csv;charset=utf-8' }) }, { name: 'record.json', blob: new Blob([JSON.stringify(selected, null, 2)], { type: 'application/json' }) });
-      await saveToFiles(await zip(files), `${month}_英语录音打包.zip`, 'application/zip');
-      elements.packStatus.textContent = `已打开存储面板，包含录音 ${audio.length} 个。`;
-    } catch (error) { elements.packStatus.textContent = `打包失败：${error.message || error}`; }
+      files[files.length - 2].blob = new Blob([csvFor(month, selected)], { type: 'text/csv;charset=utf-8' });
+      const total = files.reduce((sum,file)=>sum+file.blob.size,0), describe = processed => `录音 ${audio.length} 个，数据 ${(total/1048576).toFixed(1)} MiB；已处理 ${total ? Math.round(processed/total*100) : 100}%`;
+      const result = await zip(files, {signal:packController.signal,onProgress:({processed})=>{elements.packStatus.textContent=describe(processed)}});
+      const start = segment ? (segment - 1) * 7 + 1 : 1, end = segment ? Math.min(segment * 7, new Date(Number(month.slice(0,4)), Number(month.slice(5,7)), 0).getDate()) : new Date(Number(month.slice(0,4)), Number(month.slice(5,7)), 0).getDate();
+      const name = `${month}_${start}-${end}日_英语录音打包.zip`;
+      packedUrl=URL.createObjectURL(result);elements.packDownload.href=packedUrl;elements.packDownload.download=name;elements.packDownload.classList.remove('hidden');
+      packedFile=typeof File==='function'?new File([result],name,{type:'application/zip'}):undefined;elements.packShare.disabled=!packedFile;
+      elements.packStatus.textContent=`ZIP 已生成（${month} ${start}–${end}日）。${describe(total)}。请选择保存到文件或下载 ZIP。`;
+    } catch (error) { elements.packStatus.textContent=error?.name==='AbortError'?'已取消生成，原始录音未更改。':`生成失败：${error.message || error}`; }
+    finally { packController=undefined;elements.packBtn.disabled=false;elements.packCancel.disabled=true; }
   });
+  elements.packShare.addEventListener('click', async () => { if (!packedFile) return; const result=await shareBackup(packedFile,navigator); elements.packStatus.textContent=({shared:'分享操作已完成；请在目标位置确认文件。',cancelled:'已取消分享，ZIP 仍可保存或下载。',unsupported:'此浏览器不支持文件分享，请点击下载 ZIP。',failed:'分享失败，请点击下载 ZIP 重试。'})[result]; });
+  elements.packDownload.addEventListener('click',()=>{elements.packStatus.textContent='已请求下载，请在浏览器或文件 App 中确认是否保存。';});
   (async () => { refreshToday(true); renderCalendar(); renderMonthList(); updateTimer(); })();
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
 }
