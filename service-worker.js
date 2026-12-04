@@ -1,4 +1,4 @@
-const CACHE_NAME = 'english-recorder-pwa-integrated-v8';
+const CACHE_NAME = 'english-recorder-pwa-studio-v0.2.1';
 const SHELL = ['./', './index.html', './app.js', './manifest.webmanifest', './icons/icon.svg'];
 
 self.addEventListener('install', (event) => {

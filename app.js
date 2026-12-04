@@ -249,6 +249,43 @@ function init() {
   let meta = JSON.parse(localStorage.getItem(META_KEY) || '{}');
   let recorder, stream, chunks = [], elapsed = 0, startedAt = 0, tick, paused = false, audioUrl, latestRecording, activeSession, sealedSession;
   let editDate = dateContext(new Date()).key, editDirty = false;
+  const ui = Object.fromEntries(['stText','tMin','tSec','timeText','live','ringBox','b1','b2','g1','g2','g3','c1','c2','goalLine','progTxt','banner','doneDate','completeTitle','completeDetail','completeTime','closingLine','resGoal','goalTitle','goalDesc','resSave','completeSaved','mTask','mStreak','backToday','downloadAudio','streakCount'].map(id => [id, $(id)]));
+  let uiState = 'idle', completedSeconds = 0;
+  let historyDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1), showAllHistory = false, historyAudioUrls = [];
+  const go = page => {
+    if (page !== 'completion' && uiState === 'saving') return;
+    document.querySelectorAll('main > section').forEach(section => { section.hidden = section.id !== page; });
+    document.querySelectorAll('.tab').forEach(tab => { if (tab.dataset.page === page) tab.setAttribute('aria-current','page'); else tab.removeAttribute('aria-current'); });
+    window.scrollTo(0, 0);
+  };
+  document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => go(tab.dataset.page)));
+  $('goHistory').addEventListener('click', () => go('history'));
+  ui.backToday.addEventListener('click', () => go('today'));
+  $('prevMonth').addEventListener('click', () => { historyDate.setMonth(historyDate.getMonth() - 1); showAllHistory = false; renderCalendar(); renderMonthList(); });
+  $('nextMonth').addEventListener('click', () => { historyDate.setMonth(historyDate.getMonth() + 1); showAllHistory = false; renderCalendar(); renderMonthList(); });
+  $('more').addEventListener('click', () => { showAllHistory = !showAllHistory; renderMonthList(); });
+  let theme = 'auto';
+  const darkPreference = matchMedia('(prefers-color-scheme: dark)');
+  const applyTheme = () => {
+    const skin = theme === 'auto' ? (darkPreference.matches ? 'b' : 'a') : theme;
+    document.documentElement.dataset.skin = skin;
+    $('themeColor').content = skin === 'b' ? '#15121b' : '#f4ede3';
+    document.querySelectorAll('button[data-skin]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.skin === theme)));
+  };
+  document.querySelectorAll('button[data-skin]').forEach(button => button.addEventListener('click', () => { theme = button.dataset.skin; applyTheme(); }));
+  darkPreference.addEventListener?.('change', applyTheme);
+  applyTheme();
+  const setResultIcon = (element, kind) => {
+    const paths = { ok:'M5.4 12.6l4.2 4.2 9-9.4', no:'M12 7.6v5.6 M12 16.9v.4', err:'M7.4 7.4l9.2 9.2 M16.6 7.4l-9.2 9.2', wait:'M12 7.6V12l3 1.8' };
+    element.querySelector('.ic').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[kind]}"/></svg>`;
+  };
+  for (const [id, delta] of [['dec', -1], ['inc', 1]]) $(id).addEventListener('click', () => {
+    if (elements.readCount.disabled || elements.readCount.readOnly) return;
+    refreshToday(true);
+    if (editDate !== dateContext(new Date()).key) { elements.editDateStatus.textContent = `编辑日期：${editDate}。请先保存当前草稿，再修改今天的次数。`; return; }
+    elements.readCount.value = String(Math.max(1, (Number(elements.readCount.value) || (delta > 0 ? 0 : 2)) + delta));
+    elements.readCount.dispatchEvent(new Event('input', { bubbles: true }));
+  });
   const screenWakeLock = new WakeLockController(navigator);
   const current = () => ({ now: new Date(), context: dateContext(new Date()) });
   const refreshToday = (preserveInputs = false) => {
@@ -272,11 +309,75 @@ function init() {
   elements.packMonth.value = dateContext(new Date()).month;
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { elements.secureWarn.classList.remove('hidden'); elements.start.disabled = true; }
   refreshToday();
-  const updateTimer = () => { const phase = phaseForSeconds(elapsed); elements.timer.textContent = formatTime(elapsed); elements.bar.style.width = `${Math.min(100, elapsed / secondsPerDay * 100)}%`; elements.phase.textContent = phase.label; };
-  const setRecordingState = (state) => { const next = recordingStatus(state); elements.recordingState.textContent = next.text; elements.recordingState.dataset.tone = next.tone; elements.status.textContent = next.text; };
+  const updateTimer = () => {
+    const phase = phaseForSeconds(elapsed), [minutes, seconds] = formatTime(elapsed).split(':');
+    ui.tMin.textContent = minutes; ui.tSec.textContent = seconds;
+    ui.timeText.textContent = `已录音 ${minutes} 分 ${seconds} 秒`;
+    elements.bar.style.width = `${Math.min(100, elapsed / secondsPerDay * 100)}%`; elements.phase.textContent = phase.label;
+    ui.progTxt.textContent = `${formatTime(elapsed)} / 15:00`;
+    ui.goalLine.textContent = elapsed >= 900 ? `已超出 ${formatTime(elapsed - 900)}` : `还差 ${formatTime(900 - elapsed)}`;
+    ui.ringBox.dataset.met = String(elapsed >= 900);
+    const circumference = 2 * Math.PI * 130, gap = 14, first = circumference * 2 / 3 - gap, second = circumference / 3 - gap;
+    for (const [base, progress, length, offset, fraction] of [[ui.b1,ui.g1,first,gap/2,Math.min(elapsed/600,1)],[ui.b2,ui.g2,second,-(circumference*2/3+gap/2),Math.max(0,Math.min((elapsed-600)/300,1))]]) {
+      base.style.strokeDasharray = `${length} ${circumference}`; base.style.strokeDashoffset = offset;
+      progress.style.strokeDasharray = `${Math.max(.01,length*fraction)} ${circumference}`; progress.style.strokeDashoffset = offset; progress.style.opacity = fraction ? '1' : '0';
+    }
+    ui.g3.style.strokeDasharray = `${Math.max(.01,Math.min(Math.max(elapsed-900,0)/300,1)*2*Math.PI*141)} ${2*Math.PI*141}`;
+    for (const [element, active, done] of [[ui.c1,elapsed>0,elapsed>=600],[ui.c2,elapsed>=600,elapsed>=900]]) { element.textContent = done ? '完成' : active ? '进行中' : '待开始'; element.className = `chip${done?' ok':active?' on':''}`; }
+  };
+  const setRecordingState = (state) => {
+    const next = recordingStatus(state); uiState = state; ui.stText.textContent = next.text; elements.recordingState.dataset.tone = next.tone; elements.recordingState.dataset.s = state === 'recording' ? 'running' : state; elements.status.textContent = next.text;
+    ui.live.textContent = next.text;
+    if (state === 'saving') { ui.completeTitle.textContent = '正在保存录音'; setResultIcon(ui.resGoal, completedSeconds >= 900 ? 'ok' : 'no'); setResultIcon(ui.resSave, 'wait'); elements.audioSaveStatus.textContent = '正在保存录音'; }
+    ui.ringBox.dataset.live = state === 'recording' ? 'running' : state;
+    document.querySelector('.record-start-row').hidden = state === 'recording' || state === 'paused' || state === 'saving';
+    document.querySelector('.record-action-row').hidden = state !== 'recording' && state !== 'paused';
+    ui.banner.textContent = state === 'recording' ? '正在录音。' : state === 'paused' ? '录音已暂停。' : '按下开始，从课内英语读起。';
+  };
   const saveMeta = (date, lessonNumber, done, seconds = elapsed, audio = {}) => { const next = { ...meta, [date]: { ...(meta[date] || {}), ...audio, done: Boolean(done), seconds, lessonNumber } }; localStorage.setItem(META_KEY, JSON.stringify(next)); meta = next; elements.status.textContent = done ? '今日已完成' : '已保存'; renderCalendar(); renderMonthList(); };
-  const renderCalendar = () => { const now = new Date(), year = now.getFullYear(), month = now.getMonth(); elements.calendar.innerHTML = ''; for (let blank = 0; blank < new Date(year, month, 1).getDay(); blank += 1) elements.calendar.append(document.createElement('div')); for (let day = 1; day <= new Date(year, month + 1, 0).getDate(); day += 1) { const key = `${year}-${pad(month + 1)}-${pad(day)}`, cell = document.createElement('div'); cell.className = `day${meta[key]?.done ? ' done' : ''}`; cell.innerHTML = `<b>${day}</b><span>${meta[key]?.done ? '✅' : '—'}</span>`; elements.calendar.append(cell); } };
-  async function renderMonthList() { const month = dateContext(new Date()).month, audio = await monthlyAudio(month), byDate = Object.fromEntries(audio.map((record) => [record.date, record])); const keys = [...new Set([...Object.keys(meta).filter((key) => key.startsWith(month)), ...audio.map((record) => record.date)])].sort(); elements.monthList.innerHTML = keys.length ? keys.map((key) => { const record = meta[key] || {}, file = byDate[key], seconds = Number(record.seconds || file?.seconds || 0); return `<div class="list-row"><b>${key}</b> ${record.done ? '✅' : '⚠️'} · ${Math.floor(seconds / 60)}分${seconds % 60}秒<br>${file ? `🎙 ${file.filename}` : '尚无录音文件'}</div>`; }).join('') : '暂无记录'; }
+  const renderCalendar = () => {
+    const year = historyDate.getFullYear(), month = historyDate.getMonth(), today = localDate(new Date());
+    $('monthTitle').textContent = `${year} 年 ${month + 1} 月`;
+    $('nextMonth').disabled = localMonth(historyDate) >= localMonth(new Date());
+    elements.calendar.innerHTML = '';
+    for (const label of '日一二三四五六') { const heading = document.createElement('div'); heading.className = 'h'; heading.textContent = label; elements.calendar.append(heading); }
+    for (let blank = 0; blank < new Date(year, month, 1).getDay(); blank += 1) elements.calendar.append(document.createElement('div'));
+    for (let day = 1; day <= new Date(year, month + 1, 0).getDate(); day += 1) {
+      const key = `${year}-${pad(month + 1)}-${pad(day)}`, cell = document.createElement('div');
+      cell.className = `c day${meta[key]?.done ? ' ok done' : ''}${key === today ? ' td' : ''}`;
+      cell.textContent = day; cell.setAttribute('aria-label', `${key}${meta[key]?.done ? ' 已达标' : ''}`); elements.calendar.append(cell);
+    }
+  };
+  async function renderMonthList() {
+    const month = localMonth(historyDate), audio = await monthlyAudio(month);
+    if (month !== localMonth(historyDate)) return;
+    const keys = [...new Set([...Object.keys(meta).filter(key => key.startsWith(month)), ...audio.map(record => record.date)])].sort().reverse();
+    $('listSum').textContent = `${audio.length} 条录音`;
+    $('more').hidden = keys.length <= 6; $('more').textContent = showAllHistory ? '收起' : '显示全部';
+    historyAudioUrls.forEach(url => URL.revokeObjectURL(url)); historyAudioUrls = [];
+    elements.monthList.replaceChildren();
+    for (const key of (showAllHistory ? keys : keys.slice(0, 6))) {
+      const row = document.createElement('div'), record = meta[key] || {}, files = audio.filter(file => file.date === key);
+      row.className = 'list-row';
+      const label = document.createElement('div'); label.textContent = `${key} · ${record.done ? '已达标' : '未达标'} · ${formatTime(Number(record.seconds || 0))}`; row.append(label);
+      for (const file of files) { const player = document.createElement('audio'); player.controls = true; player.preload = 'none'; const url = URL.createObjectURL(file.blob); historyAudioUrls.push(url); player.src = url; player.setAttribute('aria-label', `${key} ${file.filename || '录音'}`); row.append(player); }
+      elements.monthList.append(row);
+    }
+    if (!keys.length) elements.monthList.textContent = '本月暂无记录。';
+    const months = [...new Set(Object.keys(meta).filter(key => /^\d{4}-\d{2}-\d{2}$/.test(key)).map(key => key.slice(0,7)))];
+    const recordings = (await Promise.all(months.map(monthKey => monthlyAudio(monthKey)))).flat();
+    const recordedDates = new Set(recordings.map(record => record.date));
+    const eligible = new Set(Object.keys(meta).filter(key => meta[key]?.done && Number(meta[key]?.seconds) >= 900 && recordedDates.has(key)));
+    const elapsedDays = month === localMonth(new Date()) ? new Date().getDate() : new Date(historyDate.getFullYear(), historyDate.getMonth() + 1, 0).getDate();
+    const completedDays = [...eligible].filter(key => key.startsWith(month)).length;
+    $('monthRate').textContent = `完成率 ${Math.round(completedDays / elapsedDays * 100)}% · ${completedDays} / ${elapsedDays} 天`;
+    const cursor = new Date(); cursor.setHours(0,0,0,0); if (!eligible.has(localDate(cursor))) cursor.setDate(cursor.getDate()-1);
+    let streak = 0; while (eligible.has(localDate(cursor))) { streak++; cursor.setDate(cursor.getDate()-1); }
+    ui.streakCount.textContent = streak; ui.mStreak.textContent = `${streak} 天`;
+    const totalSeconds = Object.keys(meta).reduce((sum,key) => sum + (recordedDates.has(key) ? Number(meta[key]?.seconds || 0) : 0), 0);
+    $('stats').innerHTML = `<div><b>${streak}</b><span>连续天数</span></div><div><b>${eligible.size}</b><span>累计达标天数</span></div><div><b>${Math.floor(totalSeconds/3600)}h${pad(Math.floor(totalSeconds%3600/60))}m</b><span>累计时长</span></div>`;
+    $('milestones').innerHTML = [7,30,100,365].map(days => `<div class="m${streak >= days ? ' earned' : ''}"><i>${days}</i>${streak >= days ? '已达成' : `累计 ${days} 天`}</div>`).join('');
+  }
   let pendingAudio, savingAudio = false;
   const persistPendingAudio = async () => {
     if (!pendingAudio || savingAudio) return;
@@ -285,19 +386,20 @@ function init() {
       const { session, filename, mime, blob } = pendingAudio;
       if (!pendingAudio.stored) { await saveAudio({ date: session.date, filename, mime, blob, seconds: session.seconds }); pendingAudio.stored = true; }
       saveMeta(session.date, session.lessonNumber, session.seconds >= secondsPerDay, session.seconds, { audioFilename: filename, audioFormat: mime });
-      pendingAudio = undefined; elements.audioSaveStatus.textContent = '录音已保存到工具本地';
+      pendingAudio = undefined; elements.audioSaveStatus.textContent = '录音已保存到工具本地'; ui.completeTitle.textContent = completedSeconds >= 900 ? '今天的朗读完成了' : `这次读了 ${formatTime(completedSeconds)}，还差一点`; ui.resSave.dataset.tone = 'ok'; setResultIcon(ui.resSave, 'ok'); ui.completeSaved.textContent = '录音已保存到这台设备。'; ui.backToday.disabled = false;
       elements.fileInfo.textContent = `${filename} · ${Math.round(blob.size / 1024)}KB · ${mime}`;
       elements.retryAudio.classList.add('hidden'); elements.start.disabled = false; setRecordingState('saved'); refreshToday(true);
     } catch (error) {
       elements.audioSaveStatus.textContent = '录音保存失败，请重试或立即导出音频';
-      elements.fileInfo.textContent = `保存失败：${error?.message || error || '未知错误'}。关闭或刷新页面可能丢失尚未保存的音频。`;
+      elements.fileInfo.textContent = `保存失败：${error?.message || error || '未知错误'}。请勿关闭或刷新页面，请重试保存或导出录音副本。`;
       elements.retryAudio.classList.remove('hidden'); elements.start.disabled = true;
-      elements.recordingState.textContent = '保存失败，可重试或导出'; elements.recordingState.dataset.tone = 'paused';
+      ui.stText.textContent = '保存失败，可重试或导出'; elements.recordingState.dataset.tone = 'paused'; ui.completeTitle.textContent = '录音尚未保存'; ui.resSave.dataset.tone = 'err'; setResultIcon(ui.resSave, 'err'); ui.completeSaved.textContent = '请勿关闭或刷新页面，请重试保存或导出录音副本。'; ui.backToday.disabled = true;
     } finally { savingAudio = false; elements.retryAudio.disabled = false; }
   };
   elements.retryAudio.addEventListener('click', persistPendingAudio);
   elements.start.addEventListener('click', async () => {
     if (pendingAudio) return;
+    elements.saveBox.classList.add('hidden'); elements.player.classList.add('hidden'); ui.downloadAudio.classList.add('hidden');
     const now = new Date(), lesson = lessonForDate(now); activeSession = createRecordingSession(now, lesson.number);
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -308,7 +410,7 @@ function init() {
         const actualMime = recorder.mimeType || mime || 'audio/webm', blob = new Blob(chunks, { type: actualMime }), filename = recordingFilename(session.date, actualMime);
         if (audioUrl) URL.revokeObjectURL(audioUrl);
         audioUrl = URL.createObjectURL(blob); latestRecording = { blob, filename, mime: actualMime };
-        elements.player.src = audioUrl; elements.player.classList.remove('hidden'); elements.saveBox.classList.remove('hidden');
+        elements.player.src = audioUrl; elements.player.classList.remove('hidden'); elements.saveBox.classList.remove('hidden'); ui.downloadAudio.classList.remove('hidden');
         pendingAudio = { session, filename, mime: actualMime, blob, stored: false };
         stream?.getTracks().forEach(track => track.stop()); sealedSession = undefined; activeSession = undefined;
         await persistPendingAudio();
@@ -319,7 +421,7 @@ function init() {
     } catch (error) { activeSession = undefined; alert(`无法启动麦克风：${error.message || error}`); }
   });
   elements.pause.addEventListener('click', async () => { if (!recorder) return; if (!paused) { recorder.pause(); clearInterval(tick); await screenWakeLock.release(); paused = true; elements.pause.textContent = '继续'; setRecordingState('paused'); } else { recorder.resume(); await screenWakeLock.acquire(); startedAt = Date.now() - elapsed * 1000; tick = setInterval(() => { elapsed = Math.floor((Date.now() - startedAt) / 1000); updateTimer(); }, 500); paused = false; elements.pause.textContent = '暂停'; setRecordingState('recording'); } });
-  elements.stop.addEventListener('click', async () => { if (recorder?.state === 'inactive' || !activeSession) return; sealedSession = sealRecordingSession(activeSession, elapsed); elapsed = finishRecordingSession(sealedSession.seconds).nextElapsed; clearInterval(tick); updateTimer(); await screenWakeLock.release(); elements.pause.disabled = true; elements.stop.disabled = true; setRecordingState('saving'); recorder.stop(); });
+  elements.stop.addEventListener('click', async () => { if (recorder?.state === 'inactive' || !activeSession) return; sealedSession = sealRecordingSession(activeSession, elapsed); completedSeconds = sealedSession.seconds; ui.doneDate.textContent = sealedSession.date; ui.completeTime.textContent = formatTime(completedSeconds); ui.completeTitle.textContent = completedSeconds >= 900 ? '今天的朗读完成了' : `这次读了 ${formatTime(completedSeconds)}，还差一点`; ui.completeDetail.textContent = '学习目标与录音保存分别显示。'; ui.goalTitle.textContent = completedSeconds >= 900 ? '已达标' : '未达标'; ui.goalDesc.textContent = `本次录音 ${formatTime(completedSeconds)}`; ui.resGoal.dataset.tone = completedSeconds >= 900 ? 'ok' : 'no'; ui.resSave.dataset.tone = 'wait'; ui.completeSaved.textContent = '正在保存录音。'; ui.mTask.textContent = `${completedSeconds >= 900 ? 2 : completedSeconds >= 600 ? 1 : 0} / 2`; ui.backToday.disabled = true; go('completion'); elapsed = finishRecordingSession(sealedSession.seconds).nextElapsed; clearInterval(tick); updateTimer(); elements.pause.disabled = true; elements.stop.disabled = true; setRecordingState('saving'); await screenWakeLock.release(); recorder.stop(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { refreshToday(true); renderCalendar(); renderMonthList(); if (recorder?.state === 'recording' && !paused) screenWakeLock.acquire(); } });
   const saveToFiles = async (blob, filename, type) => {
     if (typeof File !== 'function') return download(blob, filename);

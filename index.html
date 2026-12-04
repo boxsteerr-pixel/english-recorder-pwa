@@ -1,27 +1,908 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-skin="a" data-pref="auto">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#2563eb">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
-  <title>英语每日录音助手</title>
-  <style>
-    :root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#1f2937;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}.wrap{max-width:900px;margin:auto;padding:18px 14px 60px}.card{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:17px;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.task{background:#f8fafc;border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin:8px 0}.timer{font-size:48px;text-align:center;font-weight:800}.progress{height:15px;border-radius:999px;background:#e5e7eb;overflow:hidden}.bar{height:100%;width:0;background:#2563eb;transition:width .2s}.phase{text-align:center;font-weight:700;margin:10px}.recording-state{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;padding:11px;margin:10px 0;font-weight:800;background:#f3f4f6;color:#374151}.recording-dot{width:12px;height:12px;border-radius:50%;background:#6b7280}.recording-state[data-tone="recording"]{background:#fef2f2;color:#b91c1c}.recording-state[data-tone="recording"] .recording-dot{background:#dc2626;animation:pulse 1s infinite}.recording-state[data-tone="paused"],.recording-state[data-tone="saving"]{background:#fffbeb;color:#a16207}.recording-state[data-tone="paused"] .recording-dot,.recording-state[data-tone="saving"] .recording-dot{background:#d97706}.recording-state[data-tone="saved"]{background:#f0fdf4;color:#15803d}.recording-state[data-tone="saved"] .recording-dot{background:#16a34a}@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}.record-start-row button{width:100%;min-height:60px;font-size:20px}.record-action-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.record-action-row button{min-height:60px;font-size:19px}.controls{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}button,a.btn{border:0;border-radius:12px;padding:12px 15px;font-size:16px;font-weight:700;background:#e5e7eb;color:#1f2937;text-decoration:none;cursor:pointer}.primary{background:#2563eb!important;color:#fff!important}.green{background:#16a34a!important;color:#fff!important}.red{background:#dc2626!important;color:#fff!important}.amber{background:#d97706!important;color:#fff!important}.small{font-size:13px;color:#6b7280;line-height:1.6}.hidden{display:none!important}input,textarea{width:100%;border:1px solid #e5e7eb;border-radius:12px;padding:11px;font:inherit}.lesson{font-size:32px;font-weight:800}.savebox{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:13px;margin-top:13px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{aspect-ratio:1;border:1px solid #e5e7eb;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-direction:column}.day.done{background:#ecfdf5;border-color:#86efac}.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:12px;margin:10px 0}.list-row{padding:9px 0;border-bottom:1px solid #e5e7eb}@media(max-width:700px){.grid{grid-template-columns:1fr}.timer{font-size:42px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4ede3" id="themeColor">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="English Studio">
+<title>English Studio</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<style>
+/* ==========================================================================
+   0. 设计令牌 — 沿用 V0.2 已批准的五个色值与字体栈
+   ========================================================================== */
+:root{
+  --bg:#f4ede3; --bg2:#ebe0d1; --surf:#fbf7f1; --fill:#fdfaf4;
+  --ink:#2b2430; --ink2:#4a4050; --mut:#695e6d;
+  --line:#ddd0c0; --line2:#e9dfd1;
+  --a1:#8a4b5f; --a2:#4f7a66; --a2-ink:#41684f; --gold:#a9803f; --gold-ink:#815f28;
+  --live:#b3261e;
+  --onA:#fff; --onA2:#f8f5ee;
+  --focus:#8a4b5f;
+  --wash:rgba(249,217,208,.72);
+  --ser:"Iowan Old Style","Palatino Linotype",Palatino,"Songti SC","Noto Serif SC",Georgia,serif;
+  --sans:-apple-system,"SF Pro Text","PingFang SC","Helvetica Neue","Microsoft YaHei",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  color-scheme:light;
+}
+html[data-skin=b]{
+  --bg:#15121b; --bg2:#1b1725; --surf:#211c2b; --fill:#251f2f;
+  --ink:#f3eaf0; --ink2:#d8ccd4; --mut:#b2a6b8;
+  --line:#3a3347; --line2:#2e2739;
+  --a1:#eaa6bb; --a2:#9fd1b8; --a2-ink:#9fd1b8; --gold:#e0c18a; --gold-ink:#e0c18a;
+  --live:#ff8f87;
+  --onA:#2a1620; --onA2:#10261c;
+  --focus:#eaa6bb;
+  --wash:rgba(126,62,96,.30);
+  color-scheme:dark;
+}
+
+/* ==========================================================================
+   1. 基础
+   ========================================================================== */
+*{box-sizing:border-box}
+html,body{margin:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh; min-height:100dvh;
+  background:radial-gradient(1100px 600px at 86% -10%,var(--wash) 0,transparent 58%),var(--bg);
+  color:var(--ink);
+  font:16.5px/1.6 var(--sans);
+  -webkit-tap-highlight-color:transparent;
+  overscroll-behavior-y:none;
+  transition:background-color .45s var(--ease),color .35s var(--ease);
+}
+button,input,textarea,summary{font:inherit;color:inherit}
+button{
+  min-height:46px;padding:0 20px;border:1px solid var(--line);border-radius:999px;
+  background:transparent;cursor:pointer;touch-action:manipulation;
+  transition:background-color .2s var(--ease),border-color .2s var(--ease),
+             color .2s var(--ease),transform .16s var(--ease),opacity .2s;
+}
+button:active:not(:disabled){transform:scale(.985)}
+button:disabled{opacity:.4;cursor:default}
+input,textarea{background:transparent}
+:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.skip{
+  position:fixed;left:14px;top:10px;z-index:80;padding:9px 16px;border-radius:999px;
+  background:var(--a1);color:var(--onA);font-size:13.5px;text-decoration:none;
+  transform:translateY(-200%);transition:transform .2s var(--ease);
+}
+.skip:focus-visible{transform:none}
+.dim{color:var(--mut)}
+
+/* ==========================================================================
+   2. 侧栏 / 底栏
+   ========================================================================== */
+.app{display:grid;grid-template-columns:88px minmax(0,1fr);min-height:100vh;min-height:100dvh}
+.rail{
+  position:sticky;top:0;height:100vh;height:100dvh;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:22px 8px 16px;background:var(--bg2);
+  border-right:1px solid color-mix(in srgb,var(--line) 55%,transparent);
+  transition:background-color .45s var(--ease);
+}
+.brand{
+  font:italic 600 26px/1 var(--ser);color:var(--a1);letter-spacing:.02em;
+  width:100%;text-align:center;padding-bottom:14px;margin-bottom:8px;
+  border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);
+  transition:color .35s var(--ease);
+}
+.tab{
+  width:70px;min-height:62px;padding:7px 2px;
+  display:grid;justify-items:center;align-content:center;gap:4px;
+  border:1px solid transparent;border-radius:14px;background:transparent;
+  font-size:12px;letter-spacing:.08em;color:var(--mut);
+}
+.tab svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current=page]{background:var(--surf);border-color:color-mix(in srgb,var(--line) 80%,transparent);color:var(--a1)}
+.tab[disabled]{opacity:.35}
+.skin{margin-top:auto;display:grid;justify-items:center;gap:5px;padding-top:12px;
+      border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.skin>span{font-size:10.5px;letter-spacing:.16em;color:var(--mut)}
+.skin button{width:64px;min-height:34px;padding:0;border-radius:999px;font-size:12px;color:var(--mut)}
+.skin button[aria-pressed=true]{background:var(--a1);border-color:var(--a1);color:var(--onA)}
+.skin-top{display:none}
+
+/* ==========================================================================
+   3. 主区 / 页头
+   ========================================================================== */
+main{
+  width:100%;max-width:1280px;
+  padding:0 clamp(20px,3.4vw,52px) 44px;
+}
+.pagehead{margin-bottom:26px}
+.eyebrow{
+  margin:0 0 6px;font-size:11.5px;letter-spacing:.1em;color:var(--mut);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.eyebrow .ey{letter-spacing:.2em;text-transform:uppercase}
+.eyebrow .sep{opacity:.5}
+h1{
+  margin:0 0 6px;font:500 clamp(30px,3.5vw,44px)/1.1 var(--ser);
+  letter-spacing:-.01em;
+}
+h1 em{color:var(--a1);font-style:italic}
+h2{font:600 21px/1.35 var(--ser);margin:0}
+.sub{margin:0;color:var(--mut);font-size:15.5px;line-height:1.55;max-width:36em}
+.sec-label{
+  margin:0 0 12px;font-size:11.5px;letter-spacing:.18em;color:var(--mut);text-transform:uppercase;
+}
+.tag{
+  font:400 10.5px/1.7 var(--sans);letter-spacing:.02em;color:var(--gold-ink);
+  border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:4px;
+  padding:0 4px;margin-left:6px;white-space:nowrap;vertical-align:1px;
+}
+
+/* ==========================================================================
+   4. 今日
+   ========================================================================== */
+.grid{display:grid;gap:44px;align-items:start}
+.plan{order:2;min-width:0}
+.stage{order:1;min-width:0;display:grid;justify-items:center;text-align:center}
+
+.streak{
+  display:flex;align-items:baseline;gap:8px;margin:0 0 18px;
+  font-size:14px;color:var(--mut);letter-spacing:.01em;
+}
+.streak i{width:7px;height:7px;border-radius:50%;background:var(--gold);align-self:center;
+          box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 14%,transparent)}
+.streak b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;font-size:15px}
+
+.lesson{border-top:1px solid var(--line);padding-top:14px}
+.lesson .wk{font-size:12px;letter-spacing:.04em;color:var(--mut);font-variant-numeric:tabular-nums}
+.lesson h2{font-size:27px;letter-spacing:-.015em;margin:3px 0 0}
+.lesson .book{font-size:13.5px;color:var(--mut);margin-top:1px}
+
+.task{
+  display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:16px;align-items:center;
+  padding:14px 0;border-bottom:1px solid var(--line2);
+}
+.task:first-of-type{border-top:1px solid var(--line);margin-top:16px}
+.task .n{font:600 30px/1 var(--ser);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.task:nth-of-type(1) .n{color:var(--a1)}
+.task:nth-of-type(2) .n{color:var(--a2)}
+.task .t{margin:0;font-weight:600;font-size:15.5px;letter-spacing:.01em}
+.task .d{margin:1px 0 0;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.chip{
+  font-size:12px;letter-spacing:.06em;padding:3px 11px;border-radius:999px;
+  border:1px solid var(--line);color:var(--mut);white-space:nowrap;
+  transition:background-color .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease);
+}
+.chip.on{border-color:var(--a1);color:var(--a1)}
+.chip.ok{background:var(--a2);border-color:var(--a2);color:var(--onA2);font-weight:600}
+
+.track{height:2px;border-radius:2px;background:var(--line2);margin:20px 0 7px;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:2px;
+         background:linear-gradient(90deg,var(--a1) 0 66.6%,var(--a2) 66.6%);
+         transition:width .4s linear}
+.trackmeta{display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:.06em;
+           color:var(--mut);font-variant-numeric:tabular-nums}
+
+.log{display:grid;gap:13px;margin-top:26px}
+.log .f{display:grid;gap:3px}
+.log label{font-size:12px;letter-spacing:.06em;color:var(--mut)}
+.log input,.log textarea{
+  width:100%;border:0;border-bottom:1.5px solid var(--line);border-radius:0;
+  padding:6px 2px 6px;font:500 17px var(--ser);letter-spacing:.01em;
+  transition:border-color .2s var(--ease),box-shadow .2s var(--ease);
+}
+.log textarea{min-height:38px;resize:none;line-height:1.45}
+.log input::placeholder,.log textarea::placeholder{color:color-mix(in srgb,var(--mut) 62%,transparent);font-weight:400}
+.log input:focus,.log textarea:focus{outline:none;border-color:var(--a1);box-shadow:0 1.5px 0 var(--a1)}
+.step{display:flex;align-items:center;gap:2px}
+.step button{width:42px;min-height:42px;padding:0;border-radius:50%;border-color:var(--line);
+             font:400 19px/1 var(--ser);color:var(--mut)}
+.step input{max-width:68px;text-align:center}
+.save-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
+.save{
+  background:var(--ink);color:var(--bg);border-color:var(--ink);
+  font-weight:600;font-size:15px;letter-spacing:.02em;min-height:48px;padding:0 24px;
+}
+.save:hover{background:color-mix(in srgb,var(--ink) 86%,var(--bg))}
+.msg{font-size:12.5px;color:var(--a2-ink);min-height:18px;letter-spacing:.01em}
+
+/* —— 录音台 —— */
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 15px 6px 12px;border:1px solid var(--line);border-radius:999px;
+  background:color-mix(in srgb,var(--surf) 75%,transparent);
+  font-size:13px;letter-spacing:.08em;color:var(--mut);
+  transition:color .3s var(--ease),border-color .3s var(--ease);
+}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;
+           transition:border-radius .3s var(--ease),transform .3s var(--ease)}
+.pill[data-s=running]{color:var(--live);border-color:color-mix(in srgb,var(--live) 42%,transparent)}
+.pill[data-s=paused]{color:var(--gold-ink);border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.pill[data-s=paused] .dot{border-radius:1.5px}
+.pill[data-s=saving]{color:var(--gold-ink);border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.pill[data-s=failed]{color:var(--live);border-color:color-mix(in srgb,var(--live) 42%,transparent)}
+.pill[data-s=saved]{color:var(--a2-ink);border-color:color-mix(in srgb,var(--a2) 45%,transparent)}
+
+.ringbox{position:relative;width:min(74vw,330px);aspect-ratio:1;margin:18px 0 2px}
+.ring{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.ring circle{fill:none;stroke-linecap:round;stroke-width:7}
+.ring .t0{stroke-width:7}
+.ring #b1{stroke:var(--a1);opacity:.26}
+.ring #b2{stroke:var(--a2);opacity:.28}
+.ring .g{transition:none}
+.ringbox[data-live=running] .ring .g{transition:stroke-dasharray .95s linear}
+.ring #g3{stroke:var(--gold);stroke-width:2;opacity:0;transition:opacity .4s var(--ease)}
+.ringbox[data-met=true] .ring #g3{opacity:.9}
+.center{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:3px}
+.phase{
+  font-size:12.5px;letter-spacing:.2em;color:var(--mut);
+  transition:color .35s var(--ease);
+}
+.time{
+  display:flex;align-items:baseline;font:500 clamp(46px,9vw,70px)/1 var(--ser);
+  font-variant-numeric:tabular-nums;letter-spacing:-.035em;
+  transition:color .5s var(--ease);
+}
+.time i{font-style:normal;opacity:.32;margin:0 .02em;transform:translateY(-.06em)}
+.time span{display:inline-block;min-width:1.12em;text-align:center}
+.ringbox[data-met=true] .time{color:var(--a2-ink)}
+.goal{
+  font-size:12px;letter-spacing:.1em;color:var(--mut);font-variant-numeric:tabular-nums;
+  min-height:17px;
+}
+
+.banner{
+  min-height:42px;max-width:24em;margin:6px 0 10px;
+  font-size:15px;color:var(--mut);line-height:1.5;
+}
+.banner b{color:var(--a1);font-weight:600}
+.fade{display:block;animation:rise .4s var(--ease) both}
+
+.ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.go{
+  min-width:210px;min-height:56px;font:600 17.5px var(--sans);letter-spacing:.03em;
+  background:var(--a1);border-color:var(--a1);color:var(--onA);
+}
+.go:hover:not(:disabled){background:color-mix(in srgb,var(--a1) 88%,#000)}
+.ctl .sec{min-width:124px;min-height:54px;font-size:15.5px}
+.ctl .resume{background:var(--a1);border-color:var(--a1);color:var(--onA);font-weight:600}
+.ctl .resume:hover{background:color-mix(in srgb,var(--a1) 88%,#000)}
+.ctl .end{border-color:color-mix(in srgb,var(--ink) 42%,var(--line));font-weight:600}
+.lock{font-size:11.5px;letter-spacing:.04em;color:var(--mut);margin-top:10px;min-height:16px}
+.motto{
+  margin:6px 0 0;font:italic 13.5px var(--ser);color:var(--mut);letter-spacing:.04em;
+  transition:opacity .3s var(--ease);
+}
+
+/* 权限异常 */
+.warn{
+  display:flex;gap:11px;align-items:flex-start;
+  border:1px solid color-mix(in srgb,var(--live) 42%,var(--line));border-radius:14px;
+  padding:12px 15px;margin:0 0 20px;font-size:13.5px;line-height:1.55;
+  background:color-mix(in srgb,var(--live) 5%,var(--bg));
+}
+.warn svg{width:18px;height:18px;flex:0 0 auto;margin-top:1px;fill:none;stroke:var(--live);stroke-width:1.7;stroke-linecap:round}
+.warn b{font-weight:600}
+
+/* ==========================================================================
+   5. 完成页
+   ========================================================================== */
+.done{max-width:640px}
+.done h1{max-width:13em}
+.done .hero{min-width:0}
+.done .results{min-width:0}
+@media(min-width:1080px) and (orientation:landscape){
+  .done{
+    max-width:none;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+    column-gap:clamp(40px,5vw,80px);align-items:start;
+  }
+  .done .hero{position:sticky;top:26px}
+  .completion-time{margin-top:26px}
+}
+.completion-time{
+  font:500 clamp(54px,7vw,72px)/1 var(--ser);color:var(--a1);
+  letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:10px 0 6px;
+}
+.closing{
+  max-width:20em;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line2);
+  font:italic 14px/1.7 var(--ser);color:var(--mut);letter-spacing:.03em;
+}
+.res{
+  display:grid;grid-template-columns:42px minmax(0,1fr);gap:15px;
+  padding:18px 0;border-top:1px solid var(--line2);
+}
+.res:first-of-type{border-top:1px solid var(--line)}
+.res .ic{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  border:1.5px dashed var(--line);color:var(--mut);
+  transition:background-color .4s var(--ease),border-color .4s var(--ease),color .4s var(--ease);
+}
+.res .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.res[data-tone=ok] .ic{background:var(--a2);border:1.5px solid var(--a2);color:var(--onA2)}
+.res[data-tone=no] .ic{border:1.5px solid var(--gold);color:var(--gold-ink);border-style:solid}
+.res[data-tone=err] .ic{border:1.5px solid var(--live);color:var(--live);border-style:solid}
+.res[data-tone=wait] .ic{border-style:dashed;color:var(--gold-ink)}
+.res .k{margin:0;font-size:11px;letter-spacing:.18em;color:var(--mut)}
+.res h3{font:600 19px/1.35 var(--ser);margin:2px 0 2px}
+.res p{margin:0;font-size:13.5px;color:var(--mut);line-height:1.55}
+.res .fine{margin-top:5px;font-size:12.5px}
+#saveBox{margin-top:6px}
+#saveBox .file{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);
+               font-variant-numeric:tabular-nums}
+#saveBox .file svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.mini-meta{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:22px 0 24px;
+  border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);
+}
+.mini-meta div{padding:13px 0}
+.mini-meta div+div{padding-left:18px;border-left:1px solid var(--line2)}
+.mini-meta b{display:block;font:500 20px/1.3 var(--ser);font-variant-numeric:tabular-nums}
+.mini-meta span{font-size:11.5px;letter-spacing:.1em;color:var(--mut)}
+.done-ctl{display:flex;gap:9px;flex-wrap:wrap}
+.done-ctl .go{min-width:140px;min-height:52px;font-size:16px}
+.done-ctl .sec{min-height:50px;font-size:14.5px}
+
+/* ==========================================================================
+   6. 足迹
+   ========================================================================== */
+.hist-grid{display:grid;gap:42px;align-items:start}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:4px 0 30px;
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:14px 0}
+.stats div+div{padding-left:16px;border-left:1px solid var(--line2)}
+.stats b{display:block;font:500 clamp(26px,3vw,34px)/1.15 var(--ser);letter-spacing:-.03em;
+         font-variant-numeric:tabular-nums;color:var(--a1)}
+.stats span{font-size:11.5px;letter-spacing:.06em;color:var(--mut)}
+
+.milestones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:30px}
+.milestones .m{text-align:center;font-size:11px;color:var(--mut);letter-spacing:.02em}
+.milestones .m i{
+  display:grid;place-items:center;width:52px;height:52px;margin:0 auto 6px;border-radius:50%;
+  font:500 15px/1 var(--ser);font-style:normal;border:1px solid var(--line);color:var(--mut);
+  transition:background-color .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease);
+}
+.milestones .earned i{background:var(--a1);border-color:var(--a1);color:var(--onA)}
+.milestones .earned{color:var(--ink2)}
+.milestones .next i{border-style:dashed;border-color:var(--gold);color:var(--gold-ink)}
+
+.monthnav{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.monthnav h2{min-width:8.4em;text-align:center;font-size:19px;font-variant-numeric:tabular-nums}
+.monthnav button{width:42px;min-height:42px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--ink2)}
+.monthnav button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rate{margin:0 0 14px;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.rate b{color:var(--a1);font-weight:600}
+.list-sum{
+  margin:-4px 0 10px;font-size:12px;color:var(--mut);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;
+}
+
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:300px}
+.cal .h{font-size:11px;letter-spacing:.08em;color:var(--mut);text-align:center;padding-bottom:4px}
+.cal .c{
+  aspect-ratio:1;display:grid;place-items:center;border-radius:50%;
+  font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--ink2);
+  transition:background-color .3s var(--ease),color .3s var(--ease);
+}
+.cal .c.ok{background:var(--a2);color:var(--onA2);font-weight:600}
+html[data-skin=b] .cal .c.ok{background:color-mix(in srgb,var(--a2) 26%,transparent);color:var(--a2)}
+html[data-skin=b] .chip.ok{background:color-mix(in srgb,var(--a2) 22%,transparent);color:var(--a2);border-color:color-mix(in srgb,var(--a2) 45%,transparent)}
+html[data-skin=b] .res[data-tone=ok] .ic{background:color-mix(in srgb,var(--a2) 24%,transparent);border-color:color-mix(in srgb,var(--a2) 55%,transparent);color:var(--a2)}
+html[data-skin=b] .milestones .earned i{background:color-mix(in srgb,var(--a1) 24%,transparent);border-color:color-mix(in srgb,var(--a1) 50%,transparent);color:var(--a1)}
+html[data-skin=b] .pill[data-s=running]{background:color-mix(in srgb,var(--live) 12%,transparent)}
+.cal .c.no{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--gold-ink)}
+.cal .c.none{color:var(--mut);opacity:.45}
+.cal .c.future{color:var(--mut);opacity:.28}
+.cal .c.td{outline:2px solid var(--a1);outline-offset:1px}
+.legend{font-size:11.5px;color:var(--mut);margin:13px 0 0;display:flex;gap:14px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+.rows{display:grid}
+.row{
+  display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:12px;align-items:center;
+  padding:13px 0;border-top:1px solid var(--line2);
+}
+.row .s{font:600 15px/1.3 var(--ser);font-variant-numeric:tabular-nums}
+.row small{display:block;font-size:11.5px;color:var(--mut);letter-spacing:.02em}
+.row .mid{font-size:13px;color:var(--ink2);min-width:0}
+.row .mid .st{color:var(--a2-ink);font-weight:600}
+.row .mid .st.no{color:var(--gold-ink)}
+.row button{
+  min-height:40px;padding:0 12px;border-radius:9px;font-size:12.5px;
+  display:inline-flex;align-items:center;gap:6px;color:var(--ink2);
+}
+.row button svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.more{margin-top:14px;font-size:13.5px;min-height:44px}
+
+/* ==========================================================================
+   7. 资料
+   ========================================================================== */
+.data-wrap{max-width:660px}
+.dlist{display:grid}
+.dl{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;
+  padding:16px 0;border-top:1px solid var(--line2);
+}
+.dl:first-of-type{border-top:1px solid var(--line)}
+.dl p{margin:0;font-size:15px;font-weight:600}
+.dl small{display:block;margin-top:2px;font-size:12.5px;color:var(--mut);line-height:1.5}
+.dl button{min-height:44px;font-size:13px;padding:0 16px;white-space:nowrap}
+.field{display:flex;align-items:center;gap:9px;margin-top:8px}
+.field input{
+  border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:42px;
+  font:400 14px var(--sans);color:var(--ink);
+}
+.parent{margin:30px 0 2px;font-size:11px;letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
+.fold{border-top:1px solid var(--line2);padding:12px 0}
+.fold summary{cursor:pointer;list-style:none;font-size:14px;font-weight:600;
+              display:flex;align-items:center;gap:8px;min-height:34px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{
+  content:"";width:5px;height:5px;margin-left:auto;border-right:1.3px solid var(--mut);
+  border-bottom:1.3px solid var(--mut);transform:rotate(45deg);transition:transform .2s var(--ease);
+}
+.fold[open] summary::after{transform:rotate(-135deg)}
+.fold .body{font-size:12.5px;color:var(--mut);line-height:1.7;padding:6px 0 2px}
+.fold .body p{margin:0 0 7px}
+.note{
+  margin-top:38px;padding-top:13px;border-top:1px dashed var(--line);
+  font-size:11.5px;color:var(--mut);line-height:1.7;max-width:70em;
+}
+
+/* ==========================================================================
+   8. 对话框（回听 / 放弃确认）
+   ========================================================================== */
+.sheet{
+  position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;
+  background:rgba(24,16,24,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+}
+.sheet[hidden]{display:none!important}
+.sheet .card{
+  background:var(--fill);border-radius:22px;padding:24px;width:min(92vw,400px);
+  box-shadow:0 30px 80px -22px rgba(30,18,26,.5);
+}
+.sheet h2{font-size:19px;margin:0 0 4px}
+.sheet p{margin:0 0 16px;font-size:13px;color:var(--mut);line-height:1.6}
+.sheet .row{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}
+.pl{display:flex;align-items:center;gap:12px;margin:4px 0 18px}
+.pl .tr{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.pl .tr i{display:block;height:100%;width:0;background:var(--a1)}
+.pl button{width:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center}
+.pl button svg{width:15px;height:15px;fill:currentColor;stroke:none}
+.pl .tt{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;min-width:78px;text-align:right}
+
+/* ==========================================================================
+   9. 响应式 — iPad 横屏一屏 / 竖屏录音优先
+   ========================================================================== */
+@media(min-width:900px) and (orientation:landscape){
+  .grid{grid-template-columns:minmax(0,1fr) minmax(360px,.94fr);gap:clamp(28px,3.4vw,52px)}
+  .plan{order:1}
+  .stage{order:2;position:sticky;top:18px}
+  .ringbox{width:min(41vh,330px)}
+  main{padding-top:26px}
+}
+@media(max-width:899px),(orientation:portrait){
+  .app{grid-template-columns:1fr}
+  .rail{
+    position:fixed;inset:auto 0 0 0;z-index:30;height:auto;flex-direction:row;
+    justify-content:space-around;align-items:stretch;gap:0;
+    padding:5px 10px calc(5px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb,var(--bg) 90%,transparent);
+    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+    border-right:0;border-top:1px solid var(--line2);
+  }
+  .brand,.skin{display:none}
+  .tab{flex:1;width:auto;min-height:56px;border-radius:12px}
+  .tab[aria-current=page]{background:transparent;border-color:transparent;color:var(--a1)}
+  main{padding:0 clamp(18px,4.4vw,34px) calc(92px + env(safe-area-inset-bottom))}
+  .pagehead{margin-top:calc(14px + env(safe-area-inset-top))}
+  .skin-top{
+    display:flex;align-items:center;gap:6px;margin-bottom:12px;
+    font-size:10.5px;letter-spacing:.14em;color:var(--mut);
+  }
+  .skin-top button{min-height:32px;padding:0 12px;font-size:11.5px;border-radius:999px;color:var(--mut)}
+  .skin-top button[aria-pressed=true]{background:var(--a1);border-color:var(--a1);color:var(--onA)}
+  .ringbox{width:min(70vw,300px);margin-top:16px}
+  .stage{margin-bottom:26px}
+  .task{padding:13px 0}
+  .log{margin-top:22px}
+  .hist-grid{grid-template-columns:1fr;gap:34px}
+}
+@media(min-width:1000px) and (orientation:landscape){
+  .hist-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px}
+}
+@media(max-width:520px){
+  body{font-size:16px}
+  h1{font-size:clamp(26px,7.4vw,32px)}
+  .sub{font-size:14.5px}
+  .lesson h2{font-size:24px}
+  .time{font-size:clamp(42px,12.6vw,56px)}
+  .ctl .go{min-width:0;flex:1 1 100%;min-height:54px}
+  .ctl .sec{flex:1 1 0;min-width:0}
+  .stats b{font-size:25px}
+  .stats div{padding:12px 0}
+  .stats div+div{padding-left:11px}
+  .milestones .m i{width:46px;height:46px;font-size:14px}
+  .cal{gap:3px}
+  .cal .c{font-size:12.5px}
+  .row{grid-template-columns:60px minmax(0,1fr) auto;gap:9px}
+  .row .s{font-size:14px}
+  .dl{grid-template-columns:minmax(0,1fr);gap:10px}
+  .dl button{justify-self:start}
+  .completion-time{font-size:52px}
+}
+@media(min-width:521px) and (max-width:899px),(orientation:portrait) and (min-width:700px){
+  .ringbox{width:min(54vw,336px)}
+  .plan{max-width:560px;margin-inline:auto;width:100%}
+}
+
+/* 横屏矮视口：把一屏体验压紧（覆盖 iPad 1024×768 / 1180×820 / 1194×834） */
+@media(orientation:landscape) and (max-height:860px){
+  h1{font-size:clamp(27px,3.1vw,36px)}
+  .pagehead{margin-bottom:18px}
+  .sub{font-size:14.5px}
+  .streak{margin-bottom:12px}
+  .lesson{padding-top:11px}
+  .lesson h2{font-size:23px}
+  .task{padding:11px 0}
+  .task:first-of-type{margin-top:12px}
+  .track{margin:14px 0 6px}
+  .log{gap:9px;margin-top:16px}
+  .log input,.log textarea{padding:4px 2px;font-size:16px}
+  .log textarea{min-height:32px}
+  .ringbox{width:min(38vh,300px);margin-top:12px}
+  .banner{min-height:34px;margin:2px 0 8px;font-size:14.5px}
+  .motto{display:none}
+
+  main{padding-bottom:26px}
+}
+
+/* ==========================================================================
+   10. 动效
+   ========================================================================== */
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes breathe{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.82)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){
+  main>section:not([hidden]){animation:rise .4s var(--ease) both}
+  .pill[data-s=running] .dot{animation:breathe 2s ease-in-out infinite}
+  .chip{transition:background-color .3s var(--ease),color .3s var(--ease)}
+  .res .ic svg{animation:rise .35s var(--ease) both}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+}
+
+.hidden{display:none!important}
+.record-start-row,.record-action-row{display:flex;justify-content:center;gap:14px}
+.record-start-row button,.record-action-row button{min-height:60px}
+.step button,.monthnav button,.rows button,.more,.dl button,.btn{min-height:44px;min-width:44px}
+#editDateStatus{flex-basis:100%}
+.save-row{gap:4px}
+#player{display:block;width:min(100%,28rem);margin-top:12px}
+#fileInfo,.rows .mid{overflow-wrap:anywhere}
+.rows audio{width:100%;max-width:22rem}
+.backup .field,.backup-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.backup .field label{display:grid;gap:3px;color:var(--mut);font-size:13px}
+.backup select,.backup input{font:inherit;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:4px 8px;max-width:100%}
+.backup-actions,#packStatus{grid-column:1/-1}
+.btn{display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none}
+#packStatus:empty{display:none}
+@media(max-width:450px){.backup{grid-template-columns:minmax(0,1fr)}.backup>button{justify-self:start}}
+</style>
 </head>
-<body><main class="wrap">
-  <h1>英语每日录音助手</h1><div class="small" id="todayText"></div>
-  <div id="secureWarn" class="warn hidden"><b>当前浏览器未开放麦克风接口。</b><div class="small">请用 Safari 打开 HTTPS 网址，并允许麦克风权限。打卡和已有本地记录仍可使用。</div></div>
-  <div class="grid"><section class="card"><h2>今日任务</h2><div class="task"><b>课内 · 10分钟</b><br>学校当天英语内容</div><div class="task"><b>课外 · 5分钟</b><br><span id="outsideTask"></span></div><div id="status">未开始</div></section>
-  <section class="card"><h2>录音</h2><div id="recordingState" class="recording-state" data-tone="idle" role="status" aria-live="polite"><span class="recording-dot" aria-hidden="true"></span>准备开始</div><div class="timer" id="timer">00:00</div><div class="progress"><div class="bar" id="bar"></div></div><div class="phase" id="phase"></div><div class="record-start-row"><button class="primary" id="start">🎙 开始录音</button></div><div class="record-action-row"><button id="pause" disabled>暂停</button><button class="red" id="stop" disabled>完成</button></div><audio id="player" class="hidden" controls style="width:100%;margin-top:10px"></audio><div id="saveBox" class="savebox hidden"><b id="audioSaveStatus">录音已保存到工具本地</b><div class="small" id="fileInfo"></div><a id="downloadAudio" class="btn green" style="display:inline-block;margin-top:8px">存储到“文件”App</a><button id="retryAudio" class="hidden">重试保存录音</button></div></section></div>
-  <section class="card"><h2>本周课外朗读</h2><div class="small">新概念英语第二册</div><div class="lesson" id="lessonNum"></div><div class="small" id="weekRange"></div><div class="grid" style="margin-top:14px"><div><label class="small" for="lessonProgress">今日朗读进度</label><input id="lessonProgress" placeholder="例如：全文2遍"></div><div><label class="small" for="readCount">今日朗读次数</label><input id="readCount" type="number" min="1" placeholder="例如：2"></div></div></section>
-  <section class="card"><h2>今日备注</h2><textarea id="note" rows="3"></textarea><div id="editDateStatus" class="small" role="status" aria-live="polite"></div><div class="controls" style="justify-content:flex-start;margin-top:10px"><button class="green" id="saveRecord">保存今日记录</button><button id="exportCsv">导出本月 CSV</button></div></section>
-  <section class="card"><h2>本月打卡</h2><div class="calendar" id="calendar"></div></section>
-  <section class="card"><h2>月底打包</h2><div class="small">录音、CSV 和 JSON 在本机生成 ZIP，不上传网络。分段备份按日期 1–7、8–14、15–21、22–28、29 日至月底划分（并非自然周）。</div><div class="grid" style="margin-top:12px"><div><label class="small" for="packMonth">选择月份</label><input id="packMonth" type="month"><label class="small" for="packWeek">备份范围</label><select id="packWeek"><option value="0">整月</option><option value="1">第 1 段（1–7 日）</option><option value="2">第 2 段（8–14 日）</option><option value="3">第 3 段（15–21 日）</option><option value="4">第 4 段（22–28 日）</option><option value="5">第 5 段（29 日至月底）</option></select></div><div style="display:flex;align-items:end"><button class="amber" id="packBtn" style="width:100%">📦 生成 ZIP</button></div></div><div class="controls" style="justify-content:flex-start;margin-top:10px"><button id="packCancel" disabled>取消生成</button><button id="packShare" disabled>保存到文件</button><a id="packDownload" class="btn hidden">下载 ZIP</a></div><div id="packStatus" role="status" aria-live="polite" class="small" style="margin-top:10px"></div></section>
-  <section class="card"><h2>本月录音清单</h2><div id="monthList" class="small">暂无记录</div></section>
-  <section class="card"><h2>离线说明</h2><div class="small">首次在 HTTPS 地址加载后，可添加到主屏幕并离线使用。请不要清除 Safari 网站数据；每月建议导出 ZIP 备份。</div></section>
-</main><script type="module" src="./app.js"></script></body></html>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="app">
+  <nav class="rail" id="rail" aria-label="主导航">
+    <span class="brand" aria-hidden="true">E.</span>
+    <button class="tab" data-page="today" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 4.6c2.9-1.2 5.8-.5 8.6 1.6 2.8-2.1 5.7-2.8 8.6-1.6v13.8c-2.9-1.2-5.8-.5-8.6 1.6-2.8-2.1-5.7-2.8-8.6-1.6Z"/><path d="M12 6.2v13.8"/></svg>
+      <span>今日</span>
+    </button>
+    <button class="tab" data-page="history">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="5.2" width="16.8" height="15" rx="2.8"/><path d="M8 2.9v4M16 2.9v4M3.6 10.2h16.8"/><path d="M9.2 14.8l1.9 1.9 3.7-4"/></svg>
+      <span>足迹</span>
+    </button>
+    <button class="tab" data-page="data">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="4.2" width="17.2" height="4.6" rx="1.5"/><path d="M5.3 8.8v9.4a2 2 0 0 0 2 2h9.4a2 2 0 0 0 2-2V8.8"/><path d="M10 13h4"/></svg>
+      <span>资料</span>
+    </button>
+    <div class="skin">
+      <span>主题</span>
+      <button data-skin="a" aria-pressed="true">浅色</button>
+      <button data-skin="b" aria-pressed="false">深色</button>
+      <button data-skin="auto" aria-pressed="false">系统</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="skin-top">
+      <span>主题</span>
+      <button data-skin="a" aria-pressed="true">浅色</button>
+      <button data-skin="b" aria-pressed="false">深色</button>
+      <button data-skin="auto" aria-pressed="false">系统</button>
+    </div>
+
+    <!-- ============================ 今日 ============================ -->
+    <section id="today">
+      <div class="pagehead">
+        <p class="eyebrow">
+          <span class="ey">ENGLISH STUDIO</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span id="todayText"></span>
+        </p>
+        <h1>今天，<em>读给自己听</em></h1>
+        <p class="sub">每天 15 分钟，让英语成为习惯。</p>
+      </div>
+
+      <div id="secureWarn" class="warn hidden" role="alert">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="M12 8.2v4.8M12 16.3v.4"/></svg>
+        <div><b>当前环境不能录音。</b>需要 HTTPS 网址与麦克风权限。已保存的打卡记录仍可查看。</div>
+      </div>
+
+      <div class="grid">
+        <div class="plan" id="plan">
+          <p class="streak"><i aria-hidden="true"></i>已连续学习 <b id="streakCount">0</b> 天</p>
+
+          <div class="lesson">
+            <div class="wk" id="weekRange"></div>
+            <h2 id="lessonNum"></h2>
+            <div class="book" id="outsideTask">新概念英语第二册</div>
+          </div>
+
+          <div class="task">
+            <span class="n" aria-hidden="true">10′</span>
+            <div>
+              <p class="t">课内英语</p>
+              <p class="d">0:00 – 10:00 · 老师布置的内容</p>
+            </div>
+            <span class="chip" id="c1">待开始</span>
+          </div>
+          <div class="task">
+            <span class="n" aria-hidden="true">5′</span>
+            <div>
+              <p class="t">课外英语</p>
+              <p class="d">10:00 – 15:00 · 接着读，不用停</p>
+            </div>
+            <span class="chip" id="c2">待开始</span>
+          </div>
+
+          <div class="track" aria-hidden="true"><i id="bar"></i></div>
+          <div class="trackmeta"><span>本次录音</span><span id="progTxt">0:00 / 15:00</span></div>
+
+          <div class="log">
+            <div class="f">
+              <label for="lessonProgress">朗读进度</label>
+              <input id="lessonProgress" placeholder="例如：全文 2 遍" autocomplete="off">
+            </div>
+            <div class="f">
+              <label for="readCount">朗读次数</label>
+              <div class="step">
+                <button type="button" id="dec" aria-label="朗读次数减一">−</button>
+                <input id="readCount" type="number" min="1" inputmode="numeric" placeholder="2">
+                <button type="button" id="inc" aria-label="朗读次数加一">+</button>
+              </div>
+            </div>
+            <div class="f">
+              <label for="note">今日备注</label>
+              <textarea id="note" rows="2" placeholder="今天读得怎么样？"></textarea>
+            </div>
+            <div class="save-row">
+              <button class="save" id="saveRecord">保存今日记录</button>
+              <span class="msg" id="editDateStatus" role="status"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage" id="stage" tabindex="-1">
+          <span class="pill" id="recordingState" data-s="idle" data-tone="idle" role="status" aria-live="polite" aria-atomic="true">
+            <span class="dot" aria-hidden="true"></span><span id="stText">准备开始</span>
+          </span>
+
+          <div class="ringbox" id="ringBox" data-live="idle" data-met="false">
+            <svg class="ring" viewBox="0 0 300 300" aria-hidden="true">
+              <circle class="t0" id="b1" cx="150" cy="150" r="130"/>
+              <circle class="t0" id="b2" cx="150" cy="150" r="130"/>
+              <circle class="g" id="g1" cx="150" cy="150" r="130" stroke="var(--a1)"/>
+              <circle class="g" id="g2" cx="150" cy="150" r="130" stroke="var(--a2)"/>
+              <circle id="g3" cx="150" cy="150" r="141"/>
+            </svg>
+            <div class="center">
+              <div class="phase" id="phase">课内英语</div>
+              <div class="time" id="timer" aria-hidden="true"><span id="tMin">00</span><i>:</i><span id="tSec">00</span></div>
+              <div class="goal" id="goalLine">目标 15:00</div>
+            </div>
+          </div>
+          <p class="sr" id="timeText">尚未开始录音</p>
+
+          <div class="banner" id="banner"><span>按下开始，从课内英语读起。</span></div>
+
+          <div class="ctl" id="ctl">
+            <div class="record-start-row"><button class="go" id="start">开始今日朗读</button></div>
+            <div class="record-action-row" hidden>
+            <button class="sec" id="pause" disabled>暂停</button>
+            <button class="sec end" id="stop" disabled>结束</button></div>
+          </div>
+          <span id="status" class="sr" aria-hidden="true">未开始</span>
+          <div class="lock" id="lock"></div>
+          <p class="motto">Little by little, every day.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 完成 ============================ -->
+    <section id="completion" hidden>
+      <div class="done">
+        <div class="hero">
+          <p class="eyebrow">
+            <span class="ey">TODAY · REFLECTION</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span id="doneDate"></span>
+          </p>
+          <h1 id="completeTitle" tabindex="-1">今天的朗读<em>完成了</em></h1>
+          <p class="sub" id="completeDetail"></p>
+          <div class="completion-time" id="completeTime">00:00</div>
+          <p class="closing" id="closingLine"></p>
+        </div>
+
+        <div class="results">
+          <div class="res" id="resGoal" data-tone="wait">
+            <span class="ic" aria-hidden="true"></span>
+            <div>
+              <p class="k">学习目标</p>
+              <h3 id="goalTitle">—</h3>
+              <p id="goalDesc"></p>
+            </div>
+          </div>
+
+          <div class="res" id="resSave" data-tone="wait">
+            <span class="ic" aria-hidden="true"></span>
+            <div>
+              <p class="k">录音保存</p>
+              <h3 id="audioSaveStatus">—</h3>
+              <p id="completeSaved">—</p>
+              <div id="saveBox" class="hidden">
+                <div class="file">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 3.6h7.2l4 4v12.8H6.4z"/><path d="M13.4 3.6v4.2h4.2"/></svg>
+                  <span id="fileInfo"></span>
+                </div>
+              </div>
+              <audio id="player" class="hidden" controls preload="metadata" aria-label="回听本次录音"></audio>
+            </div>
+          </div>
+
+          <div class="mini-meta">
+            <div><b id="mTask">—</b><span>完成的任务</span></div>
+            <div><b id="mStreak">—</b><span>连续打卡</span></div>
+          </div>
+
+          <div class="done-ctl">
+            <button class="go hidden" id="retryAudio">重试保存</button>
+            <button class="sec hidden" id="downloadAudio">保存到文件</button>
+            <button class="go" id="backToday" disabled>回到今日</button>
+          </div>
+          <p class="msg" id="doneNote" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 足迹 ============================ -->
+    <section id="history" hidden>
+      <div class="pagehead">
+        <p class="eyebrow"><span class="ey">MY JOURNEY</span></p>
+        <h1>我的<em>足迹</em></h1>
+        <p class="sub">按月查看这台设备上的打卡与录音。</p>
+      </div>
+
+      <div class="hist-grid">
+        <div>
+          <div class="stats" id="stats"></div>
+          <p class="sec-label">成长里程碑</p>
+          <div class="milestones" id="milestones"></div>
+
+          <div class="monthnav">
+            <button id="prevMonth" aria-label="上一个月">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 5.6 8 12l6.4 6.4"/></svg>
+            </button>
+            <h2 id="monthTitle" aria-live="polite">—</h2>
+            <button id="nextMonth" aria-label="下一个月">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 5.6 16 12l-6.4 6.4"/></svg>
+            </button>
+          </div>
+          <p class="rate" id="monthRate"></p>
+          <div class="cal" id="calendar" role="group" aria-label="月度打卡日历"></div>
+          <p class="legend">
+            <span><i style="background:var(--a2)"></i>已达标</span>
+            <span><i style="box-shadow:inset 0 0 0 1.5px var(--gold)"></i>已录未达标</span>
+            <span><i style="outline:2px solid var(--a1);outline-offset:1px"></i>今天</span>
+            <span><i style="border:1px solid var(--mut);opacity:.5"></i>未打卡</span>
+          </p>
+        </div>
+
+        <div>
+          <p class="sec-label">这个月的录音</p>
+          <p class="list-sum" id="listSum"></p>
+          <div class="rows" id="monthList"></div>
+          <button class="more" id="more" hidden>显示全部</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 资料 ============================ -->
+    <section id="data" hidden>
+      <div class="data-wrap">
+        <div class="pagehead">
+          <p class="eyebrow"><span class="ey">LOCAL ARCHIVE</span></p>
+          <h1>资料<em>整理</em></h1>
+          <p class="sub">所有录音只存在这台设备里，可离线查看和备份。</p>
+        </div>
+
+        <div class="dlist">
+          <div class="dl">
+            <div><p>本月录音清单</p><small>每天的长度与文件名，在「足迹」里按月份查看</small></div>
+            <button id="goHistory">查看</button>
+          </div>
+          <div class="dl">
+            <div><p>导出 CSV</p><small>打卡记录表格：日期、时长、课次、进度、备注</small></div>
+            <button id="exportCsv">导出</button>
+          </div>
+
+          <div class="dl backup">
+            <div>
+              <p>月度备份</p>
+              <small>录音、CSV 和 JSON 在本机生成 ZIP。分段按每七个日期划分。</small>
+              <div class="field">
+                <label>月份 <input id="packMonth" type="month"></label>
+                <label>备份范围 <select id="packWeek"><option value="0">整月</option><option value="1">第 1 段（1–7 日）</option><option value="2">第 2 段（8–14 日）</option><option value="3">第 3 段（15–21 日）</option><option value="4">第 4 段（22–28 日）</option><option value="5">第 5 段（29 日至月底）</option></select></label>
+              </div>
+            </div>
+            <button id="packBtn">生成 ZIP</button>
+            <div class="backup-actions">
+              <button id="packCancel" disabled>取消生成</button>
+              <button id="packShare" disabled>保存到文件</button>
+              <a id="packDownload" class="btn hidden">下载 ZIP</a>
+            </div>
+            <p class="msg" id="packStatus" role="status" aria-live="polite"></p>
+          </div>
+
+          <details class="fold" open>
+            <summary>离线使用说明</summary>
+            <div class="body">
+              <p>第一次在 HTTPS 地址打开后，可以添加到主屏幕，之后断网也能使用。录音与打卡记录都保存在本机浏览器的网站数据里。</p>
+              <p>请不要清除 Safari 的网站数据，那会连同录音一起删除。建议每月导出一次 ZIP 备份。</p>
+            </div>
+          </details>
+          <details class="fold">
+            <summary>添加到主屏幕（PWA 安装）</summary>
+            <div class="body">
+              <p>在 Safari 中点分享按钮，选择「添加到主屏幕」。从主屏幕图标打开后是全屏显示，状态栏颜色会跟随主题。</p>
+              <p>从主屏幕打开时，屏幕常亮（Wake Lock）在部分 iOS 版本上可能不生效，录音时请留意屏幕是否自动熄灭。</p>
+            </div>
+          </details>
+          <details class="fold">
+            <summary>麦克风权限异常</summary>
+            <div class="body">
+              <p>如果点了开始却没有任何反应，通常是权限被拒绝，或当前不是 HTTPS 地址。可以在「设置 → Safari → 麦克风」里重新允许，然后刷新页面。</p>
+            </div>
+          </details>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<p class="sr" id="live" role="status" aria-live="polite" aria-atomic="true"></p>
+<noscript><p style="padding:24px">请启用 JavaScript 以使用 English Studio。</p></noscript>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

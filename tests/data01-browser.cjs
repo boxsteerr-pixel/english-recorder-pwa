@@ -79,6 +79,7 @@ function diff(before,after) {
       if(s.interrupt){await page.close();const resumed=await ctx.newPage();resumed.on('pageerror',e=>errors.push(String(e)));await resumed.goto(origin+'/index.html');await resumed.waitForTimeout(800);const snap=await snapshot(resumed);stages.push({label:'restart',snapshot:snap,diff:diff(before,snap)});}
       for(let i=0;i<(s.restarts||0);i++){await page.reload();await page.waitForTimeout(500);const snap=await snapshot(page);stages.push({label:`restart-${i+1}`,snapshot:snap,diff:diff(before,snap)});}
       if (['D','E','K','L'].includes(s.id)) {
+        await page.locator('.tab[data-page="data"]').click();
         await page.locator('#packMonth').fill('2026-10');
         await page.locator('#packBtn').click();
         await page.locator('#packDownload').waitFor({state:'visible',timeout:15000});
@@ -107,6 +108,7 @@ function diff(before,after) {
     await recordPage.locator('#pause').click(); await recordPage.waitForFunction(()=>document.querySelector('#recordingState').dataset.tone==='recording');
     await recordPage.waitForTimeout(1100); await recordPage.locator('#stop').click();
     await recordPage.waitForFunction(()=>document.querySelector('#recordingState').dataset.tone==='saved');
+    await recordPage.locator('#backToday').click();
     await recordPage.locator('#note').fill('synthetic learning note');
     recordPage.once('dialog', dialog=>dialog.accept()); await recordPage.locator('#saveRecord').click();
     assert.ok(await recordPage.locator('#calendar .day').count() >= 28);

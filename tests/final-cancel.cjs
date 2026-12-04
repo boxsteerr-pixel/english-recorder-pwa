@@ -24,7 +24,7 @@ const server = http.createServer((req, res) => {
       await new Promise(resolve => { tx.oncomplete = resolve; }); db.close();
     });
     await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
-    await page.locator('#packMonth').fill('2026-10');
+    await page.locator('.tab[data-page="data"]').click();await page.locator('#packMonth').fill('2026-10');
     await page.evaluate(() => {
       const OriginalBlob = window.Blob; window.finalCancelTriggered = false;
       window.Blob = class extends OriginalBlob {
