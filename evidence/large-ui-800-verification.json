@@ -1,0 +1,9 @@
+{
+  "audioCount": 1,
+  "bytes": 838860800,
+  "sha256": "41241c020017df1eb5f3d9f8b1f89f89eb81cd390a4273e47e73b1c2cbeed0a3",
+  "manifestSha256": "41241c020017df1eb5f3d9f8b1f89f89eb81cd390a4273e47e73b1c2cbeed0a3",
+  "sourceStore": "recordingsV2",
+  "sourceKey": "synthetic",
+  "result": "pass"
+}

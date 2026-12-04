@@ -1,0 +1,199 @@
+{
+  "100": {
+    "mb": 100,
+    "sha": "cee41e98d0a6ad65cc0ec77a2ba50bf26d64dc9007f7f1c7d7df68b8b71291a6",
+    "outputBytes": 104857736,
+    "hashMs": 1995,
+    "zipMs": 943,
+    "maxTimerGapMs": 33,
+    "heapBefore": 2482605,
+    "heapAfter": 31151457,
+    "progressEvents": 202,
+    "processMemory": [
+      {
+        "Id": 12128,
+        "WorkingSet64": 28659712,
+        "PeakWorkingSet64": 28798976
+      },
+      {
+        "Id": 15676,
+        "WorkingSet64": 20656128,
+        "PeakWorkingSet64": 20660224
+      },
+      {
+        "Id": 15744,
+        "WorkingSet64": 38383616,
+        "PeakWorkingSet64": 38387712
+      },
+      {
+        "Id": 17872,
+        "WorkingSet64": 117264384,
+        "PeakWorkingSet64": 178376704
+      },
+      {
+        "Id": 19652,
+        "WorkingSet64": 58355712,
+        "PeakWorkingSet64": 65761280
+      },
+      {
+        "Id": 21128,
+        "WorkingSet64": 38367232,
+        "PeakWorkingSet64": 40214528
+      },
+      {
+        "Id": 21532,
+        "WorkingSet64": 18223104,
+        "PeakWorkingSet64": 18227200
+      },
+      {
+        "Id": 23580,
+        "WorkingSet64": 286584832,
+        "PeakWorkingSet64": 351469568
+      }
+    ]
+  },
+  "300": {
+    "mb": 300,
+    "sha": "5280b962ec20a96e3c3fa7838def96ecb5aefc7681f285c4f30aef402db60a81",
+    "outputBytes": 314572936,
+    "hashMs": 5836,
+    "zipMs": 3392,
+    "maxTimerGapMs": 34,
+    "heapBefore": 2474871,
+    "heapAfter": 7382493,
+    "progressEvents": 602,
+    "processMemory": [
+      {
+        "Id": 24968,
+        "WorkingSet64": 28749824,
+        "PeakWorkingSet64": 28839936
+      },
+      {
+        "Id": 10760,
+        "WorkingSet64": 19816448,
+        "PeakWorkingSet64": 19820544
+      },
+      {
+        "Id": 11164,
+        "WorkingSet64": 115904512,
+        "PeakWorkingSet64": 388427776
+      },
+      {
+        "Id": 12648,
+        "WorkingSet64": 18190336,
+        "PeakWorkingSet64": 18194432
+      },
+      {
+        "Id": 13632,
+        "WorkingSet64": 58306560,
+        "PeakWorkingSet64": 65941504
+      },
+      {
+        "Id": 14384,
+        "WorkingSet64": 35962880,
+        "PeakWorkingSet64": 35966976
+      },
+      {
+        "Id": 16964,
+        "WorkingSet64": 473034752,
+        "PeakWorkingSet64": 561426432
+      },
+      {
+        "Id": 27608,
+        "WorkingSet64": 38244352,
+        "PeakWorkingSet64": 40026112
+      }
+    ]
+  },
+  "500": {
+    "mb": 500,
+    "sha": "d2fb707e70a804cf2ea770c9229295689831b4c88879c62bdb966e77e7336f18",
+    "outputBytes": 524288136,
+    "hashMs": 11565,
+    "zipMs": 7083,
+    "maxTimerGapMs": 39,
+    "heapBefore": 2484209,
+    "heapAfter": 4126881,
+    "progressEvents": 1002,
+    "processMemory": [
+      {
+        "Id": 1912,
+        "WorkingSet64": 19894272,
+        "PeakWorkingSet64": 19898368
+      },
+      {
+        "Id": 5680,
+        "WorkingSet64": 19038208,
+        "PeakWorkingSet64": 19042304
+      },
+      {
+        "Id": 13084,
+        "WorkingSet64": 94212096,
+        "PeakWorkingSet64": 600248320
+      },
+      {
+        "Id": 16844,
+        "WorkingSet64": 679829504,
+        "PeakWorkingSet64": 776392704
+      },
+      {
+        "Id": 17616,
+        "WorkingSet64": 38334464,
+        "PeakWorkingSet64": 40280064
+      },
+      {
+        "Id": 23112,
+        "WorkingSet64": 58490880,
+        "PeakWorkingSet64": 66445312
+      },
+      {
+        "Id": 26808,
+        "WorkingSet64": 31330304,
+        "PeakWorkingSet64": 31334400
+      }
+    ]
+  },
+  "800": {
+    "mb": 800,
+    "sha": "41241c020017df1eb5f3d9f8b1f89f89eb81cd390a4273e47e73b1c2cbeed0a3",
+    "outputBytes": 838860936,
+    "hashMs": 22761,
+    "zipMs": 11574,
+    "maxTimerGapMs": 41,
+    "heapBefore": 2462451,
+    "heapAfter": 10613957,
+    "progressEvents": 1602,
+    "processMemory": [
+      {
+        "Id": 7164,
+        "WorkingSet64": 60076032,
+        "PeakWorkingSet64": 64479232
+      },
+      {
+        "Id": 9056,
+        "WorkingSet64": 19783680,
+        "PeakWorkingSet64": 19787776
+      },
+      {
+        "Id": 20932,
+        "WorkingSet64": 154763264,
+        "PeakWorkingSet64": 1091424256
+      },
+      {
+        "Id": 24408,
+        "WorkingSet64": 93286400,
+        "PeakWorkingSet64": 919646208
+      },
+      {
+        "Id": 25328,
+        "WorkingSet64": 35819520,
+        "PeakWorkingSet64": 35823616
+      },
+      {
+        "Id": 25748,
+        "WorkingSet64": 38502400,
+        "PeakWorkingSet64": 40374272
+      }
+    ]
+  }
+}
