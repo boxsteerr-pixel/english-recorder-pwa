@@ -38,7 +38,7 @@ const server = http.createServer((req,res) => {
     const meta = await page.evaluate(() => JSON.parse(localStorage.getItem('englishRecorderOfflineMetaV1')));
     assert.equal(meta['2026-12-02'].note,'draft'); assert.equal(meta['2026-12-02'].readCount,1); assert.equal(meta['2026-12-03'].note,'next');
     await page.locator('.tab[data-page="history"]').click(); assert.ok(await page.locator('#calendar .day').count() >= 28);
-    await page.locator('#more').waitFor({state:'visible'}); await page.locator('#more').click(); assert.equal(await page.locator('#monthList audio').count(),7); await page.locator('#more').click();
+    await page.locator('#more').waitFor({state:'visible'}); await page.locator('#more').click(); await page.waitForFunction(() => document.querySelectorAll('#monthList audio').length === 7); assert.equal(await page.locator('#monthList audio').count(),7); await page.locator('#more').click();
     await page.locator('#prevMonth').click(); assert.match(await page.locator('#monthTitle').innerText(),/2026 年 11 月/);
     await page.locator('#nextMonth').click(); await page.locator('.tab[data-page="data"]').click(); assert.equal(await page.locator('#packMonth').isVisible(),true);
     await page.locator('button[data-skin="b"]:visible').first().click(); assert.equal(await page.locator('html').getAttribute('data-skin'),'b');

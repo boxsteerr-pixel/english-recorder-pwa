@@ -248,6 +248,7 @@ function init() {
   const elements = ['todayText', 'outsideTask', 'lessonNum', 'weekRange', 'timer', 'bar', 'phase', 'status', 'recordingState', 'start', 'pause', 'stop', 'player', 'saveBox', 'audioSaveStatus', 'retryAudio', 'fileInfo', 'downloadAudio', 'lessonProgress', 'readCount', 'note', 'editDateStatus', 'saveRecord', 'calendar', 'monthList', 'packMonth', 'packWeek', 'packBtn', 'packCancel', 'packShare', 'packDownload', 'packStatus', 'exportCsv', 'secureWarn'].reduce((all, id) => ({ ...all, [id]: $(id) }), {});
   let meta = {};
   let metadataFault = false;
+  let hasWriteSession = false, sessionRequestPending = false;
   const parseMeta = raw => {
     if (raw === null) return {};
     const value = JSON.parse(raw);
@@ -267,9 +268,11 @@ function init() {
     return parseMeta(localStorage.getItem(META_KEY));
   };
   const updateMeta = async (date, patch) => {
+    if (!hasWriteSession) throw new Error('当前页面没有写入权限');
     if (metadataFault) throw new Error('学习记录异常，已暂停写入；请导出原始数据');
     if (!navigator.locks?.request) throw new Error('浏览器不支持安全并发保存，请使用支持 Web Locks 的浏览器');
     return navigator.locks.request('english-recorder-meta-v1', { mode: 'exclusive' }, () => {
+      if (!hasWriteSession) throw new Error('当前页面没有写入权限');
       const latest = readLatestMeta();
       if (Object.prototype.hasOwnProperty.call(latest, date) && (!latest[date] || typeof latest[date] !== 'object' || Array.isArray(latest[date]))) throw new Error('该日期的学习记录格式异常');
       const next = { ...latest, [date]: { ...(latest[date] || {}), ...patch } };
@@ -330,7 +333,7 @@ function init() {
     element.querySelector('.ic').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[kind]}"/></svg>`;
   };
   for (const [id, delta] of [['dec', -1], ['inc', 1]]) $(id).addEventListener('click', () => {
-    if (elements.readCount.disabled || elements.readCount.readOnly) return;
+    if (!hasWriteSession || elements.readCount.disabled || elements.readCount.readOnly) return;
     refreshToday(true);
     if (editDate !== dateContext(new Date()).key) { elements.editDateStatus.textContent = `编辑日期：${editDate}。请先保存当前草稿，再修改今天的次数。`; return; }
     elements.readCount.value = String(Math.max(1, (Number(elements.readCount.value) || (delta > 0 ? 0 : 2)) + delta));
@@ -439,6 +442,7 @@ function init() {
   let pendingAudio, savingAudio = false;
   const persistPendingAudio = async () => {
     if (!pendingAudio || savingAudio) return;
+    if (!hasWriteSession) { elements.fileInfo.textContent = '当前页面没有写入权限，请保留页面并导出录音副本。'; return; }
     savingAudio = true; elements.retryAudio.disabled = true;
     try {
       const { session, filename, mime, blob } = pendingAudio;
@@ -458,7 +462,7 @@ function init() {
   };
   elements.retryAudio.addEventListener('click', persistPendingAudio);
   elements.start.addEventListener('click', async () => {
-    if (pendingAudio || metadataFault) return;
+    if (!hasWriteSession || pendingAudio || metadataFault) return;
     try { readLatestMeta(); } catch { showMetadataFault(); return; }
     elements.saveBox.classList.add('hidden'); elements.player.classList.add('hidden'); ui.downloadAudio.classList.add('hidden');
     const now = new Date(), lesson = lessonForDate(now); activeSession = createRecordingSession(now, lesson.number);
@@ -503,7 +507,7 @@ function init() {
   });
   setInterval(() => refreshToday(true), 30000);
   elements.saveRecord.addEventListener('click', async () => {
-    if (savingRecord || metadataFault) return;
+    if (!hasWriteSession || savingRecord || metadataFault) return;
     refreshToday(true);
     const date = editDate;
     const patch = {};
@@ -519,7 +523,7 @@ function init() {
       try { readLatestMeta(); } catch { showMetadataFault(); }
       elements.editDateStatus.textContent = `保存 ${date} 失败；今天：${dateContext(new Date()).key}。输入仍保留：${error?.message || error}`;
     }
-    finally { savingRecord = false; elements.saveRecord.disabled = metadataFault; for (const field of [elements.note, elements.lessonProgress, elements.readCount]) field.disabled = metadataFault; }
+    finally { savingRecord = false; elements.saveRecord.disabled = metadataFault || !hasWriteSession; for (const field of [elements.note, elements.lessonProgress, elements.readCount]) field.disabled = metadataFault || !hasWriteSession; }
   });
   elements.exportCsv.addEventListener('click', async () => {
     if (metadataFault) return;
@@ -587,6 +591,54 @@ function init() {
   });
   elements.packShare.addEventListener('click', async () => { if (!packedFile) return; const result=await shareBackup(packedFile,navigator); elements.packStatus.textContent=({shared:'分享操作已完成；请在目标位置确认文件。',cancelled:'已取消分享，ZIP 仍可保存或下载。',unsupported:'此浏览器不支持文件分享，请点击下载 ZIP。',failed:'分享失败，请点击下载 ZIP 重试。'})[result]; });
   elements.packDownload.addEventListener('click',()=>{elements.packStatus.textContent='已请求下载，请在浏览器或文件 App 中确认是否保存。';});
+  const setSessionControls = () => {
+    const blocked = !hasWriteSession || metadataFault;
+    elements.saveRecord.disabled = blocked || savingRecord;
+    for (const field of [elements.note, elements.lessonProgress, elements.readCount, $('inc'), $('dec')]) field.disabled = blocked || savingRecord;
+    elements.start.disabled = blocked || Boolean(pendingAudio) || Boolean(activeSession) || savingAudio || !navigator.mediaDevices?.getUserMedia || !window.MediaRecorder;
+  };
+  const acquireWriteSession = () => {
+    if (hasWriteSession || sessionRequestPending) return;
+    if (!navigator.locks?.request) {
+      $('sessionStatus').textContent = '当前浏览器不支持安全写入，页面为只读；历史录音和备份仍可使用。';
+      $('sessionRetry').hidden = true;
+      return;
+    }
+    sessionRequestPending = true;
+    $('sessionRetry').disabled = true;
+    navigator.locks.request('english-recorder-write-session-v1', { mode: 'exclusive', ifAvailable: true }, async lock => {
+      sessionRequestPending = false;
+      $('sessionRetry').disabled = false;
+      if (!lock) {
+        $('sessionStatus').textContent = '已有其他页面正在使用。当前页面为只读，可查看历史和备份；关闭其他页面后可重试。';
+        $('sessionRetry').hidden = false;
+        return;
+      }
+      try {
+        const latest = readLatestMeta();
+        if (!metadataFault) meta = latest;
+      } catch { showMetadataFault(); }
+      hasWriteSession = true;
+      $('sessionWarn').hidden = true;
+      setSessionControls();
+      refreshToday(editDirty || Boolean(pendingAudio));
+      renderCalendar(); renderMonthList();
+      await new Promise(() => {});
+    }).catch(error => {
+      hasWriteSession = false;
+      sessionRequestPending = false;
+      $('sessionRetry').disabled = false;
+      $('sessionWarn').hidden = false;
+      $('sessionStatus').textContent = `无法取得写入权限，当前页面为只读：${error?.message || error}`;
+      $('sessionRetry').hidden = false;
+      setSessionControls();
+    });
+    // The callback intentionally holds the lock for the lifetime of this page.
+    // A successful lock request remains pending until the page closes.
+  };
+  $('sessionRetry').addEventListener('click', acquireWriteSession);
+  setSessionControls();
+  acquireWriteSession();
   (async () => { refreshToday(true); renderCalendar(); renderMonthList(); updateTimer(); })();
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
 }

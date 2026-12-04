@@ -1,4 +1,4 @@
-const CACHE_NAME = 'english-recorder-pwa-release-data-init-01';
+const CACHE_NAME = 'english-recorder-pwa-release-session-data-init-01';
 const SHELL = ['./', './index.html', './app.js', './manifest.webmanifest', './icons/icon.svg'];
 
 self.addEventListener('install', (event) => {

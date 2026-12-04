@@ -1,0 +1,4571 @@
+[
+  {
+    "version": "A",
+    "round": 0,
+    "date": "2026-12-04",
+    "immediate": {
+      "note": "queued-a",
+      "lessonProgress": "queued-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "immediateB": {
+      "note": "queued-a",
+      "lessonProgress": "queued-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "traces": {
+      "a": [
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381250806,
+          "field": "note",
+          "value": "tab-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381250806,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381250991,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381250991,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381250991,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381251000,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381251000,
+          "before": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381251000,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381251000,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381251002,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381251172,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381251172,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        },
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381251193,
+          "field": "note",
+          "value": "queued-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381251193,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381253101,
+          "label": "保存 2026-12-04 的记录",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381253101,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381253102,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381253162,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381253162,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381253162,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381253162,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381253164,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381253213,
+          "old": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381253213,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        }
+      ],
+      "b": [
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381250895,
+          "field": "lessonProgress",
+          "value": "tab-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381250895,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381251002,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381251002,
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381251094,
+          "label": "保存 2026-12-04 的记录",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381251095,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381251095,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381251106,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381251107,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381251107,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381251107,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381251108,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381251225,
+          "field": "lessonProgress",
+          "value": "queued-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381251225,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381253156,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381253156,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381253156,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381253208,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381253208,
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381253212,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381253213,
+          "before": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381253213,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381253213,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381253214,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        }
+      ],
+      "gate": [
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381251008,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381251107,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-request",
+          "id": "gate",
+          "time": 1796381251133,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "gate",
+          "time": 1796381251134,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "gate",
+          "time": 1796381253162,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381253163,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381253213,
+          "old": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        }
+      ]
+    },
+    "pass": true
+  },
+  {
+    "version": "A",
+    "round": 1,
+    "date": "2026-12-04",
+    "immediate": {
+      "note": "queued-a",
+      "lessonProgress": "queued-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "immediateB": {
+      "note": "queued-a",
+      "lessonProgress": "queued-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "traces": {
+      "a": [
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381254506,
+          "field": "note",
+          "value": "tab-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381254506,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381256583,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381256583,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381256583,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381256637,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381256638,
+          "before": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381256638,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381256638,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381256640,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381257772,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381257772,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        },
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381257808,
+          "field": "note",
+          "value": "queued-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381257808,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381259742,
+          "label": "保存 2026-12-04 的记录",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381259743,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381259743,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381259804,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381259804,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381259804,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381259804,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381259805,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381259840,
+          "old": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381259840,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        }
+      ],
+      "b": [
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381254564,
+          "field": "lessonProgress",
+          "value": "tab-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381254564,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381256638,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381256638,
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381257714,
+          "label": "保存 2026-12-04 的记录",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381257714,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381257715,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381257771,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381257772,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381257772,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381257772,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381257773,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381257821,
+          "field": "lessonProgress",
+          "value": "queued-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381257821,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381259797,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381259797,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381259797,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381259838,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381259838,
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381259839,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381259839,
+          "before": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381259839,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381259839,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381259840,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        }
+      ],
+      "gate": [
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381256638,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381257772,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-request",
+          "id": "gate",
+          "time": 1796381257790,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "gate",
+          "time": 1796381257792,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "gate",
+          "time": 1796381259803,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381259805,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381259840,
+          "old": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        }
+      ]
+    },
+    "pass": true
+  },
+  {
+    "version": "A",
+    "round": 2,
+    "date": "2026-12-04",
+    "immediate": {
+      "note": "queued-a",
+      "lessonProgress": "tab-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "immediateB": {
+      "note": "queued-a",
+      "lessonProgress": "tab-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "traces": {
+      "a": [
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381261140,
+          "field": "note",
+          "value": "tab-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381261140,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381263210,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381263210,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381263210,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381263267,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381263268,
+          "before": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381263268,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381263268,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381263269,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381265382,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381265382,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        },
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381265434,
+          "field": "note",
+          "value": "queued-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381265434,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381267490,
+          "label": "保存 2026-12-04 的记录",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381267490,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381267490,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381267530,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381267531,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381267531,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381267531,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381267532,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381267555,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381267555,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        }
+      ],
+      "b": [
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381261185,
+          "field": "lessonProgress",
+          "value": "tab-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381261186,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381263268,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381263268,
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381265312,
+          "label": "保存 2026-12-04 的记录",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381265313,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381265313,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381265380,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381265380,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381265381,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381265382,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381265384,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381265452,
+          "field": "lessonProgress",
+          "value": "queued-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381265452,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381267488,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381267489,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381267489,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381267530,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381267530,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381267530,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381267530,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381267531,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381267553,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381267553,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        }
+      ],
+      "gate": [
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381263269,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381265381,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-request",
+          "id": "gate",
+          "time": 1796381265411,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "gate",
+          "time": 1796381265413,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "gate",
+          "time": 1796381267503,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381267535,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381267535,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        }
+      ]
+    },
+    "pass": false
+  },
+  {
+    "version": "B",
+    "round": 0,
+    "date": "2026-12-04",
+    "immediate": {
+      "note": "queued-a",
+      "lessonProgress": "queued-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "immediateB": {
+      "note": "queued-a",
+      "lessonProgress": "queued-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "traces": {
+      "a": [
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381269182,
+          "field": "note",
+          "value": "tab-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381269182,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381272270,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381272271,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381272271,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381272325,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381272325,
+          "before": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381272325,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381272325,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381272326,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381273472,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381273472,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        },
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381273516,
+          "field": "note",
+          "value": "queued-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381273516,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381276570,
+          "label": "保存 2026-12-04 的记录",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381276571,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381276571,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381276640,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381276640,
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381276640,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381276640,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381276640,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381276640,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381276641,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        }
+      ],
+      "b": [
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381269241,
+          "field": "lessonProgress",
+          "value": "tab-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381269241,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381272326,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381272326,
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381273402,
+          "label": "保存 2026-12-04 的记录",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381273403,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381273403,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381273471,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381273471,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381273472,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381273473,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381273474,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381273537,
+          "field": "lessonProgress",
+          "value": "queued-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381273537,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381274582,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381274582,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381274582,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381276639,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381276639,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381276640,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381276640,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381276640,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381276693,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381276693,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        }
+      ],
+      "gate": [
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381272326,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381273472,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-request",
+          "id": "gate",
+          "time": 1796381273494,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "gate",
+          "time": 1796381273495,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "gate",
+          "time": 1796381276639,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381276640,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381276642,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        }
+      ]
+    },
+    "pass": true
+  },
+  {
+    "version": "B",
+    "round": 1,
+    "date": "2026-12-04",
+    "immediate": {
+      "note": "tab-a",
+      "lessonProgress": "queued-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "immediateB": {
+      "note": "tab-a",
+      "lessonProgress": "queued-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "traces": {
+      "a": [
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381277944,
+          "field": "note",
+          "value": "tab-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381277944,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381280029,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381280030,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381280030,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381280084,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381280084,
+          "before": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381280084,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381280085,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381280085,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381281214,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381281214,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        },
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381281256,
+          "field": "note",
+          "value": "queued-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381281256,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381283313,
+          "label": "保存 2026-12-04 的记录",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381283313,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381283313,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381283346,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381283346,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381283346,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381283346,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381283347,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381283358,
+          "old": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381283358,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        }
+      ],
+      "b": [
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381278000,
+          "field": "lessonProgress",
+          "value": "tab-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381278000,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381280085,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381280085,
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381281157,
+          "label": "保存 2026-12-04 的记录",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381281158,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381281158,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381281213,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381281213,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381281213,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381281214,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381281214,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381281275,
+          "field": "lessonProgress",
+          "value": "queued-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381281275,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381283313,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381283313,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381283313,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381283346,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381283346,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381283346,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381283346,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381283347,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381283360,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381283360,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        }
+      ],
+      "gate": [
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381280085,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381281214,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-request",
+          "id": "gate",
+          "time": 1796381281238,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "gate",
+          "time": 1796381281239,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "gate",
+          "time": 1796381283324,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381283348,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381283349,
+          "old": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        }
+      ]
+    },
+    "pass": false
+  },
+  {
+    "version": "B",
+    "round": 2,
+    "date": "2026-12-04",
+    "immediate": {
+      "note": "queued-a",
+      "lessonProgress": "tab-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "immediateB": {
+      "note": "queued-a",
+      "lessonProgress": "tab-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "traces": {
+      "a": [
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381284791,
+          "field": "note",
+          "value": "tab-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381284791,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381286859,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381286859,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381286859,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381286911,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381286911,
+          "before": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381286912,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381286913,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381286914,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381288039,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381288039,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        },
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381288073,
+          "field": "note",
+          "value": "queued-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381288073,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381290129,
+          "label": "保存 2026-12-04 的记录",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381290129,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381290129,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381290172,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381290172,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381290172,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381290172,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381290173,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381290189,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381290189,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        }
+      ],
+      "b": [
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381284871,
+          "field": "lessonProgress",
+          "value": "tab-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381284871,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381286913,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381286914,
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381287984,
+          "label": "保存 2026-12-04 的记录",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381287984,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381287984,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381288039,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381288039,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381288039,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381288039,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381288040,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381288087,
+          "field": "lessonProgress",
+          "value": "queued-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381288087,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381290129,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381290129,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381290129,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381290171,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381290171,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381290171,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381290171,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381290172,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381290188,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381290188,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        }
+      ],
+      "gate": [
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381286914,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381288039,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-request",
+          "id": "gate",
+          "time": 1796381288057,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "gate",
+          "time": 1796381288058,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "gate",
+          "time": 1796381290138,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381290174,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381290175,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        }
+      ]
+    },
+    "pass": false
+  },
+  {
+    "version": "C",
+    "round": 0,
+    "date": "2026-12-04",
+    "immediate": {
+      "note": "queued-a",
+      "lessonProgress": "tab-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "immediateB": {
+      "note": "queued-a",
+      "lessonProgress": "tab-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "traces": {
+      "a": [
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381291682,
+          "field": "note",
+          "value": "tab-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381291682,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381293748,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381293749,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381293749,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381293805,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381293805,
+          "before": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381293805,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381293805,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381293806,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381294942,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381294942,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        },
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381294985,
+          "field": "note",
+          "value": "queued-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381294985,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381296119,
+          "label": "保存 2026-12-04 的记录",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381296119,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381296119,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381296190,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381296190,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381296190,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381296190,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381296191,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381296220,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381296220,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        }
+      ],
+      "b": [
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381291747,
+          "field": "lessonProgress",
+          "value": "tab-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381291747,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381293805,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381293806,
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381294880,
+          "label": "保存 2026-12-04 的记录",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381294880,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381294881,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381294941,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381294941,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381294942,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381294942,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381294943,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381295009,
+          "field": "lessonProgress",
+          "value": "queued-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381295009,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381296097,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381296097,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381296097,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381296190,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381296190,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381296190,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381296190,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381296191,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381296219,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381296219,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        }
+      ],
+      "gate": [
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381293806,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381294942,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-request",
+          "id": "gate",
+          "time": 1796381294966,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "gate",
+          "time": 1796381294967,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "gate",
+          "time": 1796381296189,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381296208,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381296208,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        }
+      ]
+    },
+    "pass": false
+  },
+  {
+    "version": "C",
+    "round": 1,
+    "date": "2026-12-04",
+    "immediate": {
+      "note": "queued-a",
+      "lessonProgress": "tab-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "immediateB": {
+      "note": "queued-a",
+      "lessonProgress": "tab-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "traces": {
+      "a": [
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381297736,
+          "field": "note",
+          "value": "tab-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381297736,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381299825,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381299826,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381299826,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381299879,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381299880,
+          "before": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381299880,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381299880,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381299881,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381301011,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381301011,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        },
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381301047,
+          "field": "note",
+          "value": "queued-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381301047,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381302118,
+          "label": "保存 2026-12-04 的记录",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381302119,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381302119,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381302162,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381302162,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381302162,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381302162,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381302163,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381302175,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381302175,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        }
+      ],
+      "b": [
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381297802,
+          "field": "lessonProgress",
+          "value": "tab-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381297802,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381299880,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381299881,
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381300954,
+          "label": "保存 2026-12-04 的记录",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381300954,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381300955,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381301010,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381301010,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381301010,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381301011,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381301011,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381301067,
+          "field": "lessonProgress",
+          "value": "queued-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381301067,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381302118,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381302119,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381302119,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381302161,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381302161,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381302161,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381302161,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381302162,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381302173,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381302173,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        }
+      ],
+      "gate": [
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381299881,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381301011,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-request",
+          "id": "gate",
+          "time": 1796381301030,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "gate",
+          "time": 1796381301031,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "gate",
+          "time": 1796381302130,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381302163,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381302163,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        }
+      ]
+    },
+    "pass": false
+  },
+  {
+    "version": "C",
+    "round": 2,
+    "date": "2026-12-04",
+    "immediate": {
+      "note": "tab-a",
+      "lessonProgress": "queued-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "immediateB": {
+      "note": "tab-a",
+      "lessonProgress": "queued-b",
+      "readCount": 1,
+      "seconds": 900,
+      "done": true,
+      "audioFilename": "synthetic.m4a",
+      "other": "preserve"
+    },
+    "traces": {
+      "a": [
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381304088,
+          "field": "note",
+          "value": "tab-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381304088,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381306162,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381306163,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381306163,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381306204,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381306205,
+          "before": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381306205,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381306205,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "tab-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381306206,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381307349,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "old"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381307350,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        },
+        {
+          "event": "input",
+          "id": "A",
+          "time": 1796381307623,
+          "field": "note",
+          "value": "queued-a"
+        },
+        {
+          "event": "dirty-input",
+          "id": "A",
+          "time": 1796381307623,
+          "field": "note",
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "A",
+          "time": 1796381309678,
+          "label": "保存 2026-12-04 的记录",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "A",
+          "time": 1796381309678,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "A",
+          "time": 1796381309678,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "A",
+          "time": 1796381309717,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "A",
+          "time": 1796381309717,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "A",
+          "time": 1796381309717,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "A",
+          "time": 1796381309717,
+          "date": "2026-12-04",
+          "patch": {
+            "note": "queued-a"
+          },
+          "dirty": [
+            "note"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "A",
+          "time": 1796381309718,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "A",
+          "time": 1796381309728,
+          "old": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "queued-a",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "A",
+          "time": 1796381309728,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        }
+      ],
+      "b": [
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381304170,
+          "field": "lessonProgress",
+          "value": "tab-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381304170,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381306205,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381306206,
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381307283,
+          "label": "保存 2026-12-04 的记录",
+          "note": "old",
+          "progress": "tab-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381307284,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381307284,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381307349,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381307349,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381307349,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381307349,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "tab-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381307353,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "input",
+          "id": "B",
+          "time": 1796381307678,
+          "field": "lessonProgress",
+          "value": "queued-b"
+        },
+        {
+          "event": "dirty-input",
+          "id": "B",
+          "time": 1796381307678,
+          "field": "lessonProgress",
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": false
+        },
+        {
+          "event": "save-click",
+          "id": "B",
+          "time": 1796381309678,
+          "label": "保存 2026-12-04 的记录",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "patch-snapshot",
+          "id": "B",
+          "time": 1796381309678,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "lock-request",
+          "id": "B",
+          "time": 1796381309678,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "B",
+          "time": 1796381309717,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "set-item",
+          "id": "B",
+          "time": 1796381309717,
+          "before": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "after": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "B",
+          "time": 1796381309717,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "dirty-clear",
+          "id": "B",
+          "time": 1796381309717,
+          "date": "2026-12-04",
+          "patch": {
+            "lessonProgress": "queued-b"
+          },
+          "dirty": [
+            "lessonProgress"
+          ],
+          "editDirty": true,
+          "savingRecord": true
+        },
+        {
+          "event": "alert",
+          "id": "B",
+          "time": 1796381309718,
+          "message": "2026-12-04 的记录已保存。",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "B",
+          "time": 1796381309729,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "note": "tab-a",
+          "progress": "queued-b"
+        },
+        {
+          "event": "storage-handler",
+          "id": "B",
+          "time": 1796381309729,
+          "dirty": [],
+          "editDirty": false,
+          "savingRecord": false
+        }
+      ],
+      "gate": [
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381306206,
+          "old": "{\"2026-12-04\":{\"note\":\"old\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381307349,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"old\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-request",
+          "id": "gate",
+          "time": 1796381307463,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-acquired",
+          "id": "gate",
+          "time": 1796381307476,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "lock-release",
+          "id": "gate",
+          "time": 1796381309689,
+          "lock": "english-recorder-meta-v1",
+          "raw": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381309718,
+          "old": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        },
+        {
+          "event": "storage",
+          "id": "gate",
+          "time": 1796381309718,
+          "old": "{\"2026-12-04\":{\"note\":\"queued-a\",\"lessonProgress\":\"tab-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}",
+          "new": "{\"2026-12-04\":{\"note\":\"tab-a\",\"lessonProgress\":\"queued-b\",\"readCount\":1,\"seconds\":900,\"done\":true,\"audioFilename\":\"synthetic.m4a\",\"other\":\"preserve\"}}"
+        }
+      ]
+    },
+    "pass": false
+  }
+]

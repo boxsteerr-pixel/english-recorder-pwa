@@ -1,0 +1,47 @@
+const {chromium}=require('E:/WorkBuddy_Workspace/english-studio-v0.2.1/node_modules/playwright');
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const root=process.cwd(),key='englishRecorderOfflineMetaV1';
+const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http://localhost').pathname;if(pathname==='/seed')return res.end('seed');const file=path.join(root,pathname==='/'?'index.html':pathname);if(!fs.existsSync(file))return res.writeHead(404).end();res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript':'text/html');fs.createReadStream(file).pipe(res)});
+(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port,browser=await chromium.launch({channel:'msedge',args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
+ try {
+  const context=await browser.newContext({serviceWorkers:'block',permissions:['microphone'],acceptDownloads:true}),a=await context.newPage(),b=await context.newPage();
+  await a.goto(origin+'/index.html');await a.locator('#note').waitFor({state:'visible'});await a.waitForFunction(()=>!document.querySelector('#note').disabled);
+  await a.locator('#note').fill('synthetic draft remains');
+  await b.goto(origin+'/index.html');await b.locator('#sessionRetry').waitFor({state:'visible'});
+  assert.equal(await b.locator('#start').isDisabled(),true);assert.equal(await b.locator('#saveRecord').isDisabled(),true);assert.equal(await b.locator('#note').isDisabled(),true);
+  const before=await b.evaluate(key=>localStorage.getItem(key),key);
+  await b.evaluate(()=>{document.querySelector('#start').click();document.querySelector('#saveRecord').click();document.querySelector('#inc').click()});
+  assert.equal(await b.evaluate(key=>localStorage.getItem(key),key),before);
+  await b.locator('#sessionRetry').click();await b.locator('#sessionRetry').waitFor({state:'visible'});
+  assert.equal(await a.locator('#note').inputValue(),'synthetic draft remains');
+  const cdp=await context.newCDPSession(a);await cdp.send('Page.setWebLifecycleState',{state:'frozen'});
+  await b.locator('#sessionRetry').click();await b.locator('#sessionRetry').waitFor({state:'visible'});assert.equal(await b.locator('#start').isDisabled(),true);
+  await cdp.send('Page.setWebLifecycleState',{state:'active'});
+  const dialog=a.waitForEvent('dialog').then(d=>d.accept());await a.locator('#saveRecord').click();await dialog;
+  await a.locator('#start').click();await a.waitForFunction(()=>document.querySelector('#recordingState').dataset.tone==='recording');
+  await b.locator('#sessionRetry').click();await b.locator('#sessionRetry').waitFor({state:'visible'});assert.equal(await b.locator('#start').isDisabled(),true);
+  await a.waitForTimeout(1200);await a.locator('#stop').click();await a.waitForFunction(()=>document.querySelector('#recordingState').dataset.tone==='saved');
+  const beforeClose=await a.evaluate(key=>localStorage.getItem(key),key);
+  const audioBefore=await a.evaluate(async()=>{const req=indexedDB.open('EnglishRecorderOfflineDB');const db=await new Promise(r=>req.onsuccess=()=>r(req.result));const get=db.transaction('recordingsV2').objectStore('recordingsV2').getAll();const rows=await new Promise(r=>get.onsuccess=()=>r(get.result));const out=await Promise.all(rows.map(async r=>({date:r.date,id:r.id,hash:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await r.blob.arrayBuffer())))})));db.close();return out});
+  assert.equal(audioBefore.length,1);assert.ok(audioBefore[0].hash.length===32);
+  await b.locator('.tab[data-page="data"]').click();await b.locator('#packBtn').click();await b.locator('#packDownload').waitFor({state:'visible'});const transfer=b.waitForEvent('download');await b.locator('#packDownload').click();assert.equal(await (await transfer).failure(),null);
+  await a.close();await b.locator('#sessionRetry').click();await b.waitForFunction(()=>document.querySelector('#sessionWarn').hidden);
+  assert.equal(await b.evaluate(key=>localStorage.getItem(key),key),beforeClose);
+  await b.locator('.tab[data-page="today"]').click();assert.equal(await b.locator('#note').inputValue(),'synthetic draft remains');await b.locator('#note').fill('synthetic after handoff');
+  const done=b.waitForEvent('dialog').then(d=>d.accept());await b.locator('#saveRecord').click();await done;
+  assert.ok((await b.evaluate(key=>localStorage.getItem(key),key)).includes('synthetic after handoff'));
+  const audioAfter=await b.evaluate(async()=>{const req=indexedDB.open('EnglishRecorderOfflineDB');const db=await new Promise(r=>req.onsuccess=()=>r(req.result));const get=db.transaction('recordingsV2').objectStore('recordingsV2').getAll();const rows=await new Promise(r=>get.onsuccess=()=>r(get.result));const out=await Promise.all(rows.map(async r=>({date:r.date,id:r.id,hash:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await r.blob.arrayBuffer())))})));db.close();return out});
+  assert.deepEqual(audioAfter,audioBefore);await context.close();
+  const unsupported=await browser.newContext({serviceWorkers:'block'}),p=await unsupported.newPage();await p.addInitScript(()=>Object.defineProperty(navigator,'locks',{value:undefined,configurable:true}));await p.goto(origin+'/index.html');assert.equal(await p.locator('#start').isDisabled(),true);assert.equal(await p.locator('#saveRecord').isDisabled(),true);assert.match(await p.locator('#sessionStatus').innerText(),/不支持安全写入/);await unsupported.close();
+  const failed=await browser.newContext({serviceWorkers:'block',permissions:['microphone'],acceptDownloads:true}),q=await failed.newPage();
+  await q.addInitScript(()=>{const request=navigator.locks.request.bind(navigator.locks);window.failMetadataLock=true;navigator.locks.request=(name,...args)=>name==='english-recorder-meta-v1'&&window.failMetadataLock?Promise.reject(Error('synthetic permission error')):request(name,...args);Object.defineProperty(navigator,'share',{value:undefined,configurable:true})});
+  await q.goto(origin+'/index.html');await q.locator('#note').fill('draft under lock failure');await q.locator('#saveRecord').click();await q.waitForFunction(()=>document.querySelector('#editDateStatus').textContent.includes('synthetic permission error'));assert.equal(await q.locator('#note').inputValue(),'draft under lock failure');
+  await q.locator('#start').click();await q.waitForFunction(()=>document.querySelector('#recordingState').dataset.tone==='recording');await q.waitForTimeout(1200);await q.locator('#stop').click();await q.locator('#retryAudio').waitFor({state:'visible'});assert.equal(await q.locator('#downloadAudio').isVisible(),true);
+  const copy=q.waitForEvent('download');await q.locator('#downloadAudio').click();assert.equal(await (await copy).failure(),null);
+  await q.evaluate(()=>window.failMetadataLock=false);await q.locator('#retryAudio').click();await q.waitForFunction(()=>document.querySelector('#recordingState').dataset.tone==='saved');await failed.close();
+  fs.mkdirSync(path.join(root,'evidence','session-write'),{recursive:true});fs.writeFileSync(path.join(root,'evidence','session-write','results.json'),JSON.stringify({result:'pass',scenarios:['single writer','readonly bypass','draft and frozen owner','recording owner','backup in readonly','close and reread','metadata save after handoff','audio sha256','unsupported web locks','lock failure preserves draft and recording recovery'],audioBefore,audioAfter},null,2));
+  console.log('session writer, readonly, draft, recording, backup and handoff passed');
+ } finally {await browser.close();server.close()}
+})().catch(error=>{console.error(error);server.close();process.exitCode=1});
