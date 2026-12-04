@@ -294,7 +294,7 @@ h2{font:600 21px/1.35 var(--ser);margin:0}
 .done .hero{min-width:0}
 .done .results{min-width:0}
 @media(min-width:1080px) and (orientation:landscape){
-  .done{
+  #completion .done{
     max-width:none;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
     column-gap:clamp(40px,5vw,80px);align-items:start;
   }
@@ -329,6 +329,14 @@ h2{font:600 21px/1.35 var(--ser);margin:0}
 .res p{margin:0;font-size:13.5px;color:var(--mut);line-height:1.55}
 .res .fine{margin-top:5px;font-size:12.5px}
 #saveBox{margin-top:6px}
+.replacement-dialog{width:min(94vw,540px);max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:20px;background:var(--surf);color:var(--ink);padding:24px;box-shadow:0 18px 70px #0005}
+.replacement-dialog::backdrop{background:#0009}
+.replacement-dialog p{line-height:1.55;color:var(--mut)}
+.replacement-dialog audio{display:block;max-width:100%;width:100%;margin:8px 0 16px}
+.replacement-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.replacement-actions button{min-height:44px;padding:10px 18px;border-radius:12px}
+.replacement-warning{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surf)}
+.replacement-warning button{min-height:44px;margin:5px;padding:8px 12px}
 #saveBox .file{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);
                font-variant-numeric:tabular-nums}
 #saveBox .file svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -379,11 +387,11 @@ h2{font:600 21px/1.35 var(--ser);margin:0}
   font-variant-numeric:tabular-nums;letter-spacing:.01em;
 }
 
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:300px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:360px}
 .cal .h{font-size:11px;letter-spacing:.08em;color:var(--mut);text-align:center;padding-bottom:4px}
 .cal .c{
-  aspect-ratio:1;display:grid;place-items:center;border-radius:50%;
-  font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--ink2);
+  aspect-ratio:1 / 1;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;border-radius:50%;
+  font-size:13.5px;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink2);
   transition:background-color .3s var(--ease),color .3s var(--ease);
 }
 .cal .c.ok{background:var(--a2);color:var(--onA2);font-weight:600}
@@ -401,6 +409,9 @@ html[data-skin=b] .pill[data-s=running]{background:color-mix(in srgb,var(--live)
 .legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
 
 .rows{display:grid}
+.list-row{padding:14px 0;border-top:1px solid var(--line2);min-width:0}
+.list-row audio{display:block;margin-top:8px}
+.list-row .audio-duration{display:block;margin-top:8px;color:var(--mut);font-size:12px}
 .row{
   display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:12px;align-items:center;
   padding:13px 0;border-top:1px solid var(--line2);
@@ -909,6 +920,10 @@ html[data-skin=b] .pill[data-s=running]{background:color-mix(in srgb,var(--live)
 </div>
 
 <p class="sr" id="live" role="status" aria-live="polite" aria-atomic="true"></p>
+<dialog id="replacementDialog" class="replacement-dialog" aria-labelledby="replacementTitle">
+  <h2 id="replacementTitle"></h2><div id="replacementContent"></div>
+  <div class="replacement-actions" id="replacementActions"></div>
+</dialog>
 <noscript><p style="padding:24px">请启用 JavaScript 以使用 English Studio。</p></noscript>
 
 <script type="module" src="./app.js"></script>

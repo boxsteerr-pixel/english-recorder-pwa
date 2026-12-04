@@ -27,7 +27,7 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
   const audioBefore=await a.evaluate(async()=>{const req=indexedDB.open('EnglishRecorderOfflineDB');const db=await new Promise(r=>req.onsuccess=()=>r(req.result));const get=db.transaction('recordingsV2').objectStore('recordingsV2').getAll();const rows=await new Promise(r=>get.onsuccess=()=>r(get.result));const out=await Promise.all(rows.map(async r=>({date:r.date,id:r.id,hash:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await r.blob.arrayBuffer())))})));db.close();return out});
   assert.equal(audioBefore.length,1);assert.ok(audioBefore[0].hash.length===32);
   await b.locator('.tab[data-page="data"]').click();await b.locator('#packBtn').click();await b.locator('#packDownload').waitFor({state:'visible'});const transfer=b.waitForEvent('download');await b.locator('#packDownload').click();assert.equal(await (await transfer).failure(),null);
-  await a.close();await b.locator('#sessionRetry').click();await b.waitForFunction(()=>document.querySelector('#sessionWarn').hidden);
+  await a.close();await b.waitForFunction(async()=>!(await navigator.locks.query()).held.some(lock=>lock.name==='english-recorder-write-session-v1'));await b.locator('#sessionRetry').click();await b.waitForFunction(()=>document.querySelector('#sessionWarn').hidden);
   assert.equal(await b.evaluate(key=>localStorage.getItem(key),key),beforeClose);
   await b.locator('.tab[data-page="today"]').click();assert.equal(await b.locator('#note').inputValue(),'synthetic draft remains');await b.locator('#note').fill('synthetic after handoff');
   const done=b.waitForEvent('dialog').then(d=>d.accept());await b.locator('#saveRecord').click();await done;

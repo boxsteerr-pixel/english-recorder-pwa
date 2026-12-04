@@ -1,0 +1,4 @@
+Session handoff investigation:
+The initial suite and an isolated run timed out waiting for #sessionWarn to become hidden after the old page closed and retry was clicked immediately.
+A diagnostic query immediately after page.close listed one held lock (its details were not expanded in the console output); the subsequent retry acquired the session and the original assertions passed.
+The regression now waits until navigator.locks.query() reports that the named session lock is no longer held, then clicks the actual retry button and retains the original handoff, data, audio hash, and write assertions. It uses no fixed sleep or forced lock acquisition.

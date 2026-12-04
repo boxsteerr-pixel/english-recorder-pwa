@@ -1,0 +1,9 @@
+Same-page recovery before durable-phase fix (isolated synthetic copy)
+Command: node tests/overwrite-protection.cjs
+Original V2 SHA-256: c8db80324153693d24589d18f2c311e2fb1028d0d85336ce4e2c96b6d6770f00
+Original duration: 900 seconds
+After injected metadata-write failure and same-page Restore, the pre-fix test failed:
+  same key 2026-12-04-2026-12-04_英语15分钟.m4a
+  actual SHA-256 ed15e78f384c732486aaaab6a77877990859e701b05c639cbaa38ee5c933a79f; actual duration 1 second
+  expected SHA-256 c8db80324153693d24589d18f2c311e2fb1028d0d85336ce4e2c96b6d6770f00; expected duration 900 seconds
+The metadata raw string was unchanged. The failure occurred because the banner held a prepared-state snapshot after the audio transaction had advanced the durable marker to writing. The isolated copy omitted only the durable phase reread. The fix rereads the marker from IndexedDB before recovery and does not remove it until rollback succeeds.

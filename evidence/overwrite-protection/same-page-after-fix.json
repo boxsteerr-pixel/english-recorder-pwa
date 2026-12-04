@@ -1,0 +1,23 @@
+{
+  "scenario": "same-key metadata failure then same-page restore",
+  "original": {
+    "rows": [
+      {
+        "id": "2026-12-04-2026-12-04_英语15分钟.m4a",
+        "seconds": 900,
+        "hash": "c8db80324153693d24589d18f2c311e2fb1028d0d85336ce4e2c96b6d6770f00"
+      }
+    ],
+    "raw": "{\"2026-12-04\":{\"seconds\":900,\"done\":true,\"note\":\"synthetic note\",\"audioFilename\":\"2026-12-04_英语15分钟.m4a\",\"audioFormat\":\"audio/wav\"}}"
+  },
+  "recovered": {
+    "rows": [
+      {
+        "id": "2026-12-04-2026-12-04_英语15分钟.m4a",
+        "seconds": 900,
+        "hash": "c8db80324153693d24589d18f2c311e2fb1028d0d85336ce4e2c96b6d6770f00"
+      }
+    ],
+    "raw": "{\"2026-12-04\":{\"seconds\":900,\"done\":true,\"note\":\"later synthetic note\",\"audioFilename\":\"2026-12-04_英语15分钟.m4a\",\"audioFormat\":\"audio/wav\"}}"
+  }
+}
