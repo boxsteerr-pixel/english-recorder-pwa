@@ -1,7 +1,9 @@
 # DATA-01 回归报告：PARTIAL
 
-隔离 Edge headless、随机 127.0.0.1 Origin、独立临时 browser context、合成数据；Service Worker 被测试环境阻止。先前完整 A–L 回归包含 10 次重启，既有数据和标记无最终变化；D/E/K/L 执行浏览器下载。详见 `evidence/data01-browser.json`。该证据来自本轮最后一次完整成功运行；之后测试脚本加入只读故障注入与学习备注验证，最终运行在学习备注断言处失败，因此没有生成新的完整 JSON。不能把之前成功结果描述为最终代码全量验收通过。
+补充修复后重新执行 `node tests/data01-browser.cjs`，A–L、10 次重启、只读故障注入和合成麦克风录音通过；输出为新 `evidence/data01-browser.json`。`node tests/learning-browser.cjs all` 覆盖首次保存、修改、清空、朗读字段、900 秒和 42 秒保存、无录音保存、可见性事件、页面刷新、多次保存以及音频哈希不变，输出 `evidence/learning-browser.json`。`python tests/verify-synthetic-backups.py` 核验 D/E/K/L 通过；`node --test tests/lesson.test.mjs` 19 项通过。可见性切换为事件模拟，非真实后台；跨午夜测试未完成。正式发布仍阻止。
 
-合成麦克风场景在最终运行中走过开始、暂停、继续、停止及录音已保存状态；随后学习备注断言失败。未完成对新录音最终快照的完整验证。最后运行的只读故障注入场景未保存完整结果，因此该项未验收。基线 19 项单元测试在修改后一次运行通过，但不覆盖上述备注缺陷。
+隔离 Edge headless、随机 127.0.0.1 Origin、独立临时 browser context、合成数据；Service Worker 被测试环境阻止。A–L 回归包含 10 次重启，既有数据和标记无最终变化；D/E/K/L 执行浏览器下载。详见 `evidence/data01-browser.json`。
+
+历史失败记录 `evidence/last-run-failure.txt` 保留修复前的学习备注断言；补充修复后合成麦克风场景走过开始、暂停、继续、停止、录音保存和学习备注保存。只读故障注入在报告快照中有预期错误，重启后数据未变。
 
 `python tests/verify-synthetic-backups.py` 对 D/E/K/L 的已下载合成 ZIP 使用独立 `zipfile` 检查音频 SHA-256、来源与字段，输出 1/2/2/1 条通过。合成 ZIP 仅是测试数据。

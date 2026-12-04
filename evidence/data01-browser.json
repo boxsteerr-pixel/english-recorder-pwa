@@ -1,5 +1,5 @@
 {
-  "origin": "http://127.0.0.1:14071",
+  "origin": "http://127.0.0.1:2473",
   "browser": "158.0.4370.45",
   "headless": true,
   "isolatedContexts": true,
@@ -17,15 +17,15 @@
             "mime": "audio/mp4;codecs=mp4a.40.2",
             "seconds": 1,
             "id": "2026-12-03-2026-12-03_英语15分钟.m4a",
-            "sha256": "23fb10a31efdba028e7d1c9e9aecc0ec275755804a1b24db323c9bf5fe16948a",
+            "sha256": "656a1754d41950ee2e5edd0afa8cee38c3f48c94d27fa09dd10b171be5bc319e",
             "blobType": "audio/mp4;codecs=mp4a.40.2",
-            "blobSize": 12623
+            "blobSize": 12972
           }
         ]
       }
     },
     "localStorage": {
-      "englishRecorderOfflineMetaV1": "{\"2026-12-03\":{\"audioFilename\":\"2026-12-03_英语15分钟.m4a\",\"audioFormat\":\"audio/mp4;codecs=mp4a.40.2\",\"done\":false,\"seconds\":1,\"lessonNumber\":92,\"lessonProgress\":\"\",\"readCount\":\"\",\"note\":\"\"}}"
+      "englishRecorderOfflineMetaV1": "{\"2026-12-03\":{\"audioFilename\":\"2026-12-03_英语15分钟.m4a\",\"audioFormat\":\"audio/mp4;codecs=mp4a.40.2\",\"done\":false,\"seconds\":1,\"lessonNumber\":92,\"lessonProgress\":\"\",\"readCount\":\"\",\"note\":\"synthetic learning note\"}}"
     }
   },
   "results": [
@@ -810,7 +810,9 @@
           }
         }
       ],
-      "errors": []
+      "errors": [
+        "Error: synthetic read failure"
+      ]
     },
     {
       "scenario": "I",
