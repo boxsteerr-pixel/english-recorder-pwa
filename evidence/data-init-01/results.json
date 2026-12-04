@@ -1,0 +1,124 @@
+[
+  {
+    "scenario": "invalid-json-v2",
+    "before": {
+      "raw": "{broken 中文",
+      "stores": {
+        "recordingsV2": [
+          {
+            "date": "2026-10-01",
+            "filename": "same.m4a",
+            "mime": "audio/mp4",
+            "seconds": 900,
+            "id": "2026-10-01-same.m4a",
+            "sha256": "d7d0fee1ccaee14679096f7fe0711f5a0796717d730f1e3d79af34e75683237f"
+          }
+        ]
+      }
+    },
+    "after": {
+      "raw": "{broken 中文",
+      "stores": {
+        "recordingsV2": [
+          {
+            "date": "2026-10-01",
+            "filename": "same.m4a",
+            "mime": "audio/mp4",
+            "seconds": 900,
+            "id": "2026-10-01-same.m4a",
+            "sha256": "d7d0fee1ccaee14679096f7fe0711f5a0796717d730f1e3d79af34e75683237f"
+          }
+        ]
+      }
+    },
+    "result": "pass"
+  },
+  {
+    "scenario": "wrong-top-level-legacy",
+    "before": {
+      "raw": "[1,2]",
+      "stores": {
+        "recordings": [
+          {
+            "date": "2026-10-01",
+            "filename": "same.m4a",
+            "mime": "audio/mp4",
+            "seconds": 900,
+            "sha256": "a714edfa6dc8effefc5998dad6d040ab872744ddae29299405f5212e8b3ddf27"
+          }
+        ]
+      }
+    },
+    "after": {
+      "raw": "[1,2]",
+      "stores": {
+        "recordings": [
+          {
+            "date": "2026-10-01",
+            "filename": "same.m4a",
+            "mime": "audio/mp4",
+            "seconds": 900,
+            "sha256": "a714edfa6dc8effefc5998dad6d040ab872744ddae29299405f5212e8b3ddf27"
+          }
+        ]
+      }
+    },
+    "result": "pass"
+  },
+  {
+    "scenario": "invalid-record-conflict",
+    "before": {
+      "raw": "{\"2026-10-01\":null}",
+      "stores": {
+        "recordings": [
+          {
+            "date": "2026-10-01",
+            "filename": "same.m4a",
+            "mime": "audio/mp4",
+            "seconds": 900,
+            "sha256": "a714edfa6dc8effefc5998dad6d040ab872744ddae29299405f5212e8b3ddf27"
+          }
+        ],
+        "recordingsV2": [
+          {
+            "date": "2026-10-01",
+            "filename": "same.m4a",
+            "mime": "audio/mp4",
+            "seconds": 900,
+            "id": "2026-10-01-same.m4a",
+            "sha256": "d7d0fee1ccaee14679096f7fe0711f5a0796717d730f1e3d79af34e75683237f"
+          }
+        ]
+      }
+    },
+    "after": {
+      "raw": "{\"2026-10-01\":null}",
+      "stores": {
+        "recordings": [
+          {
+            "date": "2026-10-01",
+            "filename": "same.m4a",
+            "mime": "audio/mp4",
+            "seconds": 900,
+            "sha256": "a714edfa6dc8effefc5998dad6d040ab872744ddae29299405f5212e8b3ddf27"
+          }
+        ],
+        "recordingsV2": [
+          {
+            "date": "2026-10-01",
+            "filename": "same.m4a",
+            "mime": "audio/mp4",
+            "seconds": 900,
+            "id": "2026-10-01-same.m4a",
+            "sha256": "d7d0fee1ccaee14679096f7fe0711f5a0796717d730f1e3d79af34e75683237f"
+          }
+        ]
+      }
+    },
+    "result": "pass"
+  },
+  {
+    "scenario": "runtime-corruption-preserves-draft",
+    "result": "pass"
+  }
+]
