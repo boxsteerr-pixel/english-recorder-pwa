@@ -1,0 +1,1367 @@
+{
+  "origin": "http://127.0.0.1:12376",
+  "browser": "158.0.4370.45",
+  "headless": true,
+  "isolatedContexts": true,
+  "serviceWorkers": "blocked",
+  "appCommit": "5fcf03411bc073aecb78c2ce5d3bde005062f417",
+  "results": [
+    {
+      "scenario": "A",
+      "setup": {
+        "id": "A",
+        "marker": true,
+        "records": [
+          "2026-10-01"
+        ]
+      },
+      "before": {
+        "version": 2,
+        "stores": {
+          "recordingsV2": {
+            "keyPath": "id",
+            "rows": [
+              {
+                "id": "normal-2026-10-01",
+                "date": "2026-10-01",
+                "filename": "2026-10-01_英语15分钟.m4a",
+                "mime": "audio/mp4",
+                "seconds": 900,
+                "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                "blobType": "audio/mp4",
+                "blobSize": 20
+              }
+            ]
+          }
+        },
+        "localStorage": {
+          "englishRecorderLegacyRepairV1": "done",
+          "englishRecorderOfflineMetaV1": "{\"2026-10-01\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\"}}"
+        }
+      },
+      "stages": [
+        {
+          "label": "first-start",
+          "snapshot": {
+            "version": 2,
+            "stores": {
+              "recordingsV2": {
+                "keyPath": "id",
+                "rows": [
+                  {
+                    "id": "normal-2026-10-01",
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  }
+                ]
+              }
+            },
+            "localStorage": {
+              "englishRecorderLegacyRepairV1": "done",
+              "englishRecorderOfflineMetaV1": "{\"2026-10-01\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\"}}"
+            }
+          },
+          "diff": {
+            "recordingsV2": {
+              "added": [],
+              "deleted": [],
+              "modified": []
+            }
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "B",
+      "setup": {
+        "id": "B",
+        "records": [
+          "2026-10-01"
+        ]
+      },
+      "before": {
+        "version": 2,
+        "stores": {
+          "recordingsV2": {
+            "keyPath": "id",
+            "rows": [
+              {
+                "id": "normal-2026-10-01",
+                "date": "2026-10-01",
+                "filename": "2026-10-01_英语15分钟.m4a",
+                "mime": "audio/mp4",
+                "seconds": 900,
+                "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                "blobType": "audio/mp4",
+                "blobSize": 20
+              }
+            ]
+          }
+        },
+        "localStorage": {
+          "englishRecorderOfflineMetaV1": "{\"2026-10-01\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\"}}"
+        }
+      },
+      "stages": [
+        {
+          "label": "first-start",
+          "snapshot": {
+            "version": 2,
+            "stores": {
+              "recordingsV2": {
+                "keyPath": "id",
+                "rows": [
+                  {
+                    "id": "2026-09-04-legacy-1",
+                    "date": "2026-09-04",
+                    "filename": "2026-09-04_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "id": "normal-2026-10-01",
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  }
+                ]
+              }
+            },
+            "localStorage": {
+              "englishRecorderLegacyRepairV1": "done",
+              "englishRecorderOfflineMetaV1": "{\"2026-09-04\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\",\"audioFilename\":\"2026-09-04_英语15分钟.m4a\"}}"
+            }
+          },
+          "diff": {
+            "recordingsV2": {
+              "added": [
+                "2026-09-04-legacy-1"
+              ],
+              "deleted": [],
+              "modified": []
+            }
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "C",
+      "setup": {
+        "id": "C",
+        "records": [
+          "2026-10-01",
+          "2026-11-02",
+          "2026-12-03"
+        ]
+      },
+      "before": {
+        "version": 2,
+        "stores": {
+          "recordingsV2": {
+            "keyPath": "id",
+            "rows": [
+              {
+                "id": "normal-2026-10-01",
+                "date": "2026-10-01",
+                "filename": "2026-10-01_英语15分钟.m4a",
+                "mime": "audio/mp4",
+                "seconds": 900,
+                "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                "blobType": "audio/mp4",
+                "blobSize": 20
+              },
+              {
+                "id": "normal-2026-11-02",
+                "date": "2026-11-02",
+                "filename": "2026-11-02_英语15分钟.m4a",
+                "mime": "audio/mp4",
+                "seconds": 900,
+                "sha256": "518b690f7ebcdba287d6db5528f3d077b44507f0ef7ad08e425621957d472016",
+                "blobType": "audio/mp4",
+                "blobSize": 20
+              },
+              {
+                "id": "normal-2026-12-03",
+                "date": "2026-12-03",
+                "filename": "2026-12-03_英语15分钟.m4a",
+                "mime": "audio/mp4",
+                "seconds": 900,
+                "sha256": "d969a7fb6db9b68b4a7225325bc57ba5bc6f66a831f1552d81764794769210e7",
+                "blobType": "audio/mp4",
+                "blobSize": 20
+              }
+            ]
+          }
+        },
+        "localStorage": {
+          "englishRecorderOfflineMetaV1": "{\"2026-10-01\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\"},\"2026-11-02\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-11-02\"},\"2026-12-03\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-12-03\"}}"
+        }
+      },
+      "stages": [
+        {
+          "label": "first-start",
+          "snapshot": {
+            "version": 2,
+            "stores": {
+              "recordingsV2": {
+                "keyPath": "id",
+                "rows": [
+                  {
+                    "id": "2026-09-04-legacy-1",
+                    "date": "2026-09-04",
+                    "filename": "2026-09-04_英语15分钟_旧录音1.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "id": "2026-09-04-legacy-2",
+                    "date": "2026-09-04",
+                    "filename": "2026-09-04_英语15分钟_旧录音2.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "518b690f7ebcdba287d6db5528f3d077b44507f0ef7ad08e425621957d472016",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "id": "2026-09-04-legacy-3",
+                    "date": "2026-09-04",
+                    "filename": "2026-09-04_英语15分钟_旧录音3.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "d969a7fb6db9b68b4a7225325bc57ba5bc6f66a831f1552d81764794769210e7",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "id": "normal-2026-10-01",
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "id": "normal-2026-11-02",
+                    "date": "2026-11-02",
+                    "filename": "2026-11-02_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "518b690f7ebcdba287d6db5528f3d077b44507f0ef7ad08e425621957d472016",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "id": "normal-2026-12-03",
+                    "date": "2026-12-03",
+                    "filename": "2026-12-03_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "d969a7fb6db9b68b4a7225325bc57ba5bc6f66a831f1552d81764794769210e7",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  }
+                ]
+              }
+            },
+            "localStorage": {
+              "englishRecorderLegacyRepairV1": "done",
+              "englishRecorderOfflineMetaV1": "{\"2026-09-04\":{\"done\":true,\"seconds\":2700,\"note\":\"synthetic-2026-12-03\",\"audioFilename\":\"2026-09-04_英语15分钟_旧录音1.m4a、2026-09-04_英语15分钟_旧录音2.m4a、2026-09-04_英语15分钟_旧录音3.m4a\"}}"
+            }
+          },
+          "diff": {
+            "recordingsV2": {
+              "added": [
+                "2026-09-04-legacy-1",
+                "2026-09-04-legacy-2",
+                "2026-09-04-legacy-3"
+              ],
+              "deleted": [],
+              "modified": []
+            }
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "D",
+      "setup": {
+        "id": "D",
+        "records": [
+          "2026-10-01"
+        ],
+        "old": [
+          "2026-11-02"
+        ]
+      },
+      "before": {
+        "version": 2,
+        "stores": {
+          "recordings": {
+            "keyPath": "date",
+            "rows": [
+              {
+                "date": "2026-11-02",
+                "filename": "2026-11-02_英语15分钟.m4a",
+                "mime": "audio/mp4",
+                "seconds": 900,
+                "sha256": "518b690f7ebcdba287d6db5528f3d077b44507f0ef7ad08e425621957d472016",
+                "blobType": "audio/mp4",
+                "blobSize": 20
+              }
+            ]
+          },
+          "recordingsV2": {
+            "keyPath": "id",
+            "rows": [
+              {
+                "id": "normal-2026-10-01",
+                "date": "2026-10-01",
+                "filename": "2026-10-01_英语15分钟.m4a",
+                "mime": "audio/mp4",
+                "seconds": 900,
+                "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                "blobType": "audio/mp4",
+                "blobSize": 20
+              }
+            ]
+          }
+        },
+        "localStorage": {
+          "englishRecorderOfflineMetaV1": "{\"2026-10-01\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\"}}"
+        }
+      },
+      "stages": [
+        {
+          "label": "first-start",
+          "snapshot": {
+            "version": 2,
+            "stores": {
+              "recordings": {
+                "keyPath": "date",
+                "rows": [
+                  {
+                    "date": "2026-11-02",
+                    "filename": "2026-11-02_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "518b690f7ebcdba287d6db5528f3d077b44507f0ef7ad08e425621957d472016",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  }
+                ]
+              },
+              "recordingsV2": {
+                "keyPath": "id",
+                "rows": [
+                  {
+                    "date": "2026-09-04",
+                    "filename": "2026-09-04_英语15分钟_旧录音1.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "id": "2026-09-04-legacy-1",
+                    "sha256": "518b690f7ebcdba287d6db5528f3d077b44507f0ef7ad08e425621957d472016",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "id": "2026-09-04-legacy-2",
+                    "date": "2026-09-04",
+                    "filename": "2026-09-04_英语15分钟_旧录音2.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "date": "2026-11-02",
+                    "filename": "2026-11-02_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "id": "2026-11-02-2026-11-02_英语15分钟.m4a",
+                    "sha256": "518b690f7ebcdba287d6db5528f3d077b44507f0ef7ad08e425621957d472016",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "id": "normal-2026-10-01",
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  }
+                ]
+              }
+            },
+            "localStorage": {
+              "englishRecorderLegacyRepairV1": "done",
+              "englishRecorderOfflineMetaV1": "{\"2026-09-04\":{\"done\":true,\"seconds\":1800,\"note\":\"synthetic-2026-10-01\",\"audioFilename\":\"2026-09-04_英语15分钟_旧录音1.m4a、2026-09-04_英语15分钟_旧录音2.m4a\"}}",
+              "englishRecorderLegacyRepairV1-store": "done"
+            }
+          },
+          "diff": {
+            "recordings": {
+              "added": [],
+              "deleted": [],
+              "modified": []
+            },
+            "recordingsV2": {
+              "added": [
+                "2026-09-04-legacy-1",
+                "2026-09-04-legacy-2",
+                "2026-11-02-2026-11-02_英语15分钟.m4a"
+              ],
+              "deleted": [],
+              "modified": []
+            }
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "E",
+      "setup": {
+        "id": "E",
+        "records": [
+          "2026-10-01"
+        ],
+        "old": [
+          "2026-10-01"
+        ],
+        "sameId": true
+      },
+      "before": {
+        "version": 2,
+        "stores": {
+          "recordings": {
+            "keyPath": "date",
+            "rows": [
+              {
+                "id": "2026-10-01-2026-10-01_英语15分钟.m4a",
+                "date": "2026-10-01",
+                "filename": "2026-10-01_英语15分钟.m4a",
+                "mime": "audio/mp4",
+                "seconds": 900,
+                "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                "blobType": "audio/mp4",
+                "blobSize": 20
+              }
+            ]
+          },
+          "recordingsV2": {
+            "keyPath": "id",
+            "rows": [
+              {
+                "id": "2026-10-01-2026-10-01_英语15分钟.m4a",
+                "date": "2026-10-01",
+                "filename": "2026-10-01_英语15分钟.m4a",
+                "mime": "audio/mp4",
+                "seconds": 900,
+                "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                "blobType": "audio/mp4",
+                "blobSize": 20
+              }
+            ]
+          }
+        },
+        "localStorage": {
+          "englishRecorderOfflineMetaV1": "{\"2026-10-01\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\"}}"
+        }
+      },
+      "stages": [
+        {
+          "label": "first-start",
+          "snapshot": {
+            "version": 2,
+            "stores": {
+              "recordings": {
+                "keyPath": "date",
+                "rows": [
+                  {
+                    "id": "2026-10-01-2026-10-01_英语15分钟.m4a",
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  }
+                ]
+              },
+              "recordingsV2": {
+                "keyPath": "id",
+                "rows": [
+                  {
+                    "id": "2026-09-04-legacy-1",
+                    "date": "2026-09-04",
+                    "filename": "2026-09-04_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "id": "2026-10-01-2026-10-01_英语15分钟.m4a",
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  }
+                ]
+              }
+            },
+            "localStorage": {
+              "englishRecorderLegacyRepairV1": "done",
+              "englishRecorderOfflineMetaV1": "{\"2026-09-04\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\",\"audioFilename\":\"2026-09-04_英语15分钟.m4a\"}}",
+              "englishRecorderLegacyRepairV1-store": "done"
+            }
+          },
+          "diff": {
+            "recordings": {
+              "added": [],
+              "deleted": [],
+              "modified": []
+            },
+            "recordingsV2": {
+              "added": [
+                "2026-09-04-legacy-1"
+              ],
+              "deleted": [],
+              "modified": []
+            }
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "F",
+      "setup": {
+        "id": "F",
+        "records": [],
+        "meta": [
+          "2026-10-01"
+        ]
+      },
+      "before": {
+        "version": 2,
+        "stores": {
+          "recordingsV2": {
+            "keyPath": "id",
+            "rows": []
+          }
+        },
+        "localStorage": {
+          "englishRecorderOfflineMetaV1": "{\"2026-10-01\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\"}}"
+        }
+      },
+      "stages": [
+        {
+          "label": "first-start",
+          "snapshot": {
+            "version": 2,
+            "stores": {
+              "recordingsV2": {
+                "keyPath": "id",
+                "rows": []
+              }
+            },
+            "localStorage": {
+              "englishRecorderLegacyRepairV1": "done",
+              "englishRecorderOfflineMetaV1": "{\"2026-10-01\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\"}}"
+            }
+          },
+          "diff": {
+            "recordingsV2": {
+              "added": [],
+              "deleted": [],
+              "modified": []
+            }
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "G",
+      "setup": {
+        "id": "G",
+        "records": [
+          "2026-10-01"
+        ],
+        "meta": []
+      },
+      "before": {
+        "version": 2,
+        "stores": {
+          "recordingsV2": {
+            "keyPath": "id",
+            "rows": [
+              {
+                "id": "normal-2026-10-01",
+                "date": "2026-10-01",
+                "filename": "2026-10-01_英语15分钟.m4a",
+                "mime": "audio/mp4",
+                "seconds": 900,
+                "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                "blobType": "audio/mp4",
+                "blobSize": 20
+              }
+            ]
+          }
+        },
+        "localStorage": {
+          "englishRecorderOfflineMetaV1": "{}"
+        }
+      },
+      "stages": [
+        {
+          "label": "first-start",
+          "snapshot": {
+            "version": 2,
+            "stores": {
+              "recordingsV2": {
+                "keyPath": "id",
+                "rows": [
+                  {
+                    "id": "2026-09-04-legacy-1",
+                    "date": "2026-09-04",
+                    "filename": "2026-09-04_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "id": "normal-2026-10-01",
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  }
+                ]
+              }
+            },
+            "localStorage": {
+              "englishRecorderLegacyRepairV1": "done",
+              "englishRecorderOfflineMetaV1": "{\"2026-09-04\":{\"seconds\":900,\"done\":true,\"audioFilename\":\"2026-09-04_英语15分钟.m4a\"}}"
+            }
+          },
+          "diff": {
+            "recordingsV2": {
+              "added": [
+                "2026-09-04-legacy-1"
+              ],
+              "deleted": [],
+              "modified": []
+            }
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "H",
+      "setup": {
+        "id": "H",
+        "records": [
+          "2026-10-01"
+        ],
+        "interrupt": true
+      },
+      "before": {
+        "version": 2,
+        "stores": {
+          "recordingsV2": {
+            "keyPath": "id",
+            "rows": [
+              {
+                "id": "normal-2026-10-01",
+                "date": "2026-10-01",
+                "filename": "2026-10-01_英语15分钟.m4a",
+                "mime": "audio/mp4",
+                "seconds": 900,
+                "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                "blobType": "audio/mp4",
+                "blobSize": 20
+              }
+            ]
+          }
+        },
+        "localStorage": {
+          "englishRecorderOfflineMetaV1": "{\"2026-10-01\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\"}}"
+        }
+      },
+      "stages": [
+        {
+          "label": "interrupted",
+          "snapshot": {
+            "version": 2,
+            "stores": {
+              "recordingsV2": {
+                "keyPath": "id",
+                "rows": [
+                  {
+                    "id": "2026-09-04-legacy-1",
+                    "date": "2026-09-04",
+                    "filename": "2026-09-04_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "id": "normal-2026-10-01",
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  }
+                ]
+              }
+            },
+            "localStorage": {
+              "englishRecorderOfflineMetaV1": "{\"2026-10-01\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\"}}"
+            }
+          },
+          "diff": {
+            "recordingsV2": {
+              "added": [
+                "2026-09-04-legacy-1"
+              ],
+              "deleted": [],
+              "modified": []
+            }
+          }
+        },
+        {
+          "label": "restart",
+          "snapshot": {
+            "version": 2,
+            "stores": {
+              "recordingsV2": {
+                "keyPath": "id",
+                "rows": [
+                  {
+                    "id": "2026-09-04-legacy-1",
+                    "date": "2026-09-04",
+                    "filename": "2026-09-04_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "id": "normal-2026-10-01",
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  }
+                ]
+              }
+            },
+            "localStorage": {
+              "englishRecorderLegacyRepairV1": "done",
+              "englishRecorderOfflineMetaV1": "{\"2026-09-04\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\",\"audioFilename\":\"2026-09-04_英语15分钟.m4a\"}}"
+            }
+          },
+          "diff": {
+            "recordingsV2": {
+              "added": [
+                "2026-09-04-legacy-1"
+              ],
+              "deleted": [],
+              "modified": []
+            }
+          }
+        }
+      ],
+      "errors": [
+        "Error: synthetic interruption before metadata write"
+      ]
+    },
+    {
+      "scenario": "I",
+      "setup": {
+        "id": "I",
+        "records": [
+          "2026-10-01"
+        ],
+        "restarts": 3
+      },
+      "before": {
+        "version": 2,
+        "stores": {
+          "recordingsV2": {
+            "keyPath": "id",
+            "rows": [
+              {
+                "id": "normal-2026-10-01",
+                "date": "2026-10-01",
+                "filename": "2026-10-01_英语15分钟.m4a",
+                "mime": "audio/mp4",
+                "seconds": 900,
+                "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                "blobType": "audio/mp4",
+                "blobSize": 20
+              }
+            ]
+          }
+        },
+        "localStorage": {
+          "englishRecorderOfflineMetaV1": "{\"2026-10-01\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\"}}"
+        }
+      },
+      "stages": [
+        {
+          "label": "first-start",
+          "snapshot": {
+            "version": 2,
+            "stores": {
+              "recordingsV2": {
+                "keyPath": "id",
+                "rows": [
+                  {
+                    "id": "2026-09-04-legacy-1",
+                    "date": "2026-09-04",
+                    "filename": "2026-09-04_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "id": "normal-2026-10-01",
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  }
+                ]
+              }
+            },
+            "localStorage": {
+              "englishRecorderLegacyRepairV1": "done",
+              "englishRecorderOfflineMetaV1": "{\"2026-09-04\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\",\"audioFilename\":\"2026-09-04_英语15分钟.m4a\"}}"
+            }
+          },
+          "diff": {
+            "recordingsV2": {
+              "added": [
+                "2026-09-04-legacy-1"
+              ],
+              "deleted": [],
+              "modified": []
+            }
+          }
+        },
+        {
+          "label": "restart-1",
+          "snapshot": {
+            "version": 2,
+            "stores": {
+              "recordingsV2": {
+                "keyPath": "id",
+                "rows": [
+                  {
+                    "id": "2026-09-04-legacy-1",
+                    "date": "2026-09-04",
+                    "filename": "2026-09-04_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "id": "normal-2026-10-01",
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  }
+                ]
+              }
+            },
+            "localStorage": {
+              "englishRecorderLegacyRepairV1": "done",
+              "englishRecorderOfflineMetaV1": "{\"2026-09-04\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\",\"audioFilename\":\"2026-09-04_英语15分钟.m4a\"}}"
+            }
+          },
+          "diff": {
+            "recordingsV2": {
+              "added": [
+                "2026-09-04-legacy-1"
+              ],
+              "deleted": [],
+              "modified": []
+            }
+          }
+        },
+        {
+          "label": "restart-2",
+          "snapshot": {
+            "version": 2,
+            "stores": {
+              "recordingsV2": {
+                "keyPath": "id",
+                "rows": [
+                  {
+                    "id": "2026-09-04-legacy-1",
+                    "date": "2026-09-04",
+                    "filename": "2026-09-04_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "id": "normal-2026-10-01",
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  }
+                ]
+              }
+            },
+            "localStorage": {
+              "englishRecorderLegacyRepairV1": "done",
+              "englishRecorderOfflineMetaV1": "{\"2026-09-04\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\",\"audioFilename\":\"2026-09-04_英语15分钟.m4a\"}}"
+            }
+          },
+          "diff": {
+            "recordingsV2": {
+              "added": [
+                "2026-09-04-legacy-1"
+              ],
+              "deleted": [],
+              "modified": []
+            }
+          }
+        },
+        {
+          "label": "restart-3",
+          "snapshot": {
+            "version": 2,
+            "stores": {
+              "recordingsV2": {
+                "keyPath": "id",
+                "rows": [
+                  {
+                    "id": "2026-09-04-legacy-1",
+                    "date": "2026-09-04",
+                    "filename": "2026-09-04_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "id": "normal-2026-10-01",
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  }
+                ]
+              }
+            },
+            "localStorage": {
+              "englishRecorderLegacyRepairV1": "done",
+              "englishRecorderOfflineMetaV1": "{\"2026-09-04\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\",\"audioFilename\":\"2026-09-04_英语15分钟.m4a\"}}"
+            }
+          },
+          "diff": {
+            "recordingsV2": {
+              "added": [
+                "2026-09-04-legacy-1"
+              ],
+              "deleted": [],
+              "modified": []
+            }
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "J",
+      "setup": {
+        "id": "J",
+        "records": [
+          "2026-10-01"
+        ],
+        "priorCopy": true
+      },
+      "before": {
+        "version": 2,
+        "stores": {
+          "recordingsV2": {
+            "keyPath": "id",
+            "rows": [
+              {
+                "id": "2026-09-04-legacy-1",
+                "date": "2026-09-04",
+                "filename": "2026-09-04_英语15分钟.m4a",
+                "mime": "audio/mp4",
+                "seconds": 900,
+                "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                "blobType": "audio/mp4",
+                "blobSize": 20
+              },
+              {
+                "id": "normal-2026-10-01",
+                "date": "2026-10-01",
+                "filename": "2026-10-01_英语15分钟.m4a",
+                "mime": "audio/mp4",
+                "seconds": 900,
+                "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                "blobType": "audio/mp4",
+                "blobSize": 20
+              }
+            ]
+          }
+        },
+        "localStorage": {
+          "englishRecorderOfflineMetaV1": "{\"2026-10-01\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\"}}"
+        }
+      },
+      "stages": [
+        {
+          "label": "first-start",
+          "snapshot": {
+            "version": 2,
+            "stores": {
+              "recordingsV2": {
+                "keyPath": "id",
+                "rows": [
+                  {
+                    "id": "2026-09-04-legacy-1",
+                    "date": "2026-09-04",
+                    "filename": "2026-09-04_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "id": "normal-2026-10-01",
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  }
+                ]
+              }
+            },
+            "localStorage": {
+              "englishRecorderLegacyRepairV1": "done",
+              "englishRecorderOfflineMetaV1": "{\"2026-09-04\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\",\"audioFilename\":\"2026-09-04_英语15分钟.m4a\"}}"
+            }
+          },
+          "diff": {
+            "recordingsV2": {
+              "added": [],
+              "deleted": [],
+              "modified": []
+            }
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "K",
+      "setup": {
+        "id": "K",
+        "records": [
+          "2026-10-01"
+        ],
+        "old": [
+          "2026-10-01"
+        ],
+        "sameId": true,
+        "oldDifferent": true
+      },
+      "before": {
+        "version": 2,
+        "stores": {
+          "recordings": {
+            "keyPath": "date",
+            "rows": [
+              {
+                "id": "2026-10-01-2026-10-01_英语15分钟.m4a",
+                "date": "2026-10-01",
+                "filename": "2026-10-01_英语15分钟.m4a",
+                "mime": "audio/mp4",
+                "seconds": 900,
+                "sha256": "ac2dacd0fcbc6ff841543c8f0b3155cc5e8ab4248bb858ffacabcb7dc69bcf39",
+                "blobType": "audio/mp4",
+                "blobSize": 24
+              }
+            ]
+          },
+          "recordingsV2": {
+            "keyPath": "id",
+            "rows": [
+              {
+                "id": "2026-10-01-2026-10-01_英语15分钟.m4a",
+                "date": "2026-10-01",
+                "filename": "2026-10-01_英语15分钟.m4a",
+                "mime": "audio/mp4",
+                "seconds": 900,
+                "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                "blobType": "audio/mp4",
+                "blobSize": 20
+              }
+            ]
+          }
+        },
+        "localStorage": {
+          "englishRecorderOfflineMetaV1": "{\"2026-10-01\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\"}}"
+        }
+      },
+      "stages": [
+        {
+          "label": "first-start",
+          "snapshot": {
+            "version": 2,
+            "stores": {
+              "recordings": {
+                "keyPath": "date",
+                "rows": [
+                  {
+                    "id": "2026-10-01-2026-10-01_英语15分钟.m4a",
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "ac2dacd0fcbc6ff841543c8f0b3155cc5e8ab4248bb858ffacabcb7dc69bcf39",
+                    "blobType": "audio/mp4",
+                    "blobSize": 24
+                  }
+                ]
+              },
+              "recordingsV2": {
+                "keyPath": "id",
+                "rows": [
+                  {
+                    "id": "2026-09-04-legacy-1",
+                    "date": "2026-09-04",
+                    "filename": "2026-09-04_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "ac2dacd0fcbc6ff841543c8f0b3155cc5e8ab4248bb858ffacabcb7dc69bcf39",
+                    "blobType": "audio/mp4",
+                    "blobSize": 24
+                  },
+                  {
+                    "id": "2026-10-01-2026-10-01_英语15分钟.m4a",
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "ac2dacd0fcbc6ff841543c8f0b3155cc5e8ab4248bb858ffacabcb7dc69bcf39",
+                    "blobType": "audio/mp4",
+                    "blobSize": 24
+                  }
+                ]
+              }
+            },
+            "localStorage": {
+              "englishRecorderLegacyRepairV1": "done",
+              "englishRecorderOfflineMetaV1": "{\"2026-09-04\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\",\"audioFilename\":\"2026-09-04_英语15分钟.m4a\"}}",
+              "englishRecorderLegacyRepairV1-store": "done"
+            }
+          },
+          "diff": {
+            "recordings": {
+              "added": [],
+              "deleted": [],
+              "modified": []
+            },
+            "recordingsV2": {
+              "added": [
+                "2026-09-04-legacy-1"
+              ],
+              "deleted": [],
+              "modified": [
+                "2026-10-01-2026-10-01_英语15分钟.m4a"
+              ]
+            }
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "scenario": "L",
+      "setup": {
+        "id": "L",
+        "records": [],
+        "old": [
+          "2026-10-01"
+        ],
+        "meta": [
+          "2026-10-01"
+        ],
+        "v1": true
+      },
+      "before": {
+        "version": 1,
+        "stores": {
+          "recordings": {
+            "keyPath": "date",
+            "rows": [
+              {
+                "date": "2026-10-01",
+                "filename": "2026-10-01_英语15分钟.m4a",
+                "mime": "audio/mp4",
+                "seconds": 900,
+                "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                "blobType": "audio/mp4",
+                "blobSize": 20
+              }
+            ]
+          }
+        },
+        "localStorage": {
+          "englishRecorderOfflineMetaV1": "{\"2026-10-01\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\"}}"
+        }
+      },
+      "stages": [
+        {
+          "label": "first-start",
+          "snapshot": {
+            "version": 2,
+            "stores": {
+              "recordings": {
+                "keyPath": "date",
+                "rows": [
+                  {
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  }
+                ]
+              },
+              "recordingsV2": {
+                "keyPath": "id",
+                "rows": [
+                  {
+                    "date": "2026-09-04",
+                    "filename": "2026-09-04_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "id": "2026-09-04-legacy-1",
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  },
+                  {
+                    "date": "2026-10-01",
+                    "filename": "2026-10-01_英语15分钟.m4a",
+                    "mime": "audio/mp4",
+                    "seconds": 900,
+                    "id": "2026-10-01-2026-10-01_英语15分钟.m4a",
+                    "sha256": "33b276697417d227d7b7af073e8e8a6811f74fd05ba58b3102dd7f215d821718",
+                    "blobType": "audio/mp4",
+                    "blobSize": 20
+                  }
+                ]
+              }
+            },
+            "localStorage": {
+              "englishRecorderLegacyRepairV1": "done",
+              "englishRecorderOfflineMetaV1": "{\"2026-09-04\":{\"done\":true,\"seconds\":900,\"note\":\"synthetic-2026-10-01\",\"audioFilename\":\"2026-09-04_英语15分钟.m4a\"}}",
+              "englishRecorderLegacyRepairV1-store": "done"
+            }
+          },
+          "diff": {
+            "recordings": {
+              "added": [],
+              "deleted": [],
+              "modified": []
+            },
+            "recordingsV2": {
+              "added": [
+                "2026-09-04-legacy-1",
+                "2026-10-01-2026-10-01_英语15分钟.m4a"
+              ],
+              "deleted": [],
+              "modified": []
+            }
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
