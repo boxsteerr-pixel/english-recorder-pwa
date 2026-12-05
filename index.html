@@ -337,6 +337,14 @@ h2{font:600 21px/1.35 var(--ser);margin:0}
 .replacement-actions button{min-height:44px;padding:10px 18px;border-radius:12px}
 .replacement-warning{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surf)}
 .replacement-warning button{min-height:44px;margin:5px;padding:8px 12px}
+.storage-panel{padding:22px 0;border-top:1px solid var(--line2)}
+.storage-panel h2{margin:0 0 8px;font-size:20px}
+.storage-panel p{color:var(--mut);line-height:1.55}
+.storage-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line2)}
+.storage-row button{min-height:44px;padding:8px 16px;margin-left:6px}
+.storage-row small{display:block;color:var(--mut)}
+.storage-confirm{display:flex;align-items:flex-start;gap:10px;line-height:1.5;margin:16px 0}
+.storage-confirm input{width:22px;height:22px;flex:none}
 #saveBox .file{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);
                font-variant-numeric:tabular-nums}
 #saveBox .file svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -892,6 +900,13 @@ html[data-skin=b] .pill[data-s=running]{background:color-mix(in srgb,var(--live)
             <p class="msg" id="packStatus" role="status" aria-live="polite"></p>
           </div>
 
+          <div class="storage-panel" id="storagePanel">
+            <h2>录音存储管理</h2>
+            <p>建议保留最近 3 个自然月的录音。清理前请先备份并核验文件。</p>
+            <p id="storageSummary" role="status">正在读取录音空间…</p>
+            <div id="storageMonths"></div>
+            <p id="storageStatus" role="status" aria-live="polite"></p>
+          </div>
           <details class="fold" open>
             <summary>离线使用说明</summary>
             <div class="body">
@@ -923,6 +938,10 @@ html[data-skin=b] .pill[data-s=running]{background:color-mix(in srgb,var(--live)
 <dialog id="replacementDialog" class="replacement-dialog" aria-labelledby="replacementTitle">
   <h2 id="replacementTitle"></h2><div id="replacementContent"></div>
   <div class="replacement-actions" id="replacementActions"></div>
+</dialog>
+<dialog id="cleanupDialog" class="replacement-dialog" aria-labelledby="cleanupTitle">
+  <h2 id="cleanupTitle">清理录音</h2>
+  <div id="cleanupContent"></div><div id="cleanupActions" class="replacement-actions"></div>
 </dialog>
 <noscript><p style="padding:24px">请启用 JavaScript 以使用 English Studio。</p></noscript>
 

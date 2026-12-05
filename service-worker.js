@@ -1,4 +1,4 @@
-const CACHE_NAME = 'english-recorder-pwa-recording-overwrite-protection-v1';
+const CACHE_NAME = 'english-recorder-pwa-recording-storage-management-v1';
 const SHELL = ['./', './index.html', './app.js', './manifest.webmanifest', './icons/icon.svg'];
 
 self.addEventListener('install', (event) => {

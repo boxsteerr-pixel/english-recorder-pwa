@@ -1,0 +1,52 @@
+
+===== storage-management.cjs =====
+capacity, protection, backup confirmation, rollback, atomic cleanup, history and SHA-256 passed
+page interruption leaves either complete cleanup marker or original audio
+pending recovery is counted separately and blocks cleanup
+RESULT storage-management.cjs: PASS
+
+===== overwrite-protection.cjs =====
+original V2 SHA-256 c8db80324153693d24589d18f2c311e2fb1028d0d85336ce4e2c96b6d6770f00
+start cancellation preserves metadata and SHA-256
+5-second recording, closing dialog, readonly access and export preserve original
+audio transaction failure preserves original and can recover
+same-page restore after partial commit preserves original and later note
+audio write + metadata failure, reload and rollback preserve original
+interruption before confirmation preserves original
+failed replacement retry updates audio and goal, preserves notes
+first recording saves automatically
+legacy-only detection and cross-format replacement preserve legacy audio
+RESULT overwrite-protection.cjs: PASS
+
+===== record-pause.cjs =====
+two pause-stop sessions passed
+RESULT record-pause.cjs: PASS
+
+===== record-failure.cjs =====
+diagnostic idb 保存失败，可重试或导出 保存失败：synthetic idb failure。请勿关闭或刷新页面，请重试保存或导出录音副本。
+idb passed
+diagnostic abort 保存失败，可重试或导出 保存失败：录音事务失败。请勿关闭或刷新页面，请重试保存或导出录音副本。
+abort passed
+diagnostic meta 保存失败，可重试或导出 保存失败：synthetic meta failure。请勿关闭或刷新页面，请重试保存或导出录音副本。
+meta passed
+RESULT record-failure.cjs: PASS
+
+===== learning-browser.cjs =====
+all passed
+RESULT learning-browser.cjs: PASS
+
+===== segments-browser.cjs =====
+23 synthetic month/segment ZIPs downloaded
+RESULT segments-browser.cjs: PASS
+
+===== data-init-01.cjs =====
+[{"scenario":"invalid-json-v2","before":{"raw":"{broken 中文","stores":{"recordingsV2":[{"date":"2026-10-01","filename":"same.m4a","mime":"audio/mp4","seconds":900,"id":"2026-10-01-same.m4a","sha256":"d7d0fee1ccaee14679096f7fe0711f5a0796717d730f1e3d79af34e75683237f"}]}},"after":{"raw":"{broken 中文","stores":{"recordingsV2":[{"date":"2026-10-01","filename":"same.m4a","mime":"audio/mp4","seconds":900,"id":"2026-10-01-same.m4a","sha256":"d7d0fee1ccaee14679096f7fe0711f5a0796717d730f1e3d79af34e75683237f"}]}},"result":"pass"},{"scenario":"wrong-top-level-legacy","before":{"raw":"[1,2]","stores":{"recordings":[{"date":"2026-10-01","filename":"same.m4a","mime":"audio/mp4","seconds":900,"sha256":"a714edfa6dc8effefc5998dad6d040ab872744ddae29299405f5212e8b3ddf27"}]}},"after":{"raw":"[1,2]","stores":{"recordings":[{"date":"2026-10-01","filename":"same.m4a","mime":"audio/mp4","seconds":900,"sha256":"a714edfa6dc8effefc5998dad6d040ab872744ddae29299405f5212e8b3ddf27"}]}},"result":"pass"},{"scenario":"invalid-record-conflict","before":{"raw":"{\"2026-10-01\":null}","stores":{"recordings":[{"date":"2026-10-01","filename":"same.m4a","mime":"audio/mp4","seconds":900,"sha256":"a714edfa6dc8effefc5998dad6d040ab872744ddae29299405f5212e8b3ddf27"}],"recordingsV2":[{"date":"2026-10-01","filename":"same.m4a","mime":"audio/mp4","seconds":900,"id":"2026-10-01-same.m4a","sha256":"d7d0fee1ccaee14679096f7fe0711f5a0796717d730f1e3d79af34e75683237f"}]}},"after":{"raw":"{\"2026-10-01\":null}","stores":{"recordings":[{"date":"2026-10-01","filename":"same.m4a","mime":"audio/mp4","seconds":900,"sha256":"a714edfa6dc8effefc5998dad6d040ab872744ddae29299405f5212e8b3ddf27"}],"recordingsV2":[{"date":"2026-10-01","filename":"same.m4a","mime":"audio/mp4","seconds":900,"id":"2026-10-01-same.m4a","sha256":"d7d0fee1ccaee14679096f7fe0711f5a0796717d730f1e3d79af34e75683237f"}]}},"result":"pass"},{"scenario":"runtime-corruption-preserves-draft","result":"pass"}]
+RESULT data-init-01.cjs: PASS
+
+===== session-app-regression.cjs =====
+session writer, readonly, draft, recording, backup and handoff passed
+RESULT session-app-regression.cjs: PASS
+
+===== service-worker-browser.cjs =====
+service worker waiting, activation, cache scope and offline reload passed
+RESULT service-worker-browser.cjs: PASS

@@ -87,6 +87,9 @@ const STORE_NAME = 'recordingsV2';
 const LEGACY_STORE_NAME = 'recordings';
 const META_KEY = 'englishRecorderOfflineMetaV1';
 const REPLACEMENT_KIND = 'recording-replacement-v1';
+const CLEANUP_KIND = 'recording-cleanup-v1';
+const validDateKey = value => { if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false; const [year, month, day] = value.split('-').map(Number), date = new Date(year, month - 1, day); return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day; };
+const isCleanupMarker = row => row?.kind === CLEANUP_KIND && validDateKey(row.cleanedDate) && row.id === `__cleanup__${row.cleanedDate}` && !Object.prototype.hasOwnProperty.call(row, 'date');
 const secondsPerDay = 900;
 const pad = (value) => String(value).padStart(2, '0');
 const localDate = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
@@ -136,6 +139,16 @@ async function readStoredAudio(id) {
   });
 }
 
+async function cleanupDates() {
+  const db = await database();
+  if (!db.objectStoreNames.contains(STORE_NAME)) return new Set();
+  return new Promise((resolve, reject) => {
+    const dates = new Set(), request = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).openCursor();
+    request.onsuccess = () => { const cursor = request.result; if (!cursor) return resolve(dates); if (isCleanupMarker(cursor.value)) dates.add(cursor.value.cleanedDate); cursor.continue(); };
+    request.onerror = () => reject(request.error);
+  });
+}
+
 async function replacementTransaction(action) {
   const db = await database();
   return new Promise((resolve, reject) => {
@@ -157,13 +170,52 @@ async function monthlyAudio(month) {
     request.onsuccess = (event) => {
       const cursor = event.target.result;
       if (cursor) {
-        if (cursor.value.kind !== REPLACEMENT_KIND && String(cursor.value.date).startsWith(month)) result.push({ ...cursor.value, sourceStore: storeName, sourceKey: cursor.primaryKey });
+        if (cursor.value.kind !== REPLACEMENT_KIND && !isCleanupMarker(cursor.value) && (month === '' || (typeof cursor.value.date === 'string' && cursor.value.date.startsWith(month)))) result.push({ ...cursor.value, sourceStore: storeName, sourceKey: cursor.primaryKey });
         cursor.continue();
       } else resolve(result);
     };
     request.onerror = () => reject(request.error);
   })));
-  return batches.flat().sort((a, b) => a.date.localeCompare(b.date) || a.sourceStore.localeCompare(b.sourceStore) || String(a.sourceKey).localeCompare(String(b.sourceKey)));
+  return batches.flat().sort((a, b) => String(a.date ?? '').localeCompare(String(b.date ?? '')) || a.sourceStore.localeCompare(b.sourceStore) || String(a.sourceKey).localeCompare(String(b.sourceKey)));
+}
+
+function audioFingerprint(record) {
+  return JSON.stringify([record.sourceStore, record.sourceKey, record.date, record.filename ?? null, record.mime ?? null, record.blob?.size ?? null]);
+}
+
+async function deleteMonthAudio(month, expected, expectedRaw, guard) {
+  const db = await database();
+  if (!db.objectStoreNames.contains(STORE_NAME)) throw new Error('缺少现有录音存储，无法安全记录清理状态');
+  const stores = [LEGACY_STORE_NAME, STORE_NAME].filter(name => db.objectStoreNames.contains(name));
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(stores, 'readwrite'), actual = [];
+    let pending = stores.length, failure = '';
+    const abort = message => { failure = message; try { tx.abort(); } catch {} };
+    tx.oncomplete = () => resolve({ count: actual.length, bytes: actual.reduce((sum, item) => sum + item.blob.size, 0) });
+    tx.onerror = () => reject(tx.error || new Error(failure || '清理事务失败'));
+    tx.onabort = () => reject(new Error(failure || tx.error?.message || '清理事务已中止'));
+    const finishScan = () => {
+      if (--pending) return;
+      if (!guard() || localStorage.getItem(META_KEY) !== expectedRaw) return abort('写入权限或学习记录已变化，请重新检查');
+      if (JSON.stringify(actual.map(audioFingerprint).sort()) !== JSON.stringify(expected.map(audioFingerprint).sort())) return abort('目标月份录音已变化，请重新确认');
+      const v2 = tx.objectStore(STORE_NAME), dates = [...new Set(actual.map(item => item.date))];
+      let remaining = dates.length;
+      const remove = () => {
+        if (!guard() || localStorage.getItem(META_KEY) !== expectedRaw) return abort('写入权限或学习记录已变化，请重新检查');
+        for (const item of actual) tx.objectStore(item.sourceStore).delete(item.sourceKey);
+        for (const date of dates) v2.put({ id:`__cleanup__${date}`, kind:CLEANUP_KIND, cleanedDate:date });
+      };
+      if (!remaining) return abort('该月份没有可清理录音');
+      for (const date of dates) {
+        const request = v2.get(`__cleanup__${date}`);
+        request.onsuccess = () => { if (request.result && !isCleanupMarker(request.result)) return abort('清理标识与现有录音键冲突'); if (!--remaining) remove(); };
+      }
+    };
+    for (const name of stores) {
+      const request = tx.objectStore(name).openCursor();
+      request.onsuccess = () => { const cursor = request.result; if (!cursor) return finishScan(); const row = cursor.value; if (name === STORE_NAME && row.kind === REPLACEMENT_KIND) return abort('发现待恢复录音，请先处理后再清理'); if (!isCleanupMarker(row) && typeof row.date === 'string' && row.date.startsWith(month)) actual.push({ ...row, sourceStore:name, sourceKey:cursor.primaryKey }); cursor.continue(); };
+    }
+  });
 }
 
 
@@ -341,6 +393,7 @@ function init() {
     if (page !== 'completion' && uiState === 'saving') return;
     document.querySelectorAll('main > section').forEach(section => { section.hidden = section.id !== page; });
     document.querySelectorAll('.tab').forEach(tab => { if (tab.dataset.page === page) tab.setAttribute('aria-current','page'); else tab.removeAttribute('aria-current'); });
+    if (page === 'data') renderStorage();
     window.scrollTo(0, 0);
   };
   document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => go(tab.dataset.page)));
@@ -427,7 +480,7 @@ function init() {
     $('monthTitle').textContent = `${year} 年 ${month + 1} 月`;
     $('nextMonth').disabled = localMonth(historyDate) >= localMonth(new Date());
     let recordedDates, audioReadFailed = false;
-    try { recordedDates = new Set((await monthlyAudio(monthKey)).map(record => record.date)); }
+    try { const [audio, cleaned] = await Promise.all([monthlyAudio(monthKey), cleanupDates()]); recordedDates = new Set([...audio.map(record => record.date), ...cleaned]); }
     catch { recordedDates = new Set(); audioReadFailed = true; }
     if (version !== calendarVersion || monthKey !== localMonth(historyDate)) return;
     elements.calendar.innerHTML = '';
@@ -442,9 +495,9 @@ function init() {
     }
   };
   async function renderMonthList() {
-    const month = localMonth(historyDate), audio = await monthlyAudio(month);
+    const month = localMonth(historyDate), [audio, cleaned] = await Promise.all([monthlyAudio(month), cleanupDates()]);
     if (month !== localMonth(historyDate)) return;
-    const keys = [...new Set([...(metadataFault ? [] : Object.keys(meta).filter(key => key.startsWith(month))), ...audio.map(record => record.date)])].sort().reverse();
+    const keys = [...new Set([...(metadataFault ? [] : Object.keys(meta).filter(key => key.startsWith(month))), ...audio.map(record => record.date), ...[...cleaned].filter(key => key.startsWith(month))])].sort().reverse();
     $('listSum').textContent = `${audio.length} 条录音`;
     $('more').hidden = keys.length <= 6; $('more').textContent = showAllHistory ? '收起' : '显示全部';
     historyAudioUrls.forEach(url => URL.revokeObjectURL(url)); historyAudioUrls = [];
@@ -453,6 +506,8 @@ function init() {
       const row = document.createElement('div'), record = meta[key] || {}, files = audio.filter(file => file.date === key);
       row.className = 'list-row';
       const label = document.createElement('div'); label.textContent = metadataFault ? `${key} · 学习记录异常，状态未知` : `${key} · ${record.done ? '已达标' : '未达标'} · ${formatTime(Number(record.seconds || 0))}`; row.append(label);
+      if (!files.length && cleaned.has(key)) { const state = document.createElement('span'); state.className = 'audio-duration'; state.textContent = '音频已清理'; row.append(state); }
+      else if (!files.length && (record.audioFilename || Number(record.seconds) > 0)) { const state = document.createElement('span'); state.className = 'audio-duration'; state.textContent = '音频缺失'; row.append(state); }
       for (const file of files) {
         const duration = Number(file.seconds ?? record.seconds);
         if (Number.isFinite(duration) && (metadataFault || files.length > 1 || duration !== Number(record.seconds || 0))) { const time = document.createElement('span'); time.className = 'audio-duration'; time.textContent = `录音时长 ${formatTime(duration)}`; row.append(time); }
@@ -470,7 +525,7 @@ function init() {
     }
     const months = [...new Set(Object.keys(meta).filter(key => /^\d{4}-\d{2}-\d{2}$/.test(key)).map(key => key.slice(0,7)))];
     const recordings = (await Promise.all(months.map(monthKey => monthlyAudio(monthKey)))).flat();
-    const recordedDates = new Set(recordings.map(record => record.date));
+    const recordedDates = new Set([...recordings.map(record => record.date), ...cleaned]);
     const eligible = new Set(Object.keys(meta).filter(key => meta[key]?.done && Number(meta[key]?.seconds) >= 900 && recordedDates.has(key)));
     const elapsedDays = month === localMonth(new Date()) ? new Date().getDate() : new Date(historyDate.getFullYear(), historyDate.getMonth() + 1, 0).getDate();
     const completedDays = [...eligible].filter(key => key.startsWith(month)).length;
@@ -482,7 +537,7 @@ function init() {
     $('stats').innerHTML = `<div><b>${streak}</b><span>连续天数</span></div><div><b>${eligible.size}</b><span>累计达标天数</span></div><div><b>${Math.floor(totalSeconds/3600)}h${pad(Math.floor(totalSeconds%3600/60))}m</b><span>累计时长</span></div>`;
     $('milestones').innerHTML = [7,30,100,365].map(days => `<div class="m${eligible.size >= days ? ' earned' : ''}"><i>${days}</i>${eligible.size >= days ? '已达成' : `累计 ${days} 天`}</div>`).join('');
   }
-  let pendingAudio, savingAudio = false, startBusy = false, recoveryScanning = true, offeringReplacement = false, recoveryActionBusy = false;
+  let pendingAudio, savingAudio = false, startBusy = false, recoveryScanning = true, offeringReplacement = false, recoveryActionBusy = false, storageBusy = false;
   let replacementRecords = [], replacementOriginals = [];
   const replacementBox = document.createElement('div');
   replacementBox.className = 'replacement-warning'; replacementBox.hidden = true;
@@ -544,7 +599,7 @@ function init() {
     replacementBox.replaceChildren(); replacementBox.hidden = replacementRecords.length === 0;
     for (const entry of replacementRecords) {
       const p = document.createElement('p'); p.textContent = `${entry.session.date} 的录音替换尚未完成。原录音和新录音的恢复副本已保留；处理前无法继续录音或保存学习记录。`; replacementBox.append(p);
-      const button = (label, action) => { const b = document.createElement('button'); b.textContent = label; b.addEventListener('click', async () => { if (recoveryActionBusy || offeringReplacement || savingAudio) return; recoveryActionBusy = true; replacementBox.querySelectorAll('button').forEach(node => { node.disabled = true; }); try { await action(); } catch (error) { p.textContent = `处理失败：${error.message || error}。恢复副本仍保留，请导出录音或重试。`; } finally { recoveryActionBusy = false; replacementBox.querySelectorAll('button').forEach(node => { node.disabled = node.dataset.writeRequired === 'yes' && (!hasWriteSession || metadataFault); }); } }); replacementBox.append(b); return b; };
+      const button = (label, action) => { const b = document.createElement('button'); b.textContent = label; b.addEventListener('click', async () => { if (recoveryActionBusy || offeringReplacement || savingAudio || storageBusy) return; recoveryActionBusy = true; replacementBox.querySelectorAll('button').forEach(node => { node.disabled = true; }); try { await action(); } catch (error) { p.textContent = `处理失败：${error.message || error}。恢复副本仍保留，请导出录音或重试。`; } finally { recoveryActionBusy = false; replacementBox.querySelectorAll('button').forEach(node => { node.disabled = node.dataset.writeRequired === 'yes' && (!hasWriteSession || metadataFault); }); } }); replacementBox.append(b); return b; };
       button('导出新录音', () => download(entry.blob, `待恢复_${entry.filename}`));
       for (const [index, original] of (entry.originals || []).entries()) if (original.blob instanceof Blob) button(`导出原录音${index + 1}`, () => download(original.blob, `原录音_${index + 1}_${original.filename || entry.filename}`));
       const restore = button('恢复原录音', async () => {
@@ -560,6 +615,7 @@ function init() {
       restore.disabled = retry.disabled = !hasWriteSession || metadataFault;
     }
     setSessionControls();
+    renderStorage();
   };
   const stageReplacement = async (session, filename, mime, blob) => {
     const latest = readLatestMeta(), targetId = `${session.date}-${filename}`;
@@ -632,7 +688,7 @@ function init() {
   };
   elements.retryAudio.addEventListener('click', () => pendingAudio?.needsStage ? offerReplacement() : persistPendingAudio());
   elements.start.addEventListener('click', async () => {
-    if (!hasWriteSession || pendingAudio || metadataFault || recoveryBlocked() || startBusy) return;
+    if (!hasWriteSession || pendingAudio || metadataFault || recoveryBlocked() || startBusy || storageBusy) return;
     try { readLatestMeta(); } catch { showMetadataFault(); return; }
     startBusy = true; elements.start.disabled = true;
     const now = new Date(), lesson = lessonForDate(now), date = localDate(now);
@@ -671,7 +727,7 @@ function init() {
   });
   elements.pause.addEventListener('click', async () => { if (!recorder) return; if (!paused) { recorder.pause(); clearInterval(tick); await screenWakeLock.release(); paused = true; elements.pause.textContent = '继续'; setRecordingState('paused'); } else { recorder.resume(); await screenWakeLock.acquire(); startedAt = Date.now() - elapsed * 1000; tick = setInterval(() => { elapsed = Math.floor((Date.now() - startedAt) / 1000); updateTimer(); }, 500); paused = false; elements.pause.textContent = '暂停'; setRecordingState('recording'); } });
   elements.stop.addEventListener('click', async () => { if (recorder?.state === 'inactive' || !activeSession) return; sealedSession = sealRecordingSession(activeSession, elapsed); completedSeconds = sealedSession.seconds; ui.doneDate.textContent = sealedSession.date; ui.completeTime.textContent = formatTime(completedSeconds); ui.completeTitle.textContent = completedSeconds >= 900 ? '今天的朗读完成了' : `这次读了 ${formatTime(completedSeconds)}，还差一点`; ui.completeDetail.textContent = '学习目标与录音保存分别显示。'; ui.goalTitle.textContent = completedSeconds >= 900 ? '已达标' : '未达标'; ui.goalDesc.textContent = `本次录音 ${formatTime(completedSeconds)}`; ui.resGoal.dataset.tone = completedSeconds >= 900 ? 'ok' : 'no'; ui.resSave.dataset.tone = 'wait'; ui.completeSaved.textContent = '正在保存录音。'; ui.mTask.textContent = `${completedSeconds >= 900 ? 2 : completedSeconds >= 600 ? 1 : 0} / 2`; ui.backToday.disabled = true; showRecovery(); elapsed = finishRecordingSession(sealedSession.seconds).nextElapsed; clearInterval(tick); updateTimer(); elements.pause.disabled = true; elements.stop.disabled = true; setRecordingState('saving'); await screenWakeLock.release(); recorder.stop(); });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { refreshToday(true); renderCalendar(); renderMonthList(); if (recorder?.state === 'recording' && !paused) screenWakeLock.acquire(); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { refreshToday(true); renderCalendar(); renderMonthList(); renderStorage(); if (recorder?.state === 'recording' && !paused) screenWakeLock.acquire(); } });
   const saveToFiles = async (blob, filename, type) => {
     if (typeof File !== 'function') return download(blob, filename);
     const file = new File([blob], filename, { type });
@@ -691,7 +747,7 @@ function init() {
   });
   setInterval(() => refreshToday(true), 30000);
   elements.saveRecord.addEventListener('click', async () => {
-    if (!hasWriteSession || savingRecord || metadataFault || recoveryBlocked()) return;
+    if (!hasWriteSession || savingRecord || metadataFault || recoveryBlocked() || storageBusy) return;
     refreshToday(true);
     const date = editDate;
     const patch = {};
@@ -723,14 +779,90 @@ function init() {
       alert(`无法打开“存储到文件”：${error.message || error}`);
     }
   });
-  let packController, packedFile, packedUrl;
+  let packController, packedFile, packedUrl, sharingBackup = false;
+  let storageRenderVersion = 0;
+  const formatBytes = bytes => `${(bytes / 1048576).toFixed(2)} MiB（${bytes} 字节）`;
+  const protectedMonth = month => { const now = new Date(); return month >= localMonth(new Date(now.getFullYear(), now.getMonth() - 2, 1)); };
+  const cleanupBlocked = () => !hasWriteSession || metadataFault || recoveryBlocked() || storageBusy || sharingBackup || Boolean(activeSession || sealedSession || pendingAudio || packController) || savingAudio || savingRecord || startBusy || offeringReplacement || recoveryActionBusy;
+  const closeCleanup = () => { if ($('cleanupDialog').open) $('cleanupDialog').close(); };
+  const askCleanup = (month, records, final = false) => new Promise(resolve => {
+    const dialog = $('cleanupDialog'), content = $('cleanupContent'), actions = $('cleanupActions');
+    content.replaceChildren(); actions.replaceChildren();
+    const dates = [...new Set(records.map(item => item.date))].sort();
+    const summary = document.createElement('p'); summary.textContent = `${month}：${records.length} 条录音，${dates[0]} 至 ${dates.at(-1)}，预计释放 ${formatBytes(records.reduce((sum,item) => sum + item.blob.size, 0))}。`; content.append(summary);
+    const warning = document.createElement('p'); warning.textContent = '请确认本月录音已经备份，并能够正常解压和播放。清理后，本地音频将无法直接恢复，但学习记录会继续保留。'; content.append(warning);
+    let checkbox;
+    if (!final) { const label = document.createElement('label'); label.className = 'storage-confirm'; checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.id = 'cleanupBackupConfirmed'; label.append(checkbox, document.createTextNode('我已将备份保存到外部位置，并确认可以解压和播放。')); content.append(label); }
+    else { const p = document.createElement('p'); p.textContent = '这是最终确认。只有明确选择清理才会删除该月份的本地音频。'; content.append(p); }
+    let done = false;
+    const finish = value => { if (done) return; done = true; closeCleanup(); resolve(value); };
+    const cancel = document.createElement('button'); cancel.textContent = '取消'; cancel.className = 'go'; cancel.addEventListener('click', () => finish(false)); actions.append(cancel);
+    const proceed = document.createElement('button'); proceed.textContent = final ? '确认清理本月录音' : '继续'; proceed.className = 'sec'; if (checkbox) { proceed.disabled = true; checkbox.addEventListener('change', () => { proceed.disabled = !checkbox.checked; }); } proceed.addEventListener('click', () => finish(true)); actions.append(proceed);
+    dialog.oncancel = event => { event.preventDefault(); finish(false); }; dialog.showModal(); cancel.focus();
+  });
+  async function renderStorage() {
+    const version = ++storageRenderVersion;
+    try {
+      const [records, pending] = await Promise.all([monthlyAudio(''), replacementEntries().catch(() => null)]);
+      if (version !== storageRenderVersion) return;
+      const bytes = records.reduce((sum, row) => sum + (row.blob instanceof Blob ? row.blob.size : 0), 0);
+      const validDates = [...records.map(row => row.date), ...(pending || []).map(row => row.session?.date)].filter(validDateKey).sort();
+      const recoveryBytes = (pending || []).reduce((sum, row) => sum + (row.blob instanceof Blob ? row.blob.size : 0) + (row.targetOld?.blob instanceof Blob ? row.targetOld.blob.size : 0) + (row.originals || []).reduce((n, original) => n + (original.blob instanceof Blob ? original.blob.size : 0), 0), 0);
+      const invalid = records.some(row => !(row.blob instanceof Blob));
+      $('storageSummary').textContent = `录音及恢复记录${pending ? `共 ${records.length + pending.length} 条` : '总数未知'}；本地录音 Blob 合计 ${formatBytes(bytes + recoveryBytes)}${invalid || !pending ? '（部分音频或恢复状态无法核实，无法完整计算）' : ''}；正常录音 ${records.length} 条，占用 ${formatBytes(bytes)}；最早日期 ${validDates[0] || '暂无'}。${pending ? `待恢复记录 ${pending.length} 条，副本合计 ${formatBytes(recoveryBytes)}（按 Blob 引用计）。` : '待恢复状态无法确认，已禁止清理。'}`;
+      const groups = new Map();
+      for (const row of records) { const month = validDateKey(row.date) ? row.date.slice(0,7) : '日期异常'; if (!groups.has(month)) groups.set(month, []); groups.get(month).push(row); }
+      const list = $('storageMonths'); list.replaceChildren();
+      for (const [month, rows] of [...groups].sort((a,b) => b[0].localeCompare(a[0]))) {
+        const container = document.createElement('div'); container.className = 'storage-row';
+        const label = document.createElement('div'), title = document.createElement('strong'), detail = document.createElement('small');
+        title.textContent = month; detail.textContent = `${rows.length} 条 · ${formatBytes(rows.reduce((sum,row) => sum + (row.blob instanceof Blob ? row.blob.size : 0), 0))}${rows.some(row => !(row.blob instanceof Blob)) ? ' · 部分音频无效，空间不完整' : ''}${month !== '日期异常' && protectedMonth(month) ? ' · 最近三个月受保护' : ''}`; label.append(title, detail); container.append(label);
+        const actions = document.createElement('div'), backup = document.createElement('button'), remove = document.createElement('button');
+        backup.textContent = '备份'; backup.disabled = month === '日期异常'; backup.addEventListener('click', () => { if (storageBusy || packController) return; elements.packMonth.value = month; elements.packWeek.value = '0'; elements.packBtn.scrollIntoView({block:'center'}); elements.packStatus.textContent = `已选择 ${month} 整月，请生成 ZIP 并确认外部备份。`; });
+        remove.textContent = '清理'; remove.disabled = month === '日期异常' || protectedMonth(month) || !pending || pending.length > 0 || cleanupBlocked(); remove.addEventListener('click', () => cleanupMonth(month));
+        actions.append(backup, remove); container.append(actions); list.append(container);
+      }
+      if (!records.length) list.textContent = '暂无本地正常录音。';
+    } catch (error) { $('storageSummary').textContent = `无法读取录音空间：${error.message || error}`; }
+  }
+  async function cleanupMonth(month) {
+    if (cleanupBlocked() || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month) || protectedMonth(month)) { $('storageStatus').textContent = '当前不能清理：请检查写入权限、录音、备份或待恢复状态。'; return; }
+    storageBusy = true; setSessionControls(); elements.packBtn.disabled = true;
+    let committedResult;
+    try {
+      if ((await replacementEntries()).length) throw new Error('发现待恢复录音，请先处理后再清理');
+      const records = await monthlyAudio(month), dates = [...new Set(records.map(row => row.date))];
+      if (!records.length || records.some(row => !(row.blob instanceof Blob) || !validDateKey(row.date))) throw new Error('录音数据不完整，无法安全清理');
+      const checkMeta = latest => { for (const date of dates) { const record = latest[date]; if (!record || typeof record.seconds !== 'number' || !Number.isFinite(record.seconds) || record.seconds < 0 || typeof record.done !== 'boolean' || (record.done && record.seconds < secondsPerDay) || (record.seconds === 0 && records.some(row => row.date === date && Number(row.seconds) > 0))) throw new Error(`${date} 的学习时长或达标状态不完整或不一致，已禁止清理`); } };
+      checkMeta(readLatestMeta());
+      $('storageStatus').textContent = '正在核对本月录音内容…';
+      const originalHashes = await Promise.all(records.map(async row => [audioFingerprint(row), await sha256Blob(row.blob)]));
+      if (!await askCleanup(month, records) || !await askCleanup(month, records, true)) { $('storageStatus').textContent = '已取消清理，录音未更改。'; return; }
+      if (!navigator.locks?.request) throw new Error('浏览器不支持安全写入');
+      const result = await navigator.locks.request('english-recorder-meta-v1', {mode:'exclusive'}, async () => {
+        if (!hasWriteSession || metadataFault || recoveryBlocked() || protectedMonth(month) || activeSession || sealedSession || pendingAudio || savingAudio || savingRecord || packController || sharingBackup) throw new Error('录音、备份或写入状态发生变化');
+        const raw = localStorage.getItem(META_KEY), latest = parseMeta(raw); checkMeta(latest);
+        $('storageStatus').textContent = '正在重新核对录音内容…';
+        const current = await monthlyAudio(month);
+        if (current.some(row => !(row.blob instanceof Blob))) throw new Error('录音数据不完整，无法安全清理');
+        const currentHashes = await Promise.all(current.map(async row => [audioFingerprint(row), await sha256Blob(row.blob)]));
+        if (JSON.stringify(originalHashes.sort()) !== JSON.stringify(currentHashes.sort())) throw new Error('本月录音内容已变化，请重新备份并确认');
+        return deleteMonthAudio(month, records, raw, () => hasWriteSession && !metadataFault && !recoveryBlocked() && storageBusy && !protectedMonth(month) && !activeSession && !sealedSession && !pendingAudio && !savingAudio && !savingRecord && !packController && !sharingBackup);
+      });
+      committedResult = result;
+      await renderStorage(); await renderCalendar(); await renderMonthList();
+      const remaining = (await monthlyAudio('')).reduce((sum,row) => sum + (row.blob instanceof Blob ? row.blob.size : 0), 0);
+      $('storageStatus').textContent = `已清理 ${month} 的 ${result.count} 条录音，释放 ${formatBytes(result.bytes)}；剩余正常录音 ${formatBytes(remaining)}。学习记录已保留。`;
+    } catch (error) { try { readLatestMeta(); } catch { showMetadataFault(); } $('storageStatus').textContent = committedResult ? `已清理 ${month} 的 ${committedResult.count} 条录音，释放 ${formatBytes(committedResult.bytes)}；刷新剩余空间失败：${error.message || error}。请重新打开页面查看。` : `未完成清理：${error.message || error}。请重新检查当前存储状态。`; }
+    finally { storageBusy = false; elements.packBtn.disabled = Boolean(packController); setSessionControls(); await renderStorage(); }
+  }
   elements.packCancel.addEventListener('click', () => packController?.abort());
   elements.packBtn.addEventListener('click', async () => {
-    if (packController) return;
+    if (packController || storageBusy) return;
     const month = elements.packMonth.value, segment = Number(elements.packWeek.value);
     if (!/^\d{4}-\d{2}$/.test(month)) { elements.packStatus.textContent = '请选择月份。'; return; }
     if (segment && (segment - 1) * 7 + 1 > new Date(Number(month.slice(0,4)), Number(month.slice(5,7)), 0).getDate()) { elements.packStatus.textContent = '所选月份没有这个日期段。'; return; }
-    packController = new AbortController(); elements.packBtn.disabled = true; elements.packCancel.disabled = false; elements.packShare.disabled = true;
+    packController = new AbortController(); elements.packBtn.disabled = true; elements.packCancel.disabled = false; elements.packShare.disabled = true; renderStorage();
     elements.packDownload.classList.add('hidden'); if (packedUrl) URL.revokeObjectURL(packedUrl); packedFile = undefined; packedUrl = undefined;
     elements.packStatus.textContent = '正在读取录音…';
     try {
@@ -771,12 +903,12 @@ function init() {
       packedFile=typeof File==='function'?new File([result],name,{type:'application/zip'}):undefined;elements.packShare.disabled=!packedFile;
       elements.packStatus.textContent=`ZIP 已生成（${month} ${start}–${end}日）。${describe(total)}。${selected ? '' : '学习元数据异常，备份包含原始值及异常说明，不含学习记录 CSV / JSON。'}请选择系统分享或下载 ZIP。`;
     } catch (error) { elements.packStatus.textContent=error?.name==='AbortError'?'已取消生成，原始录音未更改。':`生成失败：${error.message || error}`; }
-    finally { packController=undefined;elements.packBtn.disabled=false;elements.packCancel.disabled=true; }
+    finally { packController=undefined;elements.packBtn.disabled=false;elements.packCancel.disabled=true; renderStorage(); }
   });
-  elements.packShare.addEventListener('click', async () => { if (!packedFile) return; const result=await shareBackup(packedFile,navigator); elements.packStatus.textContent=({shared:'分享操作已完成；请在目标位置确认文件。',cancelled:'已取消分享，ZIP 仍可保存或下载。',unsupported:'此浏览器不支持文件分享，请点击下载 ZIP。',failed:'分享失败，请点击下载 ZIP 重试。'})[result]; });
-  elements.packDownload.addEventListener('click',()=>{elements.packStatus.textContent='已请求下载，请在浏览器或文件 App 中确认是否保存。';});
+  elements.packShare.addEventListener('click', async () => { if (!packedFile || storageBusy || sharingBackup) return; sharingBackup = true; renderStorage(); try { const result=await shareBackup(packedFile,navigator); elements.packStatus.textContent=({shared:'分享操作已完成；请在目标位置确认文件。',cancelled:'已取消分享，ZIP 仍可保存或下载。',unsupported:'此浏览器不支持文件分享，请点击下载 ZIP。',failed:'分享失败，请点击下载 ZIP 重试。'})[result]; } finally { sharingBackup = false; renderStorage(); } });
+  elements.packDownload.addEventListener('click',event=>{if(storageBusy){event.preventDefault();return} elements.packStatus.textContent='已请求下载，请在浏览器或文件 App 中确认是否保存。';});
   const setSessionControls = () => {
-    const blocked = !hasWriteSession || metadataFault || recoveryBlocked();
+    const blocked = !hasWriteSession || metadataFault || recoveryBlocked() || storageBusy;
     elements.saveRecord.disabled = blocked || savingRecord;
     for (const field of [elements.note, elements.lessonProgress, elements.readCount, $('inc'), $('dec')]) field.disabled = blocked || savingRecord;
     elements.start.disabled = blocked || Boolean(pendingAudio) || Boolean(activeSession) || savingAudio || startBusy || !navigator.mediaDevices?.getUserMedia || !window.MediaRecorder;
@@ -805,6 +937,7 @@ function init() {
       hasWriteSession = true;
       $('sessionWarn').hidden = true;
       setSessionControls();
+      renderStorage();
       refreshReplacementBox();
       refreshToday(editDirty || Boolean(pendingAudio));
       renderCalendar(); renderMonthList();
@@ -824,6 +957,7 @@ function init() {
   $('sessionRetry').addEventListener('click', acquireWriteSession);
   setSessionControls();
   refreshReplacementBox();
+  renderStorage();
   acquireWriteSession();
   (async () => { refreshToday(true); renderCalendar(); renderMonthList(); updateTimer(); })();
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));

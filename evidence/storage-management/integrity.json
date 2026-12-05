@@ -1,0 +1,110 @@
+{
+  "before": {
+    "raw": "{\"2026-09-01\":{\"seconds\":900,\"done\":true,\"note\":\"note-2026-09-01\",\"lessonProgress\":\"synthetic\",\"readCount\":2},\"2026-09-02\":{\"seconds\":25,\"done\":false,\"note\":\"note-2026-09-02\",\"lessonProgress\":\"synthetic\",\"readCount\":2},\"2026-10-01\":{\"seconds\":900,\"done\":true,\"note\":\"note-2026-10-01\",\"lessonProgress\":\"synthetic\",\"readCount\":2},\"2026-11-01\":{\"seconds\":900,\"done\":true,\"note\":\"note-2026-11-01\",\"lessonProgress\":\"synthetic\",\"readCount\":2},\"2026-12-03\":{\"seconds\":900,\"done\":true,\"note\":\"note-2026-12-03\",\"lessonProgress\":\"synthetic\",\"readCount\":2},\"2026-12-04\":{\"seconds\":900,\"done\":true,\"note\":\"note-2026-12-04\",\"lessonProgress\":\"synthetic\",\"readCount\":2},\"2026-09-03\":{\"seconds\":900,\"done\":true,\"audioFilename\":\"missing.webm\",\"note\":\"missing synthetic\"}}",
+    "stores": {
+      "recordings": [
+        {
+          "date": "2026-09-01",
+          "size": 31,
+          "hash": "665a319fc79884f3b1e107428d64af34410b5bf08552c8da6237530aebd96450"
+        }
+      ],
+      "recordingsV2": [
+        {
+          "id": "v2-2026-07-01",
+          "date": "2026-07-01",
+          "size": 7,
+          "hash": "c00efe33c067b26684902028a1ff7e6e10b155e351a86e7e3fc1b36c5301eb87"
+        },
+        {
+          "id": "v2-2026-09-01",
+          "date": "2026-09-01",
+          "size": 11,
+          "hash": "daaaaca03b07f5132faacccec8ede10e21646f0e837312eaa08beb7c5e9c04e0"
+        },
+        {
+          "id": "v2-2026-09-02",
+          "date": "2026-09-02",
+          "size": 13,
+          "hash": "2c88584b932e63ae8cbf1b3ff5e7d81c20e80841205488e149230932884a9455"
+        },
+        {
+          "id": "v2-2026-10-01",
+          "date": "2026-10-01",
+          "size": 17,
+          "hash": "0948fbe0055fd5f1cf3f7e2a56099c0263f13bbfd387425fe8908dc1a6ac2422"
+        },
+        {
+          "id": "v2-2026-11-01",
+          "date": "2026-11-01",
+          "size": 19,
+          "hash": "ecb27054009ae60da937aeabec71cae9780b3434e728df008195c8d130e91d5f"
+        },
+        {
+          "id": "v2-2026-12-03",
+          "date": "2026-12-03",
+          "size": 23,
+          "hash": "1f141c13989b8589b141d1aebf5590cf9ba5c6ec3795fc8c063c7f66ffdf86b9"
+        },
+        {
+          "id": "v2-2026-12-04",
+          "date": "2026-12-04",
+          "size": 29,
+          "hash": "ecff37c2c602e1db9365f97669f7af04de7fce32071e05f7776e2cc0dbc423ee"
+        }
+      ]
+    }
+  },
+  "after": {
+    "raw": "{\"2026-09-01\":{\"seconds\":900,\"done\":true,\"note\":\"note-2026-09-01\",\"lessonProgress\":\"synthetic\",\"readCount\":2},\"2026-09-02\":{\"seconds\":25,\"done\":false,\"note\":\"note-2026-09-02\",\"lessonProgress\":\"synthetic\",\"readCount\":2},\"2026-10-01\":{\"seconds\":900,\"done\":true,\"note\":\"note-2026-10-01\",\"lessonProgress\":\"synthetic\",\"readCount\":2},\"2026-11-01\":{\"seconds\":900,\"done\":true,\"note\":\"note-2026-11-01\",\"lessonProgress\":\"synthetic\",\"readCount\":2},\"2026-12-03\":{\"seconds\":900,\"done\":true,\"note\":\"note-2026-12-03\",\"lessonProgress\":\"synthetic\",\"readCount\":2},\"2026-12-04\":{\"seconds\":900,\"done\":true,\"note\":\"note-2026-12-04\",\"lessonProgress\":\"synthetic\",\"readCount\":2},\"2026-09-03\":{\"seconds\":900,\"done\":true,\"audioFilename\":\"missing.webm\",\"note\":\"missing synthetic\"}}",
+    "stores": {
+      "recordings": [],
+      "recordingsV2": [
+        {
+          "id": "__cleanup__2026-09-01",
+          "kind": "recording-cleanup-v1",
+          "cleanedDate": "2026-09-01",
+          "hash": null
+        },
+        {
+          "id": "__cleanup__2026-09-02",
+          "kind": "recording-cleanup-v1",
+          "cleanedDate": "2026-09-02",
+          "hash": null
+        },
+        {
+          "id": "v2-2026-07-01",
+          "date": "2026-07-01",
+          "size": 7,
+          "hash": "c00efe33c067b26684902028a1ff7e6e10b155e351a86e7e3fc1b36c5301eb87"
+        },
+        {
+          "id": "v2-2026-10-01",
+          "date": "2026-10-01",
+          "size": 17,
+          "hash": "0948fbe0055fd5f1cf3f7e2a56099c0263f13bbfd387425fe8908dc1a6ac2422"
+        },
+        {
+          "id": "v2-2026-11-01",
+          "date": "2026-11-01",
+          "size": 19,
+          "hash": "ecb27054009ae60da937aeabec71cae9780b3434e728df008195c8d130e91d5f"
+        },
+        {
+          "id": "v2-2026-12-03",
+          "date": "2026-12-03",
+          "size": 23,
+          "hash": "1f141c13989b8589b141d1aebf5590cf9ba5c6ec3795fc8c063c7f66ffdf86b9"
+        },
+        {
+          "id": "v2-2026-12-04",
+          "date": "2026-12-04",
+          "size": 29,
+          "hash": "ecff37c2c602e1db9365f97669f7af04de7fce32071e05f7776e2cc0dbc423ee"
+        }
+      ]
+    }
+  },
+  "stats": "2\n连续天数\n5\n累计达标天数\n1h15m\n累计时长",
+  "milestones": "7\n累计 7 天\n30\n累计 30 天\n100\n累计 100 天\n365\n累计 365 天"
+}

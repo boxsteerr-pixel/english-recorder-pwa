@@ -1,0 +1,5 @@
+const {spawnSync}=require('node:child_process'),fs=require('node:fs'),path=require('node:path');
+const suites=['storage-management.cjs','overwrite-protection.cjs','record-pause.cjs','record-failure.cjs','learning-browser.cjs','segments-browser.cjs','data-init-01.cjs','session-app-regression.cjs','service-worker-browser.cjs'];
+let failed=false,log='';
+for(const suite of suites){const heading=`\n===== ${suite} =====\n`;process.stdout.write(heading);log+=heading;const r=spawnSync(process.execPath,['-r',path.join(__dirname,'playwright-loader.cjs'),path.join('tests',suite)],{cwd:process.cwd(),encoding:'utf8',timeout:180000,maxBuffer:20*1024*1024});const output=(r.stdout||'')+(r.stderr||'');process.stdout.write(output);log+=output;const summary=`RESULT ${suite}: ${r.status===0?'PASS':'FAIL '+(r.status??r.error)}\n`;process.stdout.write(summary);log+=summary;if(r.status!==0)failed=true;fs.mkdirSync(path.join('evidence','storage-management'),{recursive:true});fs.writeFileSync(path.join('evidence','storage-management','regression.log'),log)}
+process.exitCode=failed?1:0;
